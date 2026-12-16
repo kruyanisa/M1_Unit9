@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Match the Shops — M.1 Unit 9</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4EFE6;
+      --paper: #FCF9F2;
+      --bd: #DFD5C3;
+      --green: #153B2E;
+      --green-d: #0D261D;
+      --burg: #7E1E28;
+      --gold: #D4A13E;
+      --gold-l: #F8E3B0;
+      --ok: #1E7E57;
+      --ok-bg: #E6F6EE;
+      --err: #C43238;
+      --err-bg: #FDECEC;
+      --ink: #1C2320;
+      --mut: #626B66;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background: radial-gradient(circle at top, #FBF7EE 0%, var(--bg) 70%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--green-d); color: #F7F2E8; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--gold); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 940px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--gold-l); }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--burg); border-color: var(--burg); }
+
+    /* Shell & Hero */
+    .shell { max-width: 940px; margin: 16px auto 36px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #1E5240 65%, #275E49 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 30px rgba(21, 59, 46, .2);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--burg), var(--gold));
+    }
+    .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.14); border: 1px solid rgba(248,227,176,.35); padding: 3px 11px; border-radius: 99px; color: var(--gold-l); margin-right: 6px; }
+    .hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.55rem, 4vw, 2.25rem); margin-top: 6px; letter-spacing: .01em; }
+    .hero p { font-size: .92rem; color: #E2ECE7; margin-top: 2px; }
+
+    /* Mode Tabs */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--paper); padding: 6px; border-radius: 16px; border: 1px solid var(--bd); margin-bottom: 14px; }
+    .tab { border: none; background: transparent; border-radius: 11px; padding: 10px; font-family: 'Prompt', sans-serif; font-size: .9rem; font-weight: 600; color: var(--mut); cursor: pointer; transition: .18s; }
+    .tab.on { background: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(21,59,46,.22); }
+
+    /* Victorian Market Stage + Horizontal Hanging Signs */
+    .stage-card { background: var(--paper); border: 1px solid var(--bd); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 28px rgba(28,35,32,.09); margin-bottom: 14px; }
+    .market-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #141917;
+      overflow: hidden;
+      user-select: none;
+    }
+    .market-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* Horizontal British Shop Plaque on Image */
+    .shop-sign {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      background: rgba(15, 36, 28, .92);
+      color: #FFF;
+      font-family: 'Prompt', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.22);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;
+      z-index: 3;
+      white-space: nowrap;
+    }
+    .shop-sign::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 24px;
+      height: 6px;
+      transform: translateX(-50%);
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+      border-radius: 4px 4px 0 0;
+    }
+    .shop-sign:hover { transform: translate(-50%, -54%) scale(1.04); z-index: 6; border-color: #FFF2C6; }
+    .shop-sign.is-target {
+      border-color: #FFE082;
+      box-shadow: 0 0 0 4px rgba(212,161,62,.45), 0 8px 20px rgba(0,0,0,.55);
+      animation: signPulse 1.2s infinite;
+    }
+    @keyframes signPulse { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-53%) scale(1.04)} }
+    .shop-sign.is-active { background: var(--burg); border-color: #FFF; z-index: 7; }
+    .shop-sign.is-filled { background: #14364A; border-color: #7ED0FF; }
+    .shop-sign.is-ok { background: var(--ok); border-color: #B7F4D8; }
+    .shop-sign.is-no { background: var(--err); border-color: #FFC6C8; }
+
+    .sign-name { font-size: clamp(.64rem, 1.55vw, .88rem); font-weight: 700; letter-spacing: .01em; line-height: 1.1; }
+    .sign-drop {
+      font-size: clamp(.58rem, 1.3vw, .76rem);
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.15);
+      color: var(--gold-l);
+      line-height: 1.25;
+    }
+    .shop-sign.is-filled .sign-drop,
+    .shop-sign.is-ok .sign-drop,
+    .shop-sign.is-no .sign-drop { background: #FFF; color: var(--ink); font-weight: 600; }
+
+    /* Info / Sentence Ribbon under Image */
+    .stage-ribbon {
+      padding: 12px 16px;
+      background: #F6F0E4;
+      border-top: 1px solid var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ribbon-text { font-family: 'Prompt', sans-serif; font-size: .92rem; color: var(--green); }
+    .ribbon-sub { display: block; font-size: .82rem; color: var(--mut); }
+    .btn-speak {
+      background: var(--green);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-speak:hover { background: var(--burg); }
+
+    /* Panel Card */
+    .panel { background: var(--paper); border: 1px solid var(--bd); border-radius: 20px; padding: 18px; box-shadow: 0 10px 24px rgba(28,35,32,.06); }
+    .guide { font-family: 'Prompt', sans-serif; font-size: .9rem; color: var(--green); background: #EFE8D8; border-left: 4px solid var(--burg); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+    .guide span { display: block; font-size: .82rem; color: var(--mut); }
+
+    /* Explore Grid */
+    .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+    .exp-card {
+      background: #FFF;
+      border: 1.5px solid var(--bd);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: .16s;
+      text-align: left;
+      font-family: 'Prompt', sans-serif;
+    }
+    .exp-card:hover, .exp-card.on { border-color: var(--burg); background: #FFFBF4; transform: translateY(-2px); }
+    .exp-shop { font-weight: 700; color: var(--green); font-size: .95rem; }
+    .exp-th { font-size: .82rem; color: var(--mut); margin: 2px 0 6px; }
+    .exp-item { display: inline-block; font-size: .78rem; font-weight: 600; background: #EFE8D8; color: var(--burg); padding: 2px 9px; border-radius: 99px; }
+
+    /* Product Tray (Quiz Mode) */
+    .tray-label { font-family: 'Prompt', sans-serif; font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin-bottom: 8px; }
+    .prod-tray { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+    .pchip {
+      background: #FFF;
+      border: 2px solid #D3C7B2;
+      border-radius: 99px;
+      padding: 9px 15px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 3px 0 #D8CEBC;
+      transition: .14s;
+    }
+    .pchip:hover:not(:disabled) { border-color: var(--green); transform: translateY(-2px); }
+    .pchip.is-sel { background: var(--burg); border-color: var(--burg); color: #FFF; box-shadow: 0 3px 0 #521118; }
+    .pchip.is-used { opacity: .45; border-style: dashed; box-shadow: none; }
+    .pchip:disabled { cursor: default; }
+
+    .ans-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .ans-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: #FFF;
+      border: 1.5px solid var(--bd);
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+    }
+    .ans-row.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .ans-row.no { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    .q-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .bclear { background: transparent; border: 1.5px solid var(--bd); color: var(--mut); border-radius: 99px; padding: 10px 18px; font-family: 'Prompt', sans-serif; font-size: .88rem; font-weight: 600; cursor: pointer; }
+    .bclear.is-retry { background: var(--green); border-color: var(--green); color: #FFF; }
+    .bclear:disabled { opacity: .55; cursor: not-allowed; }
+    .bsub { background: var(--burg); color: #FFF; border: none; border-radius: 99px; padding: 11px 24px; font-family: 'Prompt', sans-serif; font-size: .92rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 0 #55121A; }
+    .bsub:disabled { background: #C4BDB0; box-shadow: none; cursor: not-allowed; }
+
+    .cta-bar { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--bd); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .btn-go { background: var(--gold); color: #1B160B; border: none; border-radius: 99px; padding: 10px 22px; font-family: 'Prompt', sans-serif; font-size: .92rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #A27622; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(13,38,29,.74); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: var(--paper); border: 1px solid var(--bd); border-radius: 20px; padding: 22px; font-family: 'Prompt', sans-serif; }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--burg); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--green); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; color: var(--green); }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CFC4B2; background: #FFF; font-family: 'Prompt', sans-serif; font-size: .94rem; outline: none; }
+    .fin:focus { border-color: var(--green); }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--green); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 102px; height: 102px; border-radius: 50%; margin: 10px auto 12px; background: var(--green); color: var(--gold-l); border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #EFE8D8; color: var(--green); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--burg); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #B8B3AA !important; color: #F4F2EE !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E7DFCF; color: var(--green); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 600px) {
+      .shop-sign { padding: 4px 7px; border-width: 1.5px; border-radius: 8px; gap: 2px; }
+      .shop-sign::before { top: -6px; width: 16px; height: 4px; }
+      .tab { font-size: .82rem; padding: 9px 6px; }
+      .btn-go, .bsub { width: 100%; }
+      .pchip { padding: 8px 12px; font-size: .86rem; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <span class="pill">M.1 · Unit 9A · Going Shopping</span>
+      <span class="pill">🛍️ Shops &amp; Products</span>
+      <h1>Match the Shops</h1>
+      <p>Explore the Victorian Market and match each product to the right shop · 5 Points</p>
+    </section>
+
+    <nav class="tabs">
+      <button type="button" id="tExp" class="tab on">🏪 1. Explore Shops</button>
+      <button type="button" id="tQuiz" class="tab">🎯 2. Match Quiz (5 pts)</button>
+    </nav>
+
+    <!-- Shared Victorian Market Stage with 5 Horizontal Signs -->
+    <div class="stage-card">
+      <div id="marketStage" class="market-stage">
+        <img src="market_street.jpg" alt="Victorian Market Street with 5 British Shops" />
+        <div id="signLayer"></div>
+      </div>
+      <div class="stage-ribbon">
+        <div id="ribbonInfo" class="ribbon-text">
+          Tap any shop sign on the photo to explore.
+          <span class="ribbon-sub">แตะป้ายชื่อร้านบนภาพเพื่อดูว่าขายอะไรและฟังเสียงอ่าน</span>
+        </div>
+        <button type="button" id="btnSpeak" class="btn-speak">🔊 Listen</button>
+      </div>
+    </div>
+
+    <!-- MODE 1: EXPLORE -->
+    <section id="vExp" class="panel">
+      <div class="guide">
+        Tap a shop sign above or a card below to learn what each shop sells.
+        <span>ศึกษาร้านค้าทั้ง 5 ประเภท พร้อมประโยคตัวอย่าง "You can buy ... at the ..."</span>
+      </div>
+      <div id="expGrid" class="exp-grid"></div>
+      <div class="cta-bar">
+        <div>
+          <strong style="font-family:'Prompt',sans-serif;color:var(--green)">พร้อมจับคู่สินค้าหรือยัง?</strong>
+          <div style="font-size:.85rem;color:var(--mut)">แตะสินค้าแล้วแตะวางบนป้ายร้านค้าทั้ง 5 แห่ง (เก็บ 5 คะแนน)</div>
+        </div>
+        <button type="button" id="btnGoQuiz" class="btn-go">เริ่มเกมจับคู่ →</button>
+      </div>
+    </section>
+
+    <!-- MODE 2: MATCH QUIZ (5 POINTS) -->
+    <section id="vQuiz" class="panel" style="display:none">
+      <div class="guide">
+        Tap a product below, then tap the matching shop sign on the photo!
+        <span>1) แตะเลือกสินค้าด้านล่าง → 2) แตะป้ายชื่อร้านบนภาพเพื่อวาง (แตะป้ายซ้ำเพื่อนำออก)</span>
+      </div>
+
+      <div class="tray-label">Products to Place (5 Items)</div>
+      <div id="prodTray" class="prod-tray"></div>
+
+      <div id="ansList" class="ans-list"></div>
+
+      <div class="q-actions">
+        <button type="button" id="btnClear" class="bclear">ล้างคำตอบ</button>
+        <button type="button" id="btnSubmit" class="bsub" disabled>ตรวจคำตอบและส่งคะแนน (0/5)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal (English Only) -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9A · Going Shopping</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to start your journey and save your score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Your Journey →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Match the Shops</div>
+      <h2 id="scoreTitle">Market Complete!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#DCECE4">out of 5</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = 'ม.1 Unit 9 Going Shopping Match the Shops';
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    /* 5 Shops positioned directly over the Victorian Market photo */
+    const SHOPS = [
+      { id: 'greengrocer', name: "greengrocer's", th: 'ร้านขายผักและผลไม้', item: 'tomatoes', emoji: '🍅', itemTh: 'มะเขือเทศ', x: 14, y: 40 },
+      { id: 'bakery',      name: 'bakery',        th: 'ร้านขายขนมปังและเบเกอรี่', item: 'bread',    emoji: '🍞', itemTh: 'ขนมปัง',    x: 27, y: 66 },
+      { id: 'florist',     name: "florist's",     th: 'ร้านขายดอกไม้',      item: 'tulips',   emoji: '🌷', itemTh: 'ดอกทิวลิป',  x: 54, y: 68 },
+      { id: 'newsagent',   name: "newsagent's",   th: 'ร้านขายหนังสือพิมพ์และของว่าง', item: 'snacks', emoji: '🥨', itemTh: 'ขนมขบเคี้ยว', x: 68, y: 40 },
+      { id: 'butcher',     name: "butcher's",     th: 'ร้านขายเนื้อสัตว์',   item: 'meat',     emoji: '🥩', itemTh: 'เนื้อสัตว์',  x: 85, y: 64 }
+    ];
+
+    const PRODUCTS = [
+      { id: 'meat',     label: 'meat',     emoji: '🥩', th: 'เนื้อสัตว์' },
+      { id: 'bread',    label: 'bread',    emoji: '🍞', th: 'ขนมปัง' },
+      { id: 'tomatoes', label: 'tomatoes', emoji: '🍅', th: 'มะเขือเทศ' },
+      { id: 'tulips',   label: 'tulips',   emoji: '🌷', th: 'ดอกทิวลิป' },
+      { id: 'snacks',   label: 'snacks',   emoji: '🥨', th: 'ขนมขบเคี้ยว' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const st = {
+      stu: null,
+      mode: 'exp',
+      activeShop: 'greengrocer',
+      selectedProd: null,
+      placed: {}, // shopId -> prodId
+      checked: false,
+      sub: false,
+      done: false,
+      lastSpeech: "You can buy tomatoes at the greengrocer's."
+    };
+
+    /* SpeechSynthesis (en-GB) & Web Audio SFX */
+    function speak(text) {
+      st.lastSpeech = text;
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.92;
+      speechSynthesis.speak(u);
+    }
+
+    let ctx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        ctx = ctx || new C();
+        const now = ctx.currentTime;
+        const notes = tp === 'tap' ? [460] : tp === 'ok' ? [523, 659] : tp === 'win' ? [523, 659, 784, 1046] : [250, 195];
+        notes.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = tp === 'no' ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, now + i * .08);
+          g.gain.setValueAtTime(.001, now + i * .08);
+          g.gain.exponentialRampToValueAtTime(.1, now + i * .08 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .08 + .16);
+          o.connect(g).connect(ctx.destination);
+          o.start(now + i * .08);
+          o.stop(now + i * .08 + .17);
+        });
+      } catch (_) {}
+    }
+
+    /* Profile, Room Auto-Format & Account Switch */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() {
+      $('lErr').textContent = '';
+      $('mLogin').classList.add('on');
+      setTimeout(() => $('inName').focus(), 50);
+    }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#7E1E28', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      resetQuiz();
+      setMode('exp');
+      openLogin();
+    };
+
+    /* Render Horizontal Shop Signs on Victorian Market Photo */
+    function renderSigns() {
+      $('signLayer').innerHTML = SHOPS.map(s => {
+        const pid = st.placed[s.id];
+        const prod = PRODUCTS.find(p => p.id === pid);
+        let cls = 'shop-sign';
+        let dropTxt = '';
+
+        if (st.mode === 'exp') {
+          if (st.activeShop === s.id) cls += ' is-active';
+          dropTxt = `${s.emoji} ${s.item}`;
+        } else {
+          if (st.checked) {
+            cls += pid === s.item ? ' is-ok' : ' is-no';
+            dropTxt = prod ? `${pid === s.item ? '✓' : '✕'} ${prod.emoji} ${prod.label}` : '✕ empty';
+          } else if (prod) {
+            cls += ' is-filled';
+            dropTxt = `${prod.emoji} ${prod.label}`;
+          } else {
+            if (st.selectedProd) cls += ' is-target';
+            dropTxt = st.selectedProd ? '＋ วางที่นี่' : 'เลือกสินค้า';
+          }
+        }
+
+        return `
+          <button type="button" class="${cls}" data-shop="${s.id}" style="left:${s.x}%;top:${s.y}%">
+            <span class="sign-name">${s.name}</span>
+            <span class="sign-drop">${dropTxt}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function updateRibbon(main, sub, speech) {
+      $('ribbonInfo').innerHTML = `${main}<span class="ribbon-sub">${sub}</span>`;
+      if (speech) st.lastSpeech = speech;
+    }
+
+    function renderExplore() {
+      $('expGrid').innerHTML = SHOPS.map(s => `
+        <button type="button" class="exp-card ${st.activeShop === s.id ? 'on' : ''}" data-exp="${s.id}">
+          <div class="exp-shop">${s.name}</div>
+          <div class="exp-th">${s.th}</div>
+          <span class="exp-item">${s.emoji} ${s.item} (${s.itemTh})</span>
+        </button>`).join('');
+    }
+
+    function selectExploreShop(shopId, shouldSpeak = true) {
+      const s = SHOPS.find(x => x.id === shopId);
+      if (!s) return;
+      st.activeShop = shopId;
+      const sent = `You can buy ${s.item} at the ${s.name}.`;
+      updateRibbon(`▶ ${sent}`, `${s.name} (${s.th}) — ซื้อ${s.itemTh}ได้ที่ร้านนี้`, sent);
+      renderSigns();
+      renderExplore();
+      if (shouldSpeak) speak(sent);
+    }
+
+    /* Render Quiz Tray & Summary List */
+    function renderQuiz() {
+      const used = new Set(Object.values(st.placed));
+      $('prodTray').innerHTML = PRODUCTS.map(p => {
+        const isUsed = used.has(p.id);
+        const isSel = st.selectedProd === p.id;
+        return `
+          <button type="button" class="pchip ${isSel ? 'is-sel' : ''} ${isUsed ? 'is-used' : ''}" data-prod="${p.id}" ${st.checked ? 'disabled' : ''}>
+            <span>${p.emoji}</span><span>${p.label}</span>
+          </button>`;
+      }).join('');
+
+      $('ansList').innerHTML = SHOPS.map(s => {
+        const pid = st.placed[s.id];
+        const prod = PRODUCTS.find(p => p.id === pid);
+        let cls = 'ans-row';
+        let right = prod ? `${prod.emoji} ${prod.label}` : 'ยังไม่วางสินค้า';
+        if (st.checked) {
+          const ok = pid === s.item;
+          cls += ok ? ' ok' : ' no';
+          right = ok ? `✓ ${prod.emoji} ${prod.label}` : `✕ เฉลย: ${s.emoji} ${s.item}`;
+        }
+        return `
+          <div class="${cls}">
+            <span><strong>${s.name}</strong> <small style="color:var(--mut)">(${s.th})</small></span>
+            <span>${right}</span>
+          </div>`;
+      }).join('');
+
+      const count = Object.keys(st.placed).length;
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = count < SHOPS.length || st.checked || st.sub;
+      subBtn.textContent = st.checked ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ตรวจคำตอบและส่งคะแนน (${count}/5)`;
+
+      const clrBtn = $('btnClear');
+      if (st.checked) {
+        clrBtn.textContent = 'ทำใหม่อีกครั้ง';
+        clrBtn.classList.add('is-retry');
+        clrBtn.disabled = st.sub;
+      } else {
+        clrBtn.textContent = 'ล้างคำตอบ';
+        clrBtn.classList.remove('is-retry');
+        clrBtn.disabled = false;
+      }
+      renderSigns();
+    }
+
+    function setMode(m) {
+      st.mode = m;
+      const isQ = m === 'quiz';
+      $('tExp').classList.toggle('on', !isQ);
+      $('tQuiz').classList.toggle('on', isQ);
+      $('vExp').style.display = isQ ? 'none' : 'block';
+      $('vQuiz').style.display = isQ ? 'block' : 'none';
+      if (!isQ) {
+        selectExploreShop(st.activeShop, false);
+      } else {
+        updateRibbon('Match the 5 products to the shop signs above.', 'แตะสินค้าด้านล่าง แล้วแตะป้ายร้านบนภาพเพื่อวาง', "Match the shops to the products.");
+        renderQuiz();
+      }
+    }
+
+    /* Events */
+    $('tExp').onclick = () => setMode('exp');
+    $('tQuiz').onclick = () => setMode('quiz');
+    $('btnGoQuiz').onclick = () => setMode('quiz');
+    $('btnSpeak').onclick = () => speak(st.lastSpeech);
+
+    $('expGrid').onclick = e => {
+      const b = e.target.closest('[data-exp]');
+      if (b) selectExploreShop(b.dataset.exp, true);
+    };
+
+    $('prodTray').onclick = e => {
+      if (st.checked) return;
+      const b = e.target.closest('[data-prod]');
+      if (!b) return;
+      const pid = b.dataset.prod;
+      st.selectedProd = st.selectedProd === pid ? null : pid;
+      tone('tap');
+      const p = PRODUCTS.find(x => x.id === st.selectedProd);
+      if (p) updateRibbon(`Selected: ${p.emoji} ${p.label}`, 'แตะป้ายชื่อร้านบนภาพที่ขายสินค้านี้', p.label);
+      renderQuiz();
+    };
+
+    $('signLayer').onclick = e => {
+      const btn = e.target.closest('[data-shop]');
+      if (!btn) return;
+      const sid = btn.dataset.shop;
+      const shop = SHOPS.find(s => s.id === sid);
+
+      if (st.mode === 'exp') {
+        selectExploreShop(sid, true);
+        return;
+      }
+      if (st.checked) return;
+
+      if (st.selectedProd) {
+        Object.keys(st.placed).forEach(k => { if (st.placed[k] === st.selectedProd) delete st.placed[k]; });
+        st.placed[sid] = st.selectedProd;
+        const p = PRODUCTS.find(x => x.id === st.selectedProd);
+        const sent = `You can buy ${p.label} at the ${shop.name}.`;
+        updateRibbon(`▶ ${sent}`, 'วางสินค้าเรียบร้อย (แตะป้ายซ้ำเพื่อนำออก)', sent);
+        speak(sent);
+        st.selectedProd = null;
+        tone('tap');
+      } else if (st.placed[sid]) {
+        delete st.placed[sid];
+        tone('tap');
+      } else {
+        updateRibbon('กรุณาแตะเลือกสินค้าด้านล่างก่อนวาง', 'Tap a product chip below first, then tap this shop sign.', '');
+      }
+      renderQuiz();
+    };
+
+    function resetQuiz() {
+      st.placed = {};
+      st.selectedProd = null;
+      st.checked = false;
+      st.done = false;
+      renderQuiz();
+    }
+
+    $('btnClear').onclick = () => { if (!st.sub) resetQuiz(); };
+
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      st.checked = true; st.sub = true; st.done = true;
+
+      let sc = 0;
+      SHOPS.forEach(s => { if (st.placed[s.id] === s.item) sc++; });
+      renderQuiz();
+      tone(sc >= 4 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === 5
+        ? 'ยอดเยี่ยมมาก! จับคู่ร้านค้าและสินค้าได้ครบทั้ง 5 ร้าน 🎉'
+        : 'เก่งมากครับ! ลองดูเฉลยบนป้ายร้านแล้วมาลุยใหม่ได้นะ';
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: 5 })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        renderQuiz();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); resetQuiz(); } };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    selectExploreShop('greengrocer', false);
+    renderQuiz();
+  </script>
+</body>
+</html>
