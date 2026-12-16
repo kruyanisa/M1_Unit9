@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Modern Living: Ask and Answer — M.1 Unit 9</title>
+
+  <!-- Classroom Core Config & SweetAlert2 -->
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Editorial London Architecture Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F4F7F9;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --border: #DCE5EE;
+      --navy: #0F2942;
+      --navy-deep: #081726;
+      --amber: #E28413;
+      --coral: #D64545;
+      --emerald: #1B8A5A;
+      --emerald-bg: #E7F7EF;
+      --red-bg: #FDECEC;
+      --ink: #172330;
+      --muted: #5E6E7E;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow: 0 12px 32px rgba(15, 41, 66, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #E2EDF4 0%, transparent 45%),
+        radial-gradient(circle at 90% 12%, #F9EFE4 0%, transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Student Profile Bar ===== */
+    .profile-bar {
+      display: none;
+      background: var(--navy);
+      color: #F1F6FA;
+      padding: 8px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      border-bottom: 3px solid var(--amber);
+    }
+    .profile-bar.visible { display: block; }
+    .profile-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .profile-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .profile-badge {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #FFE1A8;
+    }
+    .btn-switch {
+      background: transparent;
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-switch:hover { background: var(--coral); border-color: var(--coral); }
+
+    /* ===== Page Shell ===== */
+    .shell {
+      max-width: 920px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    /* Hero Header Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #153859 60%, #1A4670 100%);
+      color: #FFF;
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: 0 14px 34px rgba(15, 41, 66, 0.18);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #2B7BBB 0 20%,
+        #D99616 20% 40%,
+        #189A7E 40% 60%,
+        #E35B5B 60% 80%,
+        #7D4E9E 80% 100%
+      );
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .unit-pill {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #FFE3AD;
+    }
+    .mode-pill {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(10, 52, 80, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #DDEBF6;
+    }
+    .hero-title {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      margin-top: 4px;
+      font-size: 0.96rem;
+      color: #DCECF5;
+    }
+
+    /* Activity Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(15, 41, 66, 0.04);
+      margin-bottom: 18px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .mode-tab.active {
+      background: var(--navy);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.22);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.24s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Stage Card (London Street Image) ===== */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .stage-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0D161E;
+      overflow: hidden;
+    }
+    .stage-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .stage-caption {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== Mode 1: Dialogue Explorer ===== */
+    .dialogue-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .dialogue-guide {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      color: var(--navy);
+      background: #EAF2F8;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+    .dialogue-guide span { display: block; font-size: 0.82rem; color: var(--muted); }
+
+    .dialogue-list { display: flex; flex-direction: column; gap: 12px; }
+    .dialog-bubble {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .dialog-bubble.speaker-a {
+      background: #F0F6FA;
+      border: 1.5px solid #D2E4F0;
+    }
+    .dialog-bubble.speaker-b {
+      background: #FAF3E6;
+      border: 1.5px solid #F3E2C4;
+    }
+    .speaker-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .speaker-a .speaker-badge { background: var(--navy); color: #FFF; }
+    .speaker-b .speaker-badge { background: var(--amber); color: #FFF; }
+
+    .dialog-content { flex: 1; }
+    .dialog-text {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .dialog-th {
+      font-size: 0.86rem;
+      color: #556270;
+      margin-top: 4px;
+    }
+    .shop-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .shop-tag.boots { background: #2B7BBB; color: #FFF; }
+    .shop-tag.harrods { background: #7D4E9E; color: #FFF; }
+    .shop-tag.hamleys { background: #E35B5B; color: #FFF; }
+    .shop-tag.waterstones { background: #189A7E; color: #FFF; }
+    .shop-tag.greggs { background: #D99616; color: #FFF; }
+
+    .btn-speak-line {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--navy);
+      transition: all 0.16s ease;
+    }
+    .btn-speak-line:hover { background: var(--navy); color: #FFF; border-color: var(--navy); }
+
+    .cta-quiz-bar {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .cta-text strong {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem;
+      color: var(--navy);
+      display: block;
+    }
+    .cta-text span { font-size: 0.88rem; color: var(--muted); }
+    .btn-go-quiz {
+      background: var(--amber);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #B66B17;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-go-quiz:hover { filter: brightness(1.05); }
+    .btn-go-quiz:active { transform: translateY(3px); box-shadow: 0 1px 0 #B66B17; }
+
+    /* ===== Mode 2: 5-Question Quiz ===== */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .q-counter {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .q-dots { display: flex; gap: 6px; }
+    .q-dot {
+      width: 24px;
+      height: 8px;
+      border-radius: 999px;
+      background: #DCE5EE;
+      transition: background 0.2s ease;
+    }
+    .q-dot.current { background: var(--amber); }
+    .q-dot.correct { background: var(--emerald); }
+    .q-dot.wrong { background: var(--coral); }
+
+    .question-prompt-box {
+      background: #F0F5FA;
+      border: 1.5px solid #D2E4F0;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .q-dialog-role {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .q-text {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .btn-q-audio {
+      background: var(--navy);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 var(--navy-deep);
+    }
+    .btn-q-audio:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--navy-deep); }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .choice-btn {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #D0DCE7;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #FFF;
+      transform: translateY(-2px);
+    }
+    .choice-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #D0DCE7; }
+    .choice-btn:disabled { cursor: default; }
+    .choice-btn .choice-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(15, 41, 66, 0.08);
+      color: var(--navy);
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .choice-btn.is-correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald);
+      box-shadow: 0 4px 0 #9CD8BE;
+    }
+    .choice-btn.is-correct .choice-letter { background: var(--emerald); color: #FFF; }
+    .choice-btn.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--coral);
+      color: var(--coral);
+      box-shadow: 0 4px 0 #EAB2B2;
+    }
+    .choice-btn.is-wrong .choice-letter { background: var(--coral); color: #FFF; }
+
+    .q-feedback {
+      display: none;
+      max-width: 680px;
+      margin: 16px auto 0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .q-feedback.show { display: block; animation: fadeIn 0.2s ease; }
+    .q-feedback.ok { background: var(--emerald-bg); color: var(--emerald); border: 1px solid #A8DFC6; }
+    .q-feedback.no { background: var(--red-bg); color: var(--coral); border: 1px solid #F0B6B6; }
+
+    .quiz-footer {
+      max-width: 680px;
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-next-q {
+      display: none;
+      background: var(--navy);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 28px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--navy-deep);
+    }
+    .btn-next-q.show { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Review View After Quiz */
+    .review-wrap { display: none; }
+    .review-wrap.show { display: block; animation: fadeIn 0.25s ease; }
+    .review-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .review-list { display: grid; gap: 10px; max-width: 680px; margin: 0 auto 18px; }
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+    }
+    .review-row.ok { background: var(--emerald-bg); border-color: var(--emerald); }
+    .review-row.no { background: var(--red-bg); border-color: var(--coral); }
+    .review-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(10, 26, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      font-family: 'Prompt', sans-serif;
+    }
+    .modal-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .modal-title {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0 6px;
+    }
+    .modal-desc {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD7E3;
+      background: #FFF;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--navy); }
+    .form-err {
+      color: var(--coral);
+      font-size: 0.8rem;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+    .btn-primary-full {
+      width: 100%;
+      background: var(--navy);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .btn-primary-full:hover { background: var(--navy-deep); }
+
+    .score-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      margin: 10px auto 12px;
+      background: var(--navy);
+      color: #FFE19C;
+      border: 4px solid var(--amber);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-num { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+    .score-den { font-size: 0.78rem; color: #DCEEF3; }
+    .save-status {
+      text-align: center;
+      font-size: 0.84rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--navy);
+      margin: 12px 0 16px;
+    }
+    .save-status.done { background: var(--emerald-bg); color: var(--emerald); }
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-try-again {
+      flex: 1;
+      background: var(--amber);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-try-again:disabled,
+    .btn-try-again.is-locked {
+      background: #B8C0C7 !important;
+      color: #F4F6F8 !important;
+      cursor: not-allowed !important;
+      opacity: 0.75;
+    }
+    .btn-close-modal {
+      background: #E8EFF5;
+      color: var(--navy);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===== Mobile Responsive ===== */
+    @media (max-width: 640px) {
+      .shell { margin: 12px auto 28px; padding: 0 10px; }
+      .hero-card { padding: 18px 16px; border-radius: 18px; }
+      .dialogue-box, .quiz-card { padding: 16px 12px; }
+      .choice-grid { grid-template-columns: 1fr; gap: 10px; }
+      .mode-tab { font-size: 0.84rem; padding: 10px 8px; }
+      .cta-quiz-bar { padding: 14px; }
+      .btn-go-quiz { width: 100%; }
+      .dialog-text { font-size: 1rem; }
+      .q-text { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student Profile Bar -->
+  <header id="profileBar" class="profile-bar" aria-label="Student Profile">
+    <div class="profile-inner">
+      <div class="profile-info">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="profile-badge" id="pfRoom">-</span>
+        <span class="profile-badge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSwitchAccount" class="btn-switch">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Hero Header Banner -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="unit-pill">M.1 · Unit 9 · Modern Living</span>
+        <span class="mode-pill">🗣️ Ask and Answer</span>
+      </div>
+      <h1 class="hero-title">Shopping in London</h1>
+      <p class="hero-sub">Ask and answer questions based on the text. 5 items · 5 Points</p>
+    </section>
+
+    <!-- Mode Switcher Tabs -->
+    <nav class="mode-tabs" aria-label="Activity Modes">
+      <button type="button" id="tabLearn" class="mode-tab active">💬 1. Read &amp; Practice Dialogue</button>
+      <button type="button" id="tabQuiz" class="mode-tab">🎯 2. Ask &amp; Answer Quiz (5 pts)</button>
+    </nav>
+
+    <!-- View 1: Dialogue Reading & Practice -->
+    <section id="learnView" class="view-section active">
+      <!-- London High Street Photographic Stage -->
+      <div class="stage-card">
+        <div class="stage-media">
+          <img src="london_street.jpg" alt="London High Street with Greggs, Boots, Hamleys, Waterstones, and Harrods" />
+        </div>
+        <div class="stage-caption">
+          <span>🇬🇧 London High Street: Greggs · Boots · Hamleys · Waterstones · Harrods</span>
+        </div>
+      </div>
+
+      <div class="dialogue-box">
+        <div class="dialogue-guide">
+          Ask and answer questions based on the text.
+          <span>อ่านบทสนทนาถาม-ตอบเกี่ยวกับการซื้อสินค้าในลอนดอน (กด 🔊 เพื่อฟังเสียงอ่าน)</span>
+        </div>
+
+        <div id="dialogueList" class="dialogue-list"></div>
+
+        <div class="cta-quiz-bar">
+          <div class="cta-text">
+            <strong>พร้อมทำแบบทดสอบหรือยัง?</strong>
+            <span>ตอบคำถาม 5 ข้อ (5 คะแนน) เพื่อบันทึกคะแนนลง Google Sheets</span>
+          </div>
+          <button type="button" id="btnStartQuiz" class="btn-go-quiz">เริ่มทำแบบฝึกหัด →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: 5-Question Multiple Choice Quiz -->
+    <section id="quizView" class="view-section">
+      <div class="quiz-card">
+        <div id="quizPlayWrap">
+          <div class="quiz-header">
+            <span id="qCounter" class="q-counter">Question 1 of 5</span>
+            <div id="qDots" class="q-dots"></div>
+          </div>
+
+          <div class="question-prompt-box">
+            <div>
+              <div class="q-dialog-role" id="qRole">A asks:</div>
+              <div class="q-text" id="qQuestionText">Where can I buy medicine?</div>
+            </div>
+            <button type="button" id="btnQAudio" class="btn-q-audio">🔊 Listen</button>
+          </div>
+
+          <div id="choiceGrid" class="choice-grid"></div>
+          <div id="qFeedback" class="q-feedback" role="status" aria-live="polite"></div>
+
+          <div class="quiz-footer">
+            <button type="button" id="btnNextQ" class="btn-next-q">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Review Summary After Quiz -->
+        <div id="reviewWrap" class="review-wrap">
+          <div id="reviewTitle" class="review-title">สรุปผลการตอบคำถามทั้ง 5 ข้อ</div>
+          <div id="reviewList" class="review-list"></div>
+          <div class="review-actions">
+            <button type="button" id="btnBackLearn" class="btn-close-modal">← กลับไปทบทวนบทสนทนา</button>
+            <button type="button" id="btnRetryOnPage" class="btn-try-again">ทำใหม่อีกครั้ง</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal (English Only) -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <div class="modal-kicker">Unit 9 · Modern Living</div>
+      <h2 id="loginTitle" class="modal-title">Student Check-In</h2>
+      <p class="modal-desc">Enter your details to start learning and save your score.</p>
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inName">Full Name</label>
+          <input id="inName" class="form-input" type="text" placeholder="e.g. Somchai Jaidee" required />
+        </div>
+        <div class="form-group">
+          <label for="inRoom">Class / Room</label>
+          <input id="inRoom" class="form-input" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inId">Student ID (5 digits)</label>
+          <input id="inId" class="form-input" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginErr" class="form-err"></div>
+        <button type="submit" class="btn-primary-full">Start Activity →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-kicker">Ask and Answer Quiz</div>
+      <h2 id="scoreTitle" class="modal-title">Well Done!</h2>
+      <div class="score-circle">
+        <span id="scoreVal" class="score-num">0</span>
+        <span class="score-den">out of 5</span>
+      </div>
+      <p id="scoreMsg" class="modal-desc" style="margin-bottom:0;"></p>
+      <div id="saveStatus" class="save-status">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="modal-actions">
+        <button type="button" id="btnCloseScore" class="btn-close-modal">ดูเฉลย</button>
+        <button type="button" id="btnTryAgain" class="btn-try-again is-locked" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. DIALOGUE & QUIZ DATA (5 ITEMS · 5 POINTS)
+       ============================================================ */
+    const LESSON_NAME = 'ม.1 Unit 9 Modern Living Ask and Answer';
+    const STORAGE_KEY = 'kruyanisa_m1_student_profile';
+
+    const DIALOGUE_LINES = [
+      { speaker: 'A', text: 'Where can I buy medicine?', th: 'ฉันจะซื้อยารักษาโรคได้ที่ไหน?', shop: 'Boots', tag: 'chemist\'s' },
+      { speaker: 'B', text: 'At Boots. Where can I buy jewellery?', th: 'ที่ร้าน Boots (ร้านขายยา) แล้วฉันจะซื้อเครื่องประดับได้ที่ไหน?', shop: 'Harrods', tag: 'department store' },
+      { speaker: 'A', text: 'At Harrods. Where can I buy toys?', th: 'ที่ห้าง Harrods แล้วฉันจะซื้อของเล่นได้ที่ไหน?', shop: 'Hamleys & Harrods', tag: 'toy shop & department store' },
+      { speaker: 'B', text: 'At Hamleys and Harrods. Where can I buy books?', th: 'ที่ร้าน Hamleys และห้าง Harrods แล้วฉันจะซื้อหนังสือได้ที่ไหน?', shop: 'Waterstones', tag: 'bookshop' },
+      { speaker: 'A', text: 'At Waterstones. Where can I buy sausage rolls?', th: 'ที่ร้าน Waterstones แล้วฉันจะซื้อซอสเซจโรล (พายไส้กรอก) ได้ที่ไหน?', shop: 'Greggs', tag: 'bakery' },
+      { speaker: 'B', text: 'At Greggs. They specialize in savory bakery products!', th: 'ที่ร้าน Greggs เลย! พวกเขาเชี่ยวชาญด้านขนมอบคาวโดยเฉพาะ', shop: 'Greggs', tag: 'bakery' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        role: 'A asks:',
+        question: 'Where can I buy medicine?',
+        th: 'ฉันสามารถซื้อยารักษาโรคได้ที่ไหน?',
+        answer: 'At Boots.',
+        choices: ['At Boots.', 'At Greggs.', 'At Waterstones.', 'At Hamleys.'],
+        explain: 'You can buy medicine and beauty products at Boots (chemist\'s).'
+      },
+      {
+        id: 'q2',
+        role: 'A asks:',
+        question: 'Where can I buy jewellery?',
+        th: 'ฉันสามารถซื้อเครื่องประดับได้ที่ไหน?',
+        answer: 'At Harrods.',
+        choices: ['At Boots.', 'At Harrods.', 'At Waterstones.', 'At Greggs.'],
+        explain: 'You can buy jewellery, luxury items, and diamond rings at Harrods department store.'
+      },
+      {
+        id: 'q3',
+        role: 'A asks:',
+        question: 'Where can I buy toys?',
+        th: 'ฉันสามารถซื้อของเล่นได้ที่ไหน?',
+        answer: 'At Hamleys and Harrods.',
+        choices: ['At Boots and Greggs.', 'At Waterstones and Harrods.', 'At Hamleys and Harrods.', 'At Greggs and Waterstones.'],
+        explain: 'You can buy toys at Hamleys (world\'s oldest toy shop) and Harrods department store.'
+      },
+      {
+        id: 'q4',
+        role: 'A asks:',
+        question: 'Where can I buy books?',
+        th: 'ฉันสามารถซื้อหนังสือได้ที่ไหน?',
+        answer: 'At Waterstones.',
+        choices: ['At Hamleys.', 'At Boots.', 'At Greggs.', 'At Waterstones.'],
+        explain: 'You can buy all kinds of books at Waterstones (England\'s largest bookshop chain).'
+      },
+      {
+        id: 'q5',
+        role: 'A asks:',
+        question: 'Where can I buy sausage rolls?',
+        th: 'ฉันสามารถซื้อซอสเซจโรล (พายไส้กรอก) ได้
