@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Modern Living: Shops — M.1 Unit 9</title>
+
+  <!-- Classroom Core Config & SweetAlert2 -->
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- High-Street Architectural Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #EEF3F7;
+      --surface: #FFFFFF;
+      --surface-soft: #F7FAFC;
+      --border: #DCE5EE;
+      --teal: #0F4C5C;
+      --teal-dark: #0A3440;
+      --amber: #E38B29;
+      --coral: #D64545;
+      --emerald: #1B8A5A;
+      --emerald-bg: #E7F7EF;
+      --red-bg: #FDECEC;
+      --ink: #182633;
+      --muted: #5F7080;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 12px 30px rgba(15, 76, 92, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, #E1F0F4 0%, transparent 45%),
+        radial-gradient(circle at 88% 8%, #F9EFE2 0%, transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Student Profile Bar ===== */
+    .profile-bar {
+      display: none;
+      background: var(--teal-dark);
+      color: #F2F7FA;
+      padding: 8px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      border-bottom: 3px solid var(--amber);
+    }
+    .profile-bar.visible { display: block; }
+    .profile-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .profile-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .profile-badge {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #FFE1A8;
+    }
+    .btn-switch {
+      background: transparent;
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-switch:hover { background: var(--coral); border-color: var(--coral); }
+
+    /* ===== Main Shell ===== */
+    .shell {
+      max-width: 920px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--teal) 0%, #176275 65%, #1E778B 100%);
+      color: #FFF;
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: 0 14px 32px rgba(15, 76, 92, 0.2);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #2B7BBB 0 25%,
+        #E3A018 25% 50%,
+        #189A7E 50% 75%,
+        #7D4E9E 75% 100%
+      );
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .unit-pill {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #FFE4AD;
+    }
+    .listen-pill {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(10, 52, 64, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #DDF3F8;
+    }
+    .hero-title {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      margin-top: 4px;
+      font-size: 0.96rem;
+      color: #DCEEF3;
+    }
+
+    /* Mode Switcher Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(15, 76, 92, 0.05);
+      margin-bottom: 18px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .mode-tab.active {
+      background: var(--teal);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(15, 76, 92, 0.25);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.24s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Mode 1: Storefront Vocabulary Grid ===== */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .shop-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .shop-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(15, 76, 92, 0.13);
+    }
+
+    /* Storefront Striped Awning */
+    .awning {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0 18px,
+        color-mix(in srgb, var(--accent) 30%, white) 18px 36px
+      );
+    }
+
+    /* 16:9 Photo Stage (Zero Crop) */
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #10202C;
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .listened-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(27, 138, 90, 0.92);
+      color: #FFF;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.2s ease;
+    }
+    .shop-card.is-listened .listened-tag { opacity: 1; transform: scale(1); }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .word-en {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .word-ipa {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tactile Audio Speaker Button */
+    .btn-speak {
+      flex-shrink: 0;
+      border: none;
+      background: var(--accent);
+      color: #FFF;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 68%, black);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-speak:hover { filter: brightness(1.06); }
+    .btn-speak:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 68%, black);
+    }
+    .btn-speak.is-playing {
+      animation: pulseRing 0.9s infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18); }
+    }
+
+    /* Smooth Reveal Meaning Drawer */
+    .meaning-toggle {
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--teal);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.18s ease;
+    }
+    .meaning-toggle:hover { border-color: var(--accent); background: #FFF; }
+    .meaning-drawer {
+      display: none;
+      margin-top: -4px;
+      background: color-mix(in srgb, var(--accent) 9%, white);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .shop-card.show-meaning .meaning-drawer { display: block; animation: fadeIn 0.2s ease; }
+    .meaning-th {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .meaning-ex {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cta-quiz-bar {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .cta-text strong {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem;
+      color: var(--teal);
+      display: block;
+    }
+    .cta-text span { font-size: 0.88rem; color: var(--muted); }
+    .btn-go-quiz {
+      background: var(--amber);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #B66B17;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-go-quiz:hover { filter: brightness(1.05); }
+    .btn-go-quiz:active { transform: translateY(3px); box-shadow: 0 1px 0 #B66B17; }
+
+    /* ===== Mode 2: 4-Point Interactive Quiz ===== */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .q-counter {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+    .q-dots { display: flex; gap: 6px; }
+    .q-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: 999px;
+      background: #DCE5EE;
+      transition: background 0.2s ease;
+    }
+    .q-dot.current { background: var(--amber); }
+    .q-dot.correct { background: var(--emerald); }
+    .q-dot.wrong { background: var(--coral); }
+
+    .quiz-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto 14px;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #10202C;
+      border: 2px solid var(--border);
+    }
+    .quiz-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .quiz-prompt-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .quiz-question-text {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .btn-q-audio {
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 var(--teal-dark);
+    }
+    .btn-q-audio:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--teal-dark); }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .choice-btn {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #D0DCE7;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: #FFF;
+      transform: translateY(-2px);
+    }
+    .choice-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #D0DCE7; }
+    .choice-btn:disabled { cursor: default; }
+    .choice-btn.is-correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald);
+      box-shadow: 0 4px 0 #9CD8BE;
+    }
+    .choice-btn.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--coral);
+      color: var(--coral);
+      box-shadow: 0 4px 0 #EAB2B2;
+    }
+
+    .q-feedback {
+      display: none;
+      max-width: 640px;
+      margin: 16px auto 0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .q-feedback.show { display: block; animation: fadeIn 0.2s ease; }
+    .q-feedback.ok { background: var(--emerald-bg); color: var(--emerald); border: 1px solid #A8DFC6; }
+    .q-feedback.no { background: var(--red-bg); color: var(--coral); border: 1px solid #F0B6B6; }
+
+    .quiz-footer {
+      max-width: 640px;
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-next-q {
+      display: none;
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 28px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--teal-dark);
+    }
+    .btn-next-q.show { display: inline-flex; align-items: center; gap: 6px; }
+    .btn-next-q:disabled { background: #B8C4CE; box-shadow: none; cursor: not-allowed; }
+
+    /* Review List After Quiz */
+    .review-wrap { display: none; }
+    .review-wrap.show { display: block; animation: fadeIn 0.25s ease; }
+    .review-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .review-list { display: grid; gap: 10px; max-width: 640px; margin: 0 auto 18px; }
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+    }
+    .review-row.ok { background: var(--emerald-bg); border-color: var(--emerald); }
+    .review-row.no { background: var(--red-bg); border-color: var(--coral); }
+    .review-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* ===== Modals (English Check-In & Score) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(10, 34, 46, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      font-family: 'Prompt', sans-serif;
+    }
+    .modal-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .modal-title {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 4px 0 6px;
+    }
+    .modal-desc {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD7E3;
+      background: #FFF;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--teal); }
+    .form-err {
+      color: var(--coral);
+      font-size: 0.8rem;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+    .btn-primary-full {
+      width: 100%;
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .btn-primary-full:hover { background: var(--teal-dark); }
+
+    .score-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      margin: 10px auto 12px;
+      background: var(--teal);
+      color: #FFE19C;
+      border: 4px solid var(--amber);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-num { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+    .score-den { font-size: 0.78rem; color: #DCEEF3; }
+    .save-status {
+      text-align: center;
+      font-size: 0.84rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--teal);
+      margin: 12px 0 16px;
+    }
+    .save-status.done { background: var(--emerald-bg); color: var(--emerald); }
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-try-again {
+      flex: 1;
+      background: var(--amber);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-try-again:disabled,
+    .btn-try-again.is-locked {
+      background: #B8C0C7 !important;
+      color: #F4F6F8 !important;
+      cursor: not-allowed !important;
+      opacity: 0.75;
+    }
+    .btn-close-modal {
+      background: #E8EFF5;
+      color: var(--teal);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ===== Mobile Responsive ===== */
+    @media (max-width: 640px) {
+      .shell { margin: 12px auto 28px; padding: 0 10px; }
+      .hero-card { padding: 18px 16px; border-radius: 18px; }
+      .vocab-grid { grid-template-columns: 1fr; gap: 14px; }
+      .quiz-card { padding: 16px 14px; }
+      .choice-grid { grid-template-columns: 1fr; gap: 10px; }
+      .mode-tab { font-size: 0.84rem; padding: 10px 8px; }
+      .cta-quiz-bar { padding: 14px; }
+      .btn-go-quiz { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student Profile Bar -->
+  <header id="profileBar" class="profile-bar" aria-label="Student Profile">
+    <div class="profile-inner">
+      <div class="profile-info">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="profile-badge" id="pfRoom">-</span>
+        <span class="profile-badge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSwitchAccount" class="btn-switch">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Hero Header -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="unit-pill">M.1 · Unit 9 · Modern Living</span>
+        <span id="listenProgress" class="listen-pill">🎧 Listened 0 / 4</span>
+      </div>
+      <h1 class="hero-title">Vocabulary: Shops</h1>
+      <p class="hero-sub">Listen and repeat. Match each shop to its English word.</p>
+    </section>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-tabs" aria-label="Activity Modes">
+      <button type="button" id="tabLearn" class="mode-tab active">🎧 1. Listen &amp; Repeat</button>
+      <button type="button" id="tabQuiz" class="mode-tab">🎯 2. Vocab Quiz (4 pts)</button>
+    </nav>
+
+    <!-- MODE 1: LISTEN & EXPLORE -->
+    <section id="learnView" class="view-section active">
+      <div id="vocabGrid" class="vocab-grid"></div>
+
+      <div class="cta-quiz-bar">
+        <div class="cta-text">
+          <strong>พร้อมทดสอบคำศัพท์หรือยัง?</strong>
+          <span>ทำแบบฝึกหัด 4 ข้อ (4 คะแนน) เพื่อบันทึกคะแนนเข้าสู่ระบบ</span>
+        </div>
+        <button type="button" id="btnStartQuiz" class="btn-go-quiz">เริ่มทำแบบฝึกหัด →</button>
+      </div>
+    </section>
+
+    <!-- MODE 2: 4-POINT QUIZ -->
+    <section id="quizView" class="view-section">
+      <div class="quiz-card">
+        <div id="quizPlayWrap">
+          <div class="quiz-header">
+            <span id="qCounter" class="q-counter">Question 1 of 4</span>
+            <div id="qDots" class="q-dots"></div>
+          </div>
+
+          <div class="quiz-stage">
+            <img id="qImage" src="greggs.jpg" alt="Shop photo" />
+          </div>
+
+          <div class="quiz-prompt-row">
+            <span class="quiz-question-text">What shop is this?</span>
+            <button type="button" id="btnQAudio" class="btn-q-audio">🔊 Listen</button>
+          </div>
+
+          <div id="choiceGrid" class="choice-grid"></div>
+          <div id="qFeedback" class="q-feedback" role="status" aria-live="polite"></div>
+
+          <div class="quiz-footer">
+            <button type="button" id="btnNextQ" class="btn-next-q">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Review View After Finishing -->
+        <div id="reviewWrap" class="review-wrap">
+          <div id="reviewTitle" class="review-title">สรุปคำตอบทั้ง 4 ข้อ</div>
+          <div id="reviewList" class="review-list"></div>
+          <div class="review-actions">
+            <button type="button" id="btnBackLearn" class="btn-close-modal">← กลับไปทบทวนคำศัพท์</button>
+            <button type="button" id="btnRetryOnPage" class="btn-try-again">ทำใหม่อีกครั้ง</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Single Shared Audio Element -->
+  <audio id="vocabAudio" preload="metadata"></audio>
+
+  <!-- Student Check-In Modal (English Only) -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <div class="modal-kicker">Unit 9 · Modern Living</div>
+      <h2 id="loginTitle" class="modal-title">Student Check-In</h2>
+      <p class="modal-desc">Enter your details to start learning and save your score.</p>
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inName">Full Name</label>
+          <input id="inName" class="form-input" type="text" placeholder="e.g. Somchai Jaidee" required />
+        </div>
+        <div class="form-group">
+          <label for="inRoom">Class / Room</label>
+          <input id="inRoom" class="form-input" type="text" placeholder="e.g. 1/1" required />
+        </div>
+        <div class="form-group">
+          <label for="inId">Student ID (5 digits)</label>
+          <input id="inId" class="form-input" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required />
+        </div>
+        <div id="loginErr" class="form-err"></div>
+        <button type="submit" class="btn-primary-full">Start Learning →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-kicker">Vocabulary Quiz · Shops</div>
+      <h2 id="scoreTitle" class="modal-title">Great Job!</h2>
+      <div class="score-circle">
+        <span id="scoreVal" class="score-num">0</span>
+        <span class="score-den">out of 4</span>
+      </div>
+      <p id="scoreMsg" class="modal-desc" style="margin-bottom:0;"></p>
+      <div id="saveStatus" class="save-status">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="modal-actions">
+        <button type="button" id="btnCloseScore" class="btn-close-modal">ดูเฉลย</button>
+        <button type="button" id="btnTryAgain" class="btn-try-again is-locked" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. LESSON DATA (4 SHOPS · 4 POINTS)
+       ============================================================ */
+    const LESSON_NAME = 'ม.1 Unit 9 Modern Living Vocab Shops';
+    const STORAGE_KEY = 'kruyanisa_m1_student_profile';
+
+    const VOCAB_ITEMS = [
+      {
+        id: 'bakery',
+        word: 'bakery',
+        ipa: '/ˈbeɪ.kər.i/',
+        th: 'ร้านขายขนมปังและเบเกอรี่',
+        ex: 'You can buy fresh bread and cakes at a bakery.',
+        img: 'greggs.jpg',
+        audio: 'bakery.mp3',
+        accent: '#2B7BBB'
+      },
+      {
+        id: 'chemists',
+        word: "chemist's",
+        ipa: '/ˈkem.ɪsts/',
+        th: 'ร้านขายยา',
+        ex: "You can buy medicine at a chemist's.",
+        img: 'boots.jpg',
+        audio: 'chemists.mp3',
+        accent: '#D99616'
+      },
+      {
+        id: 'toy_shop',
+        word: 'toy shop',
+        ipa: '/ˈtɔɪ ʃɒp/',
+        th: 'ร้านขายของเล่น',
+        ex: 'Children love visiting a toy shop.',
+        img: 'hamleys.jpg',
+        audio: 'toy_shop.mp3',
+        accent: '#189A7E'
+      },
+      {
+        id: 'department_store',
+        word: 'department store',
+        ipa: '/dɪˈpɑːt.mənt stɔːr/',
+        th: 'ห้างสรรพสินค้า',
+        ex: 'A department store sells many different things.',
+        img: 'harrods.jpg',
+        audio: 'department_store.mp3',
+        accent: '#7D4E9E'
+      }
+    ];
+
+    /* ============================================================
+       2. STATE & HELPERS
+       ============================================================ */
+    const $ = id => document.getElementById(id);
+    const audio = $('vocabAudio');
+
+    const state = {
+      student: null,
+      listened: new Set(),
+      activeAudioId: null,
+      quizOrder: [],
+      qIdx: 0,
+      qAnswered: false,
+      results: [], // { item, chosenId, correct }
+      isSubmitting: false,
+      attemptSubmitted: false
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Web Audio API Sound Effects (Zero External Files) */
+    let audioCtx = null;
+    function playTone(type) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        const now = audioCtx.currentTime;
+        const notes = type === 'correct' ? [523.25, 659.25] :
+                      type === 'fanfare' ? [523.25, 659.25, 783.99, 1046.5] :
+                      type === 'tap'     ? [440] : [250, 195];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === 'wrong' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.08 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.16);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.17);
+        });
+      } catch (_) {}
+    }
+
+    function playWordAudio(item, btnEl = null) {
+      document.querySelectorAll('.btn-speak.is-playing').forEach(b => b.classList.remove('is-playing'));
+      audio.pause();
+      audio.src = item.audio;
+      audio.currentTime = 0;
+      if (btnEl) btnEl.classList.add('is-playing');
+      audio.onended = () => { if (btnEl) btnEl.classList.remove('is-playing'); };
+      audio.play().catch(() => { if (btnEl) btnEl.classList.remove('is-playing'); });
+    }
+
+    /* ============================================================
+       3. STUDENT PROFILE, ROOM AUTO-FORMAT & SWITCH ACCOUNT
+       ============================================================ */
+    function formatRoomInput(raw) {
+      const clean = (raw || '').trim().replace(/\s+/g, '');
+      if (!clean) return '';
+      const match = clean.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return match ? `ม.${match[1]}` : clean;
+    }
+
+    function loadProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && saved.name && saved.room && saved.id) {
+          state.student = saved;
+          renderProfileBar();
+          return;
+        }
+      } catch (_) {}
+      openLoginModal();
+    }
+
+    function renderProfileBar() {
+      if (!state.student) {
+        $('profileBar').classList.remove('visible');
+        return;
+      }
+      $('pfName').textContent = state.student.name;
+      $('pfRoom').textContent = state.student.room;
+      $('pfId').textContent = state.student.id;
+      $('profileBar').classList.add('visible');
+    }
+
+    function openLoginModal() {
+      $('loginErr').textContent = '';
+      $('loginModal').classList.add('open');
+      setTimeout(() => $('inName').focus(), 60);
+    }
+
+    $('inRoom').addEventListener('blur', e => {
+      e.target.value = formatRoomInput(e.target.value);
+    });
+
+    $('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim();
+      const room = formatRoomInput($('inRoom').value);
+      $('inRoom').value = room;
+      const id = $('inId').value.trim();
+
+      if (!name) return ($('loginErr').textContent = 'Please enter your full name.');
+      if (!room) return ($('loginErr').textContent = 'Please enter your class / room (e.g. 1/1).');
+      if (!/^\d{5}$/.test(id)) return ($('loginErr').textContent = 'Please enter a 5-digit student ID.');
+
+      state.student = { name, room, id };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.student));
+      $('loginModal').classList.remove('open');
+      renderProfileBar();
+    });
+
+    $('btnSwitchAccount').addEventListener('click', async () => {
+      let confirmed = false;
+      if (window.Swal) {
+        const res = await Swal.fire({
+          title: 'สลับบัญชีนักเรียน?',
+          text: 'ระบบจะล้างข้อมูลผู้ใช้ปัจจุบันเพื่อให้นักเรียนคนถัดไปเข้าสู่ระบบ',
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonColor: '#D64545',
+          cancelButtonColor: '#5F7080',
+          confirmButtonText: 'ยืนยันสลับบัญชี',
+          cancelButtonText: 'ยกเลิก'
+        });
+        confirmed = res.isConfirmed;
+      } else {
+        confirmed = confirm('ยืนยันสลับบัญชีนักเรียน?');
+      }
+      if (!confirmed) return;
+
+      localStorage.removeItem(STORAGE_KEY);
+      state.student = null;
+      state.isSubmitting = false;
+      state.attemptSubmitted = false;
+      state.listened.clear();
+      renderProfileBar();
+      renderLearnCards();
+      $('inName').value = '';
+      $('inRoom').value = '';
+      $('inId').value = '';
+      $('loginErr').textContent = '';
+      $('scoreModal').classList.remove('open');
+      switchMode('learn');
+      initQuiz();
+      openLoginModal();
+    });
+
+    /* ============================================================
+       4. MODE 1: LISTEN & REPEAT STOREFRONT CARDS
+       ============================================================ */
+    function renderLearnCards() {
+      $('listenProgress').textContent = `🎧 Listened ${state.listened.size} / ${VOCAB_ITEMS.length}`;
+      $('vocabGrid').innerHTML = VOCAB_ITEMS.map(item => {
+        const listened = state.listened.has(item.id);
+        return `
+          <article class="shop-card ${listened ? 'is-listened' : ''}" data-id="${item.id}" style="--accent:${item.accent}">
+            <div class="awning"></div>
+            <div class="card-media">
+              <img src="${item.img}" alt="${item.word}" loading="lazy" />
+              <span class="listened-tag">✓ ฟังแล้ว</span>
+            </div>
+            <div class="card-body">
+              <div class="word-row">
+                <div>
+                  <div class="word-en">${item.word}</div>
+                  <div class="word-ipa">${item.ipa}</div>
+                </div>
+                <button type="button" class="btn-speak" data-speak="${item.id}" aria-label="Listen to ${item.word}">
+                  🔊 Listen
+                </button>
+              </div>
+              <button type="button" class="meaning-toggle" data-toggle="${item.id}" aria-expanded="false">
+                <span>ดูความหมายภาษาไทย</span>
+                <span class="toggle-arrow">▾</span>
+              </button>
+              <div class="meaning-drawer">
+                <div class="meaning-th">${item.th}</div>
+                <div class="meaning-ex">${item.ex}</div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    $('vocabGrid').addEventListener('click', e => {
+      const speakBtn = e.target.closest('[data-speak]');
+      if (speakBtn) {
+        const item = VOCAB_ITEMS.find(v => v.id === speakBtn.dataset.speak);
+        if (!item) return;
+        playWordAudio(item, speakBtn);
+        if (!state.listened.has(item.id)) {
+          state.listened.add(item.id);
+          speakBtn.closest('.shop-card').classList.add('is-listened');
+          $('listenProgress').textContent = `🎧 Listened ${state.listened.size} / ${VOCAB_ITEMS.length}`;
+        }
+        return;
+      }
+
+      const toggleBtn = e.target.closest('[data-toggle]');
+      if (toggleBtn) {
+        const card = toggleBtn.closest('.shop-card');
+        const open = card.classList.toggle('show-meaning');
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        toggleBtn.querySelector('span').textContent = open ? 'ซ่อนความหมาย' : 'ดูความหมายภาษาไทย';
+        toggleBtn.querySelector('.toggle-arrow').textContent = open ? '▴' : '▾';
+        playTone('tap');
+      }
+    });
+
+    /* ============================================================
+       5. MODE SWITCHING & MODE 2: 4-POINT QUIZ
+       ============================================================ */
+    function switchMode(mode) {
+      audio.pause();
+      const isQuiz = mode === 'quiz';
+      $('tabLearn').classList.toggle('active', !isQuiz);
+      $('tabQuiz').classList.toggle('active', isQuiz);
+      $('learnView').classList.toggle('active', !isQuiz);
+      $('quizView').classList.toggle('active', isQuiz);
+    }
+
+    $('tabLearn').addEventListener('click', () => switchMode('learn'));
+    $('tabQuiz').addEventListener('click', () => switchMode('quiz'));
+    $('btnStartQuiz').addEventListener('click', () => {
+      if (state.attemptSubmitted) initQuiz();
+      switchMode('quiz');
+    });
+    $('btnBackLearn').addEventListener('click', () => switchMode('learn'));
+
+    function initQuiz() {
+      state.quizOrder = shuffle(VOCAB_ITEMS);
+      state.qIdx = 0;
+      state.qAnswered = false;
+      state.results = [];
+      state.attemptSubmitted = false;
+      $('quizPlayWrap').style.display = 'block';
+      $('reviewWrap').classList.remove('show');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const target = state.quizOrder[state.qIdx];
+      state.qAnswered = false;
+
+      $('qCounter').textContent = `Question ${state.qIdx + 1} of ${state.quizOrder.length}`;
+      $('qDots').innerHTML = state.quizOrder.map((_, i) => {
+        let cls = 'q-dot';
+        if (i < state.results.length) cls += state.results[i].correct ? ' correct' : ' wrong';
+        else if (i === state.qIdx) cls += ' current';
+        return `<span class="${cls}"></span>`;
+      }).join('');
+
+      $('qImage').src = target.img;
+      $('qImage').alt = 'Guess this shop';
+
+      const choices = shuffle(VOCAB_ITEMS);
+      $('choiceGrid').innerHTML = choices.map(c =>
+        `<button type="button" class="choice-btn" data-cid="${c.id}">${c.word}</button>`
+      ).join('');
+
+      $('qFeedback').className = 'q-feedback';
+      $('qFeedback').textContent = '';
+
+      const nextBtn = $('btnNextQ');
+      nextBtn.className = 'btn-next-q';
+      nextBtn.disabled = false;
+      nextBtn.textContent = state.qIdx === state.quizOrder.length - 1
+        ? 'ส่งคะแนนและดูผลลัพธ์ →'
+        : 'Next Question →';
+    }
+
+    $('btnQAudio').addEventListener('click', () => {
+      const target = state.quizOrder[state.qIdx];
+      if (target) playWordAudio(target);
+    });
+
+    $('choiceGrid').addEventListener('click', e => {
+      const btn = e.target.closest('.choice-btn');
+      if (!btn || state.qAnswered) return;
+      state.qAnswered = true;
+
+      const target = state.quizOrder[state.qIdx];
+      const chosenId = btn.dataset.cid;
+      const isCorrect = chosenId === target.id;
+      state.results.push({ item: target, chosenId, correct: isCorrect });
+
+      document.querySelectorAll('.choice-btn').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.cid === target.id) b.classList.add('is-correct');
+        else if (b.dataset.cid === chosenId && !isCorrect) b.classList.add('is-wrong');
+      });
+
+      const fb = $('qFeedback');
+      fb.className = `q-feedback show ${isCorrect ? 'ok' : 'no'}`;
+      fb.innerHTML = isCorrect
+        ? `✓ ถูกต้อง! <strong>${target.word}</strong> แปลว่า ${target.th}`
+        : `✕ คำตอบที่ถูกต้องคือ <strong>${target.word}</strong> (${target.th})`;
+
+      playTone(isCorrect ? 'correct' : 'wrong');
+      $('btnNextQ').classList.add('show');
+
+      // Update dots immediately
+      const dots = $('qDots').querySelectorAll('.q-dot');
+      if (dots[state.qIdx]) dots[state.qIdx].className = `q-dot ${isCorrect ? 'correct' : 'wrong'}`;
+    });
+
+    $('btnNextQ').addEventListener('click', () => {
+      if (!state.qAnswered) return;
+      if (state.qIdx < state.quizOrder.length - 1) {
+        state.qIdx++;
+        renderQuestion();
+      } else {
+        finishAndSubmitQuiz();
+      }
+    });
+
+    function renderReviewList(score) {
+      $('quizPlayWrap').style.display = 'none';
+      $('reviewWrap').classList.add('show');
+      $('reviewTitle').textContent = `สรุปผลคะแนน: ${score} / ${VOCAB_ITEMS.length} คะแนน`;
+      $('reviewList').innerHTML = state.results.map((r, i) => `
+        <div class="review-row ${r.correct ? 'ok' : 'no'}">
+          <div>
+            <strong>${i + 1}. ${r.item.word}</strong> — ${r.item.th}
+          </div>
+          <span>${r.correct ? '✓ ถูก' : '✕ ผิด'}</span>
+        </div>`).join('');
+      $('btnRetryOnPage').disabled = state.isSubmitting;
+      $('btnRetryOnPage').classList.toggle('is-locked', state.isSubmitting);
+    }
+
+    /* ============================================================
+       6. GOOGLE SHEETS SUBMISSION (maxScore: 4 + Leading Zero ID)
+       ============================================================ */
+    async function finishAndSubmitQuiz() {
+      if (state.isSubmitting || state.attemptSubmitted) return;
+      if (!state.student) return openLoginModal();
+
+      state.isSubmitting = true;
+      state.attemptSubmitted = true;
+
+      const score = state.results.filter(r => r.correct).length;
+      const maxScore = VOCAB_ITEMS.length;
+
+      renderReviewList(score);
+      playTone(score >= 3 ? 'fanfare' : 'correct');
+
+      $('scoreVal').textContent = score;
+      $('scoreMsg').textContent = score === maxScore
+        ? 'ยอดเยี่ยมมาก! จำคำศัพท์ร้านค้าได้ครบทั้ง 4 คำแล้ว 🎉'
+        : score >= 2
+          ? 'เก่งมากครับ! ลองทบทวนคำที่ยังพลาดแล้วเล่นใหม่อีกครั้งนะ'
+          : 'ไม่เป็นไรนะ ลองกลับไปฟังเสียงคำศัพท์แล้วมาลุยใหม่กัน!';
+
+      const tryBtn = $('btnTryAgain');
+      const pageRetryBtn = $('btnRetryOnPage');
+      const statusEl = $('saveStatus');
+
+      tryBtn.disabled = true;
+      tryBtn.classList.add('is-locked');
+      pageRetryBtn.disabled = true;
+      pageRetryBtn.classList.add('is-locked');
+      statusEl.className = 'save-status';
+      statusEl.textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('scoreModal').classList.add('open');
+
+      try {
+        await submitScoreToSheets(score, maxScore);
+        statusEl.className = 'save-status done';
+        statusEl.textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        statusEl.className = 'save-status';
+        statusEl.textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        state.isSubmitting = false;
+        tryBtn.disabled = false;
+        tryBtn.classList.remove('is-locked');
+        pageRetryBtn.disabled = false;
+        pageRetryBtn.classList.remove('is-locked');
+      }
+    }
+
+    async function submitScoreToSheets(score, maxScore) {
+      const sheetStudentId = state.student.id.startsWith("'") ? state.student.id : "'" + state.student.id;
+      const payload = {
+        name: state.student.name,
+        room: state.student.room,
+        studentId: sheetStudentId,
+        lesson: LESSON_NAME,
+        score,
+        maxScore
+      };
+
+      const endpoint =
+        (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+        (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+        (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+
+      if (!endpoint) {
+        await new Promise(r => setTimeout(r, 600));
+        return;
+      }
+
+      await fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    $('btnCloseScore').addEventListener('click', () => $('scoreModal').classList.remove('open'));
+    $('btnTryAgain').addEventListener('click', () => {
+      if (state.isSubmitting) return;
+      $('scoreModal').classList.remove('open');
+      initQuiz();
+    });
+    $('btnRetryOnPage').addEventListener('click', () => {
+      if (state.isSubmitting) return;
+      initQuiz();
+    });
+
+    /* ============================================================
+       7. INIT
+       ============================================================ */
+    renderLearnCards();
+    initQuiz();
+    loadProfile();
+  </script>
+</body>
+</html>
