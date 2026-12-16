@@ -22,7 +22,6 @@
       --line: #DFD6C5;
       --navy: #12233B;
       --navy-deep: #0B1626;
-      --navy-soft: #223856;
       --red: #B8292F;
       --red-dark: #931D22;
       --gold: #F6C657;
@@ -31,7 +30,6 @@
       --emerald: #1E7A55;
       --emerald-bg: #E7F5EE;
       --radius-lg: 18px;
-      --radius-md: 12px;
       --shadow-card: 0 14px 36px rgba(18, 35, 59, 0.08);
     }
 
@@ -107,7 +105,6 @@
       overflow: hidden;
     }
 
-    /* Top Meta Bar */
     .meta-strip {
       display: flex;
       justify-content: space-between;
@@ -122,7 +119,6 @@
     }
     .meta-strip strong { color: var(--navy); font-weight: 600; }
 
-    /* Editorial Header */
     .hero-header {
       text-align: center;
       padding: 26px 20px 18px;
@@ -151,9 +147,7 @@
     }
 
     /* ===== 5-Stop London Journey Stepper ===== */
-    .stepper-wrap {
-      padding: 6px 24px 20px;
-    }
+    .stepper-wrap { padding: 6px 24px 20px; }
     .stepper {
       position: relative;
       display: grid;
@@ -224,9 +218,7 @@
     .stop-btn.active .stop-name { color: var(--red); font-weight: 600; }
 
     /* ===== Learning Stage & Audio Dock ===== */
-    .stage-section {
-      padding: 0 24px 20px;
-    }
+    .stage-section { padding: 0 24px 20px; }
     .stage-card {
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -234,7 +226,6 @@
       box-shadow: 0 14px 30px rgba(11, 22, 38, 0.18);
     }
 
-    /* 16:9 Stage Viewport (Fullscreen Target) */
     .stage-viewport {
       position: relative;
       width: 100%;
@@ -252,7 +243,7 @@
     }
     .stage-img.is-fading { opacity: 0.18; }
 
-    /* Overlay Subtitles on Stage */
+    /* Overlay Subtitles */
     .sub-overlay {
       position: absolute;
       left: 0;
@@ -355,7 +346,6 @@
     .fs-btn.fs-exit { background: rgba(184, 41, 47, 0.9); }
     .fs-btn.fs-exit:hover { background: var(--red); }
 
-    /* Native Fullscreen & Mobile Pseudo-Fullscreen */
     .stage-viewport:fullscreen,
     .stage-viewport:-webkit-full-screen,
     .stage-viewport.is-pseudo-fs {
@@ -423,11 +413,7 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
-    .dock-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .dock-tools { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
       background: rgba(255, 255, 255, 0.08);
       color: #E6EDF5;
@@ -452,12 +438,7 @@
       border-color: var(--gold);
     }
 
-    /* Player Row */
-    .player-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .player-row { display: flex; align-items: center; gap: 14px; }
     .play-btn {
       width: 46px;
       height: 46px;
@@ -474,12 +455,7 @@
     }
     .play-btn:hover { transform: scale(1.06); background: var(--gold); }
     .play-btn:active { transform: scale(0.96); }
-    .seek-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .seek-wrap { flex: 1; display: flex; align-items: center; gap: 12px; }
     .seek-bar {
       -webkit-appearance: none;
       appearance: none;
@@ -558,9 +534,7 @@
     }
 
     /* ===== The Shopping Challenge Banner & Arena ===== */
-    .challenge-section {
-      padding: 0 24px 26px;
-    }
+    .challenge-section { padding: 0 24px 26px; }
     .challenge-banner {
       width: 100%;
       text-align: left;
@@ -580,11 +554,7 @@
       border-color: var(--red);
       box-shadow: 0 8px 20px rgba(18, 35, 59, 0.08);
     }
-    .challenge-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .challenge-left { display: flex; align-items: center; gap: 14px; }
     .challenge-icon {
       width: 44px;
       height: 44px;
@@ -601,10 +571,7 @@
       font-weight: 700;
       color: var(--navy);
     }
-    .challenge-sub {
-      font-size: 0.88rem;
-      color: #4E5866;
-    }
+    .challenge-sub { font-size: 0.88rem; color: #4E5866; }
     .challenge-meta {
       margin-top: 2px;
       font-family: 'Prompt', sans-serif;
@@ -614,13 +581,9 @@
       color: var(--red);
       text-transform: uppercase;
     }
-    .challenge-arrow {
-      color: var(--navy);
-      transition: transform 0.22s ease;
-    }
+    .challenge-arrow { color: var(--navy); transition: transform 0.22s ease; }
     .challenge-banner.is-open .challenge-arrow { transform: rotate(90deg); }
 
-    /* Matching Arena */
     .challenge-panel {
       display: none;
       margin-top: 14px;
@@ -647,7 +610,6 @@
     }
     .quiz-guide span { display: block; font-size: 0.82rem; color: var(--muted); }
 
-    /* Product Option Chips (a-e) */
     .bank-label {
       font-family: 'Prompt', sans-serif;
       font-size: 0.75rem;
@@ -657,12 +619,7 @@
       color: var(--muted);
       margin-bottom: 8px;
     }
-    .product-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .product-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .prod-chip {
       background: var(--paper);
       border: 1.5px solid #D4C8B4;
@@ -699,12 +656,7 @@
       border-style: dashed;
     }
 
-    /* Shop Match Rows (1-5) */
-    .match-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
+    .match-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .match-row {
       display: flex;
       align-items: center;
@@ -722,14 +674,8 @@
       background: #FFF;
       box-shadow: 0 0 0 3px rgba(184, 41, 47, 0.12);
     }
-    .match-row.is-correct {
-      border-color: var(--emerald);
-      background: var(--emerald-bg);
-    }
-    .match-row.is-wrong {
-      border-color: var(--red);
-      background: #FDF0F0;
-    }
+    .match-row.is-correct { border-color: var(--emerald); background: var(--emerald-bg); }
+    .match-row.is-wrong { border-color: var(--red); background: #FDF0F0; }
     .match-shop {
       display: flex;
       align-items: center;
@@ -786,15 +732,32 @@
     }
     .btn-clear {
       background: transparent;
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       color: var(--muted);
       border-radius: 999px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       font-family: 'Prompt', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .btn-clear:hover { color: var(--navy); border-color: var(--navy); }
+    .btn-clear:hover:not(:disabled) { color: var(--navy); border-color: var(--navy); }
+    .btn-clear.is-retry {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFF;
+      font-weight: 600;
+    }
+    .btn-clear.is-retry:hover:not(:disabled) {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFF;
+    }
+    .btn-clear:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
     .btn-submit {
       background: var(--red);
       color: #FFF;
@@ -815,13 +778,13 @@
       cursor: not-allowed;
     }
 
-    /* ===== Vocabulary Popover (Works in Normal & Fullscreen) ===== */
+    /* ===== Vocabulary Popover ===== */
     #vocab-popover {
       position: fixed;
       z-index: 10050;
       display: none;
       min-width: 210px;
-      max-width: 290px;
+      max-width: 310px;
       background: var(--navy);
       color: #FFF;
       border: 1.5px solid var(--gold);
@@ -838,11 +801,7 @@
       gap: 8px;
       margin-bottom: 4px;
     }
-    .vp-word {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
+    .vp-word { font-size: 1.02rem; font-weight: 700; color: var(--gold); }
     .vp-cat {
       font-size: 0.68rem;
       padding: 2px 8px;
@@ -850,11 +809,7 @@
       background: rgba(255,255,255,0.14);
       color: #DCE6F2;
     }
-    .vp-th {
-      font-family: 'Sarabun', sans-serif;
-      font-size: 0.98rem;
-      color: #FAF7F0;
-    }
+    .vp-th { font-family: 'Sarabun', sans-serif; font-size: 0.98rem; color: #FAF7F0; }
 
     /* ===== Modals (Login & Score) ===== */
     .modal-backdrop {
@@ -939,7 +894,6 @@
     }
     .btn-primary-full:hover { background: var(--red); }
 
-    /* Score Modal Specifics */
     .score-circle {
       width: 104px;
       height: 104px;
@@ -1169,27 +1123,27 @@
     <div id="vpTh" class="vp-th"></div>
   </div>
 
-  <!-- Student Login Modal -->
+  <!-- Student Login Modal (English Only) -->
   <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <div class="modal-card">
       <div class="modal-kicker">Unit 9A · Going Shopping</div>
       <h2 id="loginTitle" class="modal-title">Student Check-In</h2>
-      <p class="modal-desc">กรอกข้อมูลนักเรียนเพื่อเริ่มเดินทางและบันทึกคะแนนเข้าสู่ระบบ</p>
+      <p class="modal-desc">Enter your details to start your journey and save your score.</p>
       <form id="loginForm" novalidate>
         <div class="form-group">
-          <label for="inName">ชื่อ – นามสกุล</label>
-          <input id="inName" class="form-input" type="text" placeholder="เช่น ด.ช. สมชาย ใจดี" required />
+          <label for="inName">Full Name</label>
+          <input id="inName" class="form-input" type="text" placeholder="e.g. Somchai Jaidee" required />
         </div>
         <div class="form-group">
-          <label for="inRoom">ห้องเรียน (พิมพ์ 1/1 จะแปลงเป็น ม.1/1 อัตโนมัติ)</label>
-          <input id="inRoom" class="form-input" type="text" placeholder="เช่น 1/1" required />
+          <label for="inRoom">Class / Room</label>
+          <input id="inRoom" class="form-input" type="text" placeholder="e.g. 1/1" required />
         </div>
         <div class="form-group">
-          <label for="inId">รหัสนักเรียน (5 หลัก)</label>
-          <input id="inId" class="form-input" type="text" inputmode="numeric" maxlength="5" placeholder="เช่น 12345" required />
+          <label for="inId">Student ID (5 digits)</label>
+          <input id="inId" class="form-input" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 12345" required />
         </div>
         <div id="loginErr" class="form-err"></div>
-        <button type="submit" class="btn-primary-full">เริ่มเรียน (Start Journey)</button>
+        <button type="submit" class="btn-primary-full">Start Your Journey →</button>
       </form>
     </div>
   </div>
@@ -1207,14 +1161,14 @@
       <div id="saveStatus" class="save-status">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
       <div class="modal-actions">
         <button type="button" id="btnCloseScore" class="btn-close-modal">ดูเฉลย</button>
-        <button type="button" id="btnTryAgain" class="btn-try-again is-locked" disabled>ทำอีกครั้ง (Play Again)</button>
+        <button type="button" id="btnTryAgain" class="btn-try-again is-locked" disabled>ทำใหม่อีกครั้ง</button>
       </div>
     </div>
   </div>
 
   <script>
     /* ============================================================
-       1. LESSON DATA & EMBEDDED WORD-LEVEL TIMESTAMPS (EXACT JSON)
+       1. LESSON DATA & CORRECTED WORD-LEVEL TIMESTAMPS
        ============================================================ */
     const LESSON_NAME = 'ม.1 Unit 9 Going Shopping Read and Listen';
     const STORAGE_KEY = 'kruyanisa_m1_student_profile';
@@ -1236,8 +1190,10 @@
         img: 'boots.jpg', audio: 'boots.mp3', answer: 'a',
         segments: [
           {s:0.391,e:4.056,w:[["Boots",0.391,0.852],["is",1.132,1.212],["the",1.273,1.373],["biggest",1.493,1.913],["chain",2.013,2.354],["of",2.394,2.454],["chemist's",2.554,3.195],["in",3.415,3.495],["England.",3.655,4.056]]},
-          {s:4.797,e:8.381,w:[["The",4.797,4.917],["first",4.997,5.378],["shop",5.478,5.778],["opened",6.098,6.439],["in",6.539,6.639],["Nottingham,",6.759,7.32],["England",7.52,7.861],["in",7.881,7.921],["1849.",8.281,8.381]]},
-          {s:8.642,e:9.442,w:[["It",8.642,8.682],["is",8.702,8.742],["over",8.762,8.902],["170",8.922,9.102],["years",9.122,9.242],["old.",9.262,9.442]]},
+          /* Corrected 1849. end -> 10.200 */
+          {s:4.797,e:10.2,w:[["The",4.797,4.917],["first",4.997,5.378],["shop",5.478,5.778],["opened",6.098,6.439],["in",6.539,6.639],["Nottingham,",6.759,7.32],["England",7.52,7.861],["in",7.96,8.22],["1849.",8.281,10.2]]},
+          /* Corrected sentence span -> 10.800 to 14.800 */
+          {s:10.8,e:14.8,w:[["It",10.8,11.02],["is",11.06,11.28],["over",11.34,11.8],["170",11.88,13.53],["years",13.62,14.17],["old.",14.24,14.8]]},
           {s:15.811,e:25.392,w:[["Apart",15.811,16.191],["from",16.252,16.452],["medicine,",16.572,17.093],["you",17.554,17.695],["can",17.735,17.875],["find",17.955,18.276],["beauty",18.416,18.898],["products,",18.978,19.479],["test",19.88,20.281],["your",20.341,20.541],["eyesight",20.762,21.223],["and",21.604,21.724],["even",22.005,22.305],["receive",22.426,22.907],["vaccinations",23.067,24.21],["at",24.41,24.49],["Boots",24.59,24.891],["stores.",24.951,25.392]]},
           {s:25.954,e:32.869,w:[["There",25.954,26.174],["are",26.254,26.355],["more",26.415,26.735],["than",26.796,26.956],["3,000",27.978,28.399],["Boots",28.519,28.82],["stores",28.88,29.261],["worldwide,",29.361,30.203],["including",30.644,31.306],["almost",31.546,31.867],["300",31.887,32.128],["in",32.188,32.328],["Thailand.",32.348,32.869]]}
         ]
@@ -1272,7 +1228,8 @@
           {s:12.896,e:18.478,w:[["The",12.896,12.996],["store's",13.056,13.476],["motto",13.636,14.076],["is",14.536,14.636],["all",15.097,15.257],["things",15.377,15.777],["for",16.137,16.297],["all",16.557,16.717],["people",16.797,17.217],["everywhere.",17.918,18.478]]},
           {s:19.239,e:23.75,w:[["You",19.239,19.379],["can",19.419,19.579],["find",19.66,19.94],["everything",20.301,20.863],["there,",20.923,21.184],["from",21.544,21.725],["shoes",21.885,22.387],["to",22.487,22.627],["diamond",22.788,23.249],["rings.",23.349,23.75]]},
           {s:24.492,e:28.041,w:[["There",24.492,24.672],["are",24.712,25.374],["23",25.595,25.735],["restaurants",25.895,26.517],["inside",26.718,27.52],["Harrods.",27.58,28.041]]},
-          {s:28.823,e:30.868,w:[["Over",28.823,29.023],["100,000",29.043,29.505],["people",29.525,29.926],["visit",29.986,30.146],["the",30.287,30.387],["store",30.407,30.627],["each",30.648,30.768],["day.",30.788,30.868]]}
+          /* Corrected final sentence span -> 28.823 to 33.320 */
+          {s:28.823,e:33.32,w:[["Over",28.823,29.12],["100,000",29.18,30.58],["people",30.66,31.14],["visit",31.22,31.66],["the",31.72,31.9],["store",31.96,32.42],["each",32.48,32.82],["day.",32.88,33.32]]}
         ]
       }
     ];
@@ -1285,7 +1242,7 @@
       { key: 'e', label: 'books' }
     ];
 
-    /* 44-Item Vocabulary Dictionary + Inflected Forms & Multi-Word Phrases */
+    /* 44-Item Vocabulary Dictionary (Transliteration + Description for all 5 London Shops) */
     const VOCAB_RAW = [
       ['bakery', 'Shop', 'ร้านขายขนมปังและเบเกอรี่'],
       ["butcher's", 'Shop', 'ร้านขายเนื้อสัตว์'],
@@ -1294,11 +1251,11 @@
       ["newsagent's", 'Shop', 'ร้านขายหนังสือพิมพ์และนิตยสาร'],
       ['restaurant', 'Shop', 'ร้านอาหาร', ['restaurants']],
       ['shoe shop', 'Shop', 'ร้านขายรองเท้า'],
-      ['Boots', "London's Shop", 'ร้านขายยาและผลิตภัณฑ์เพื่อสุขภาพและความงาม'],
-      ['Greggs', "London's Shop", 'ร้านเบเกอรี่'],
-      ['Hamleys', "London's Shop", 'ร้านขายของเล่น'],
-      ['Harrods', "London's Shop", 'ห้างสรรพสินค้า'],
-      ['Waterstones', "London's Shop", 'ร้านขายหนังสือ'],
+      ['Boots', "London's Shop", 'ร้านบู๊ทส์ (ร้านขายยาและผลิตภัณฑ์เพื่อสุขภาพและความงาม)'],
+      ['Greggs', "London's Shop", 'ร้านเกร็กส์ (ร้านเบเกอรี่)'],
+      ['Hamleys', "London's Shop", 'ร้านแฮมลีย์ส (ร้านขายของเล่น)'],
+      ['Harrods', "London's Shop", 'ห้างแฮร์รอดส์ (ห้างสรรพสินค้า)'],
+      ['Waterstones', "London's Shop", 'ร้านวอเตอร์สโตนส์ (ร้านขายหนังสือ)'],
       ['buy', 'Verb', 'ซื้อ'],
       ['imagine', 'Verb', 'จินตนาการ'],
       ['sell', 'Verb', 'ขาย', ['sells', 'selling', 'sold']],
@@ -1359,14 +1316,14 @@
       pseudoFs: false,
       student: null,
       selectedShopIdx: 0,
-      answers: {},       // { shopId: productKey }
+      answers: {},
       quizChecked: false,
       isSubmitting: false,
       attemptSubmitted: false
     };
 
     /* ============================================================
-       3. WEB AUDIO API SOUND EFFECTS (NO EXTERNAL FILES)
+       3. WEB AUDIO API SOUND EFFECTS
        ============================================================ */
     let audioCtx = null;
     function playTone(type) {
@@ -1443,9 +1400,9 @@
       $('inRoom').value = room;
       const id = $('inId').value.trim();
 
-      if (!name) return ($('loginErr').textContent = 'กรุณากรอกชื่อ – นามสกุล');
-      if (!room) return ($('loginErr').textContent = 'กรุณากรอกห้องเรียน เช่น 1/1');
-      if (!/^\d{5}$/.test(id)) return ($('loginErr').textContent = 'กรุณากรอกรหัสนักเรียนเป็นตัวเลข 5 หลัก');
+      if (!name) return ($('loginErr').textContent = 'Please enter your full name.');
+      if (!room) return ($('loginErr').textContent = 'Please enter your class / room (e.g. 1/1).');
+      if (!/^\d{5}$/.test(id)) return ($('loginErr').textContent = 'Please enter a 5-digit student ID.');
 
       state.student = { name, room, id };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.student));
@@ -1472,7 +1429,6 @@
       }
       if (!confirmed) return;
 
-      // Clear storage, hide profile bar, reset login inputs & submission flags
       localStorage.removeItem(STORAGE_KEY);
       state.student = null;
       state.isSubmitting = false;
@@ -1549,11 +1505,8 @@
 
     $('btnPrev').addEventListener('click', () => selectShop(state.shopIdx - 1, false));
     $('btnNext').addEventListener('click', () => {
-      if (state.shopIdx < SHOPS.length - 1) {
-        selectShop(state.shopIdx + 1, false);
-      } else {
-        openChallenge(true);
-      }
+      if (state.shopIdx < SHOPS.length - 1) selectShop(state.shopIdx + 1, false);
+      else openChallenge(true);
     });
 
     /* ============================================================
@@ -1575,7 +1528,6 @@
       let i = 0;
 
       while (i < words.length) {
-        // Check multi-word phrases first (e.g., "apart from", "sausage rolls", "model cars")
         let matchedPhrase = null;
         for (const pTokens of PHRASE_LIST) {
           if (i + pTokens.length <= words.length) {
@@ -1610,14 +1562,12 @@
       const segs = SHOPS[state.shopIdx].segments;
       const t = audio.currentTime + 0.04; // +40ms lead offset
 
-      // Scan backwards to find latest active segment
       let segIdx = 0;
       for (let i = segs.length - 1; i >= 0; i--) {
         if (t >= segs[i].s) { segIdx = i; break; }
       }
       if (segIdx !== state.renderedSegIdx) renderSubtitleSegment(segIdx);
 
-      // Scan backwards to find latest active word (prevents overlap)
       const seg = segs[segIdx];
       let wordIdx = -1;
       if (t >= seg.s && t <= seg.e + 0.22) {
@@ -1646,9 +1596,7 @@
           $('seekBar').value = audio.currentTime;
           $('timeReadout').textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(audio.duration)}`;
         }
-        if (!audio.paused && !audio.ended) {
-          state.rafId = requestAnimationFrame(tick);
-        }
+        if (!audio.paused && !audio.ended) state.rafId = requestAnimationFrame(tick);
       };
       state.rafId = requestAnimationFrame(tick);
     }
@@ -1660,7 +1608,6 @@
       }
     }
 
-    /* Vocabulary Popover (Fullscreen-Safe Fixed Positioning) */
     function showVocabPopover(termKey, event) {
       const entry = VOCAB_MAP.get(termKey);
       if (!entry) return;
@@ -1691,9 +1638,7 @@
       pop.style.top = `${top}px`;
     }
 
-    function hideVocabPopover() {
-      $('vocab-popover').classList.remove('show');
-    }
+    function hideVocabPopover() { $('vocab-popover').classList.remove('show'); }
 
     $('subText').addEventListener('click', e => {
       const hit = e.target.closest('.v-hit');
@@ -1703,9 +1648,7 @@
     });
 
     document.addEventListener('click', e => {
-      if (!e.target.closest('#vocab-popover') && !e.target.closest('.v-hit')) {
-        hideVocabPopover();
-      }
+      if (!e.target.closest('#vocab-popover') && !e.target.closest('.v-hit')) hideVocabPopover();
     });
 
     /* ============================================================
@@ -1733,12 +1676,8 @@
 
     $('btnPlay').addEventListener('click', togglePlay);
     $('fsPlay').addEventListener('click', togglePlay);
-    $('fsPrev').addEventListener('click', () => {
-      if (state.shopIdx > 0) selectShop(state.shopIdx - 1, true);
-    });
-    $('fsNext').addEventListener('click', () => {
-      if (state.shopIdx < SHOPS.length - 1) selectShop(state.shopIdx + 1, true);
-    });
+    $('fsPrev').addEventListener('click', () => { if (state.shopIdx > 0) selectShop(state.shopIdx - 1, true); });
+    $('fsNext').addEventListener('click', () => { if (state.shopIdx < SHOPS.length - 1) selectShop(state.shopIdx + 1, true); });
 
     audio.addEventListener('play', () => { updatePlayButtons(true); startSyncLoop(); });
     audio.addEventListener('pause', () => { updatePlayButtons(false); stopSyncLoop(); syncSubtitle(); });
@@ -1763,15 +1702,11 @@
       if (!state.ccOn) hideVocabPopover();
     });
 
-    /* Fullscreen + Mobile Pseudo-Fullscreen Fallback */
     function enterFullscreen() {
       const el = $('stageViewport');
       const req = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (req) {
-        Promise.resolve(req.call(el)).catch(() => setPseudoFs(true));
-      } else {
-        setPseudoFs(true);
-      }
+      if (req) Promise.resolve(req.call(el)).catch(() => setPseudoFs(true));
+      else setPseudoFs(true);
     }
 
     function exitFullscreen() {
@@ -1801,11 +1736,9 @@
        8. THE SHOPPING CHALLENGE (5-MATCH QUIZ & GOOGLE SHEETS)
        ============================================================ */
     function openChallenge(scrollIntoView = false) {
-      const panel = $('challengePanel');
-      const banner = $('challengeBanner');
-      panel.classList.add('open');
-      banner.classList.add('is-open');
-      banner.setAttribute('aria-expanded', 'true');
+      $('challengePanel').classList.add('open');
+      $('challengeBanner').classList.add('is-open');
+      $('challengeBanner').setAttribute('aria-expanded', 'true');
       if (scrollIntoView) {
         setTimeout(() => $('challengeSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
       }
@@ -1854,11 +1787,23 @@
       }).join('');
 
       const count = Object.keys(state.answers).length;
-      const btn = $('btnSubmitQuiz');
-      btn.disabled = count < SHOPS.length || state.quizChecked || state.isSubmitting;
-      btn.textContent = state.quizChecked
+      const submitBtn = $('btnSubmitQuiz');
+      submitBtn.disabled = count < SHOPS.length || state.quizChecked || state.isSubmitting;
+      submitBtn.textContent = state.quizChecked
         ? 'ส่งคะแนนเรียบร้อยแล้ว'
         : `ตรวจคำตอบและส่งคะแนน (${count}/${SHOPS.length})`;
+
+      /* Dual-state Clear / Try Again button */
+      const clearBtn = $('btnClearQuiz');
+      if (state.quizChecked) {
+        clearBtn.textContent = 'ทำใหม่อีกครั้ง';
+        clearBtn.classList.add('is-retry');
+        clearBtn.disabled = state.isSubmitting;
+      } else {
+        clearBtn.textContent = 'ล้างคำตอบ';
+        clearBtn.classList.remove('is-retry');
+        clearBtn.disabled = false;
+      }
     }
 
     $('matchList').addEventListener('click', e => {
@@ -1868,7 +1813,6 @@
       const idx = Number(row.dataset.idx);
       const shopId = SHOPS[idx].id;
 
-      // Tap filled slot to clear it, otherwise select this shop
       if (e.target.closest('.match-slot') && state.answers[shopId]) {
         delete state.answers[shopId];
       }
@@ -1883,7 +1827,6 @@
       if (!chip) return;
       const key = chip.dataset.key;
 
-      // Remove product from any previous shop if already assigned
       Object.keys(state.answers).forEach(sid => {
         if (state.answers[sid] === key) delete state.answers[sid];
       });
@@ -1892,7 +1835,6 @@
       state.answers[targetShop.id] = key;
       playTone('tap');
 
-      // Auto-advance to next empty shop slot
       const nextEmpty = SHOPS.findIndex(s => !state.answers[s.id]);
       if (nextEmpty !== -1) state.selectedShopIdx = nextEmpty;
 
@@ -1908,7 +1850,8 @@
     }
 
     $('btnClearQuiz').addEventListener('click', () => {
-      if (!state.quizChecked) resetQuiz();
+      if (state.isSubmitting) return;
+      resetQuiz();
     });
 
     $('btnSubmitQuiz').addEventListener('click', async () => {
@@ -1925,7 +1868,6 @@
       renderQuiz();
       playTone(score >= 4 ? 'fanfare' : 'correct');
 
-      // Show Score Modal & lock Play Again button until Sheets submission completes
       $('scoreVal').textContent = score;
       $('scoreMsg').textContent = score === 5
         ? 'ยอดเยี่ยมมาก! คุณรู้จักร้านดังในลอนดอนครบทั้ง 5 แห่งแล้ว 🎉'
@@ -1952,17 +1894,20 @@
         state.isSubmitting = false;
         tryBtn.disabled = false;
         tryBtn.classList.remove('is-locked');
+        renderQuiz();
       }
     });
 
     async function submitScoreToSheets(score, total) {
+      /* Preserve leading zero in Google Sheets with apostrophe prefix + send maxScore */
+      const sheetStudentId = state.student.id.startsWith("'") ? state.student.id : "'" + state.student.id;
       const payload = {
         name: state.student.name,
         room: state.student.room,
-        studentId: state.student.id,
+        studentId: sheetStudentId,
         lesson: LESSON_NAME,
         score,
-        total
+        maxScore: total
       };
 
       const endpoint =
