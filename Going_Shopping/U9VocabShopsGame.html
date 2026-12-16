@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vocab Shops Game — M.1 Unit 9</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9EE;
+      --card: #FFFFFF;
+      --bd: #E8D9C0;
+      --navy: #16324F;
+      --navy-d: #0D1E30;
+      --sky: #3A86FF;
+      --amber: #F59E0B;
+      --coral: #EF4444;
+      --green: #10B981;
+      --gbg: #ECFDF5;
+      --rbg: #FEF2F2;
+      --ink: #1E293B;
+      --mut: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background: radial-gradient(circle at 15% 0%, #E0F2FE 0%, transparent 45%), radial-gradient(circle at 85% 10%, #FEF3C7 0%, transparent 45%), var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--navy-d); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--amber); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 880px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #FDE68A; }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--coral); border-color: var(--coral); }
+
+    /* Shell & Header */
+    .shell { max-width: 880px; margin: 16px auto 40px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1E4976 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 28px rgba(22, 50, 79, .2);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 6px;
+      background: repeating-linear-gradient(90deg, var(--sky) 0 25%, var(--amber) 25% 50%, var(--green) 50% 75%, var(--coral) 75% 100%);
+    }
+    .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.16); padding: 3px 11px; border-radius: 99px; color: #FDE68A; margin-right: 6px; }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.55rem, 4vw, 2.2rem); margin-top: 6px; }
+    .hero p { font-size: .92rem; color: #E2E8F0; }
+
+    /* Game Card */
+    .game-card {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 14px 32px rgba(22, 50, 79, .08);
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .q-cnt { font-family: 'Prompt', sans-serif; font-size: .88rem; font-weight: 700; color: var(--navy); }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 26px; height: 9px; border-radius: 99px; background: #E2E8F0; transition: .2s; }
+    .dot.cur { background: var(--amber); }
+    .dot.ok { background: var(--green); }
+    .dot.no { background: var(--coral); }
+
+    /* Shop Scene + Audio */
+    .scene-box {
+      max-width: 340px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      border: 2.5px solid var(--bd);
+      background: #F8FAFC;
+      padding: 10px;
+      box-shadow: 0 6px 16px rgba(22, 50, 79, .08);
+    }
+    .scene-box svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+
+    .prompt-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .prompt-txt { font-family: 'Prompt', sans-serif; font-size: 1rem; font-weight: 600; color: var(--navy); }
+    .btn-aud {
+      background: var(--navy);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 15px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--navy-d);
+    }
+    .btn-aud:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--navy-d); }
+
+    /* Slots (Answer) & Letter Tiles */
+    .slots-wrap {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 54px;
+      padding: 10px;
+      border-radius: 16px;
+      background: #F1F5F9;
+      border: 2px dashed #CBD5E1;
+      margin-bottom: 16px;
+    }
+    .slot {
+      width: 40px;
+      height: 44px;
+      border-radius: 10px;
+      background: #FFF;
+      border: 2px solid #94A3B8;
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      transition: .14s;
+      user-select: none;
+    }
+    .slot.filled { border-color: var(--sky); background: #EFF6FF; box-shadow: 0 3px 0 #93C5FD; }
+    .slot.filled:hover { transform: translateY(-2px); }
+    .slot.is-ok { border-color: var(--green); background: var(--gbg); color: var(--green); box-shadow: 0 3px 0 #6EE7B7; }
+    .slot.is-no { border-color: var(--coral); background: var(--rbg); color: var(--coral); box-shadow: 0 3px 0 #FCA5A5; }
+
+    .tiles-wrap {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 520px;
+      margin: 0 auto 14px;
+    }
+    .tile {
+      width: 44px;
+      height: 48px;
+      border-radius: 12px;
+      background: #FFF;
+      border: 2px solid #CBD5E1;
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #CBD5E1;
+      transition: .14s;
+      user-select: none;
+    }
+    .tile:hover:not(:disabled) { border-color: var(--sky); transform: translateY(-2px); }
+    .tile:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #CBD5E1; }
+    .tile.used { opacity: .25; box-shadow: none; cursor: default; }
+    .tile:disabled { cursor: default; }
+
+    /* Controls & Feedback */
+    .ctrl-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-sec {
+      background: #F1F5F9;
+      color: var(--ink);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 99px;
+      padding: 9px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sec:hover:not(:disabled) { background: #E2E8F0; }
+    .btn-sec:disabled { opacity: .45; cursor: not-allowed; }
+
+    .btn-pri {
+      background: var(--amber);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 10px 24px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #B45309;
+    }
+    .btn-pri:hover:not(:disabled) { filter: brightness(1.04); }
+    .btn-pri:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #B45309; }
+    .btn-pri:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+
+    .fb {
+      display: none;
+      max-width: 520px;
+      margin: 14px auto 0;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      text-align: center;
+    }
+    .fb.on { display: block; }
+    .fb.ok { background: var(--gbg); color: #065F46; border: 1px solid #6EE7B7; }
+    .fb.no { background: var(--rbg); color: #991B1B; border: 1px solid #FCA5A5; }
+
+    /* Review */
+    .rev { display: none; }
+    .rev.on { display: block; }
+    .rrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--bd);
+      margin-bottom: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .88rem;
+    }
+    .rrow.ok { background: var(--gbg); border-color: var(--green); }
+    .rrow.no { background: var(--rbg); border-color: var(--coral); }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(13,30,48,.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--amber); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.5rem; color: var(--navy); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--navy); outline: none; }
+    .ferr { color: var(--coral); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--navy); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 104px; height: 104px; border-radius: 50%; margin: 10px auto 12px; background: var(--navy); color: #FDE68A; border: 4px solid var(--amber); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--navy); margin: 12px 0 14px; }
+    .sstat.done { background: var(--gbg); color: #065F46; }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--amber); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--navy); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 520px) {
+      .game-card { padding: 15px 12px; }
+      .slot { width: 34px; height: 38px; font-size: 1.1rem; }
+      .tile { width: 38px; height: 42px; font-size: 1.15rem; }
+      .btn-pri { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <span class="pill">M.1 · Unit 9 · Going Shopping</span>
+      <span class="pill">🧩 Word Unscramble</span>
+      <h1>Vocab Shops Game</h1>
+      <p>Unscramble the shop words · 4 Questions (4 Points)</p>
+    </section>
+
+    <section class="game-card">
+      <div id="qPlay">
+        <div class="q-top">
+          <span id="qCnt" class="q-cnt">Question 1 of 4</span>
+          <div id="qDots" class="dots"></div>
+        </div>
+
+        <div id="sceneBox" class="scene-box"></div>
+
+        <div class="prompt-row">
+          <span id="promptTxt" class="prompt-txt">Tap the letters to spell the shop name.</span>
+          <button type="button" id="btnAud" class="btn-aud">🔊 Listen</button>
+        </div>
+
+        <div id="slotsWrap" class="slots-wrap" aria-label="Answer slots"></div>
+        <div id="tilesWrap" class="tiles-wrap" aria-label="Letter tiles"></div>
+
+        <div id="qFb" class="fb" role="status" aria-live="polite"></div>
+
+        <div class="ctrl-row">
+          <button type="button" id="btnClearSlots" class="btn-sec">ล้างตัวอักษร</button>
+          <button type="button" id="btnCheckQ" class="btn-pri" disabled>ตรวจคำตอบ</button>
+          <button type="button" id="btnNextQ" class="btn-pri" style="display:none;background:var(--navy);box-shadow:0 4px 0 var(--navy-d)">Next Question →</button>
+        </div>
+      </div>
+
+      <div id="qRev" class="rev">
+        <div id="rTitle" style="font-family:'Prompt',sans-serif;font-weight:700;color:var(--navy);text-align:center;margin-bottom:12px"></div>
+        <div id="rList"></div>
+        <div class="ctrl-row">
+          <button type="button" id="btnRetryP" class="btry" style="flex:0 1 auto">ทำใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal (English Only) -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9 · Going Shopping</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to start the game and save your score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Game →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Vocab Shops Game</div>
+      <h2 id="scoreTitle">Great Work!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#E2E8F0">out of 4</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = 'ม.1 Unit 9 Going Shopping Vocab Shops Game';
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    /* 4 Shop Words (4 Questions = 4 Points) */
+    const ITEMS = [
+      {
+        id: 'bakery',
+        word: 'bakery',
+        th: 'ร้านขายขนมปังและเบเกอรี่',
+        hint: 'Sells bread, cakes, and pastries',
+        svg: `<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="140" fill="#FEF3C7"/>
+          <rect x="45" y="34" width="230" height="86" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
+          <path d="M35 34H285L274 52H46L35 34Z" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+          <rect x="64" y="66" width="110" height="42" rx="6" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+          <ellipse cx="94" cy="90" rx="16" ry="9" fill="#C26D1F"/>
+          <ellipse cx="136" cy="90" rx="16" ry="9" fill="#C26D1F"/>
+          <rect x="192" y="66" width="64" height="54" rx="5" fill="#F59E0B" fill-opacity=".25" stroke="#B45309" stroke-width="2"/>
+          <line x1="25" y1="120" x2="295" y2="120" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'chemists',
+        word: 'chemists',
+        th: 'ร้านขายยา (chemist\'s)',
+        hint: 'Sells medicine and health care items',
+        svg: `<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="140" fill="#E0F2FE"/>
+          <rect x="45" y="34" width="230" height="86" rx="10" fill="#FFFFFF" stroke="#0369A1" stroke-width="3"/>
+          <path d="M35 34H285L274 52H46L35 34Z" fill="#0284C7" stroke="#075985" stroke-width="2.5"/>
+          <rect x="64" y="64" width="116" height="46" rx="6" fill="#BAE6FD" stroke="#0369A1" stroke-width="2"/>
+          <rect x="115" y="72" width="14" height="30" rx="3" fill="#10B981"/>
+          <rect x="107" y="80" width="30" height="14" rx="3" fill="#10B981"/>
+          <rect x="196" y="64" width="60" height="56" rx="5" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+          <line x1="25" y1="120" x2="295" y2="120" stroke="#075985" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'toyshop',
+        word: 'toyshop',
+        th: 'ร้านขายของเล่น (toy shop)',
+        hint: 'Sells dolls, blocks, and model cars',
+        svg: `<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="140" fill="#FEE2E2"/>
+          <rect x="45" y="34" width="230" height="86" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="3"/>
+          <path d="M35 34H285L274 52H46L35 34Z" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/>
+          <rect x="64" y="66" width="116" height="42" rx="6" fill="#FEF9C3" stroke="#B91C1C" stroke-width="2"/>
+          <circle cx="96" cy="92" r="11" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+          <rect x="122" y="80" width="22" height="22" rx="4" fill="#3B82F6"/>
+          <polygon points="158,102 169,78 180,102" fill="#10B981"/>
+          <rect x="196" y="66" width="60" height="54" rx="5" fill="#FECACA" stroke="#B91C1C" stroke-width="2"/>
+          <line x1="25" y1="120" x2="295" y2="120" stroke="#991B1B" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'bookshop',
+        word: 'bookshop',
+        th: 'ร้านขายหนังสือ',
+        hint: 'Sells novels, comics, and storybooks',
+        svg: `<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="140" fill="#DCFCE7"/>
+          <rect x="45" y="34" width="230" height="86" rx="10" fill="#FFFFFF" stroke="#047857" stroke-width="3"/>
+          <path d="M35 34H285L274 52H46L35 34Z" fill="#059669" stroke="#065F46" stroke-width="2.5"/>
+          <rect x="64" y="66" width="116" height="42" rx="6" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+          <rect x="82" y="76" width="14" height="24" rx="2" fill="#2563EB"/>
+          <rect x="100" y="74" width="14" height="26" rx="2" fill="#F59E0B"/>
+          <rect x="118" y="77" width="14" height="23" rx="2" fill="#DC2626"/>
+          <rect x="136" y="75" width="14" height="25" rx="2" fill="#7C3AED"/>
+          <rect x="196" y="66" width="60" height="54" rx="5" fill="#A7F3D0" stroke="#047857" stroke-width="2"/>
+          <line x1="25" y1="120" x2="295" y2="120" stroke="#065F46" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const st = {
+      stu: null,
+      order: [],
+      qIdx: 0,
+      tiles: [],      // [{ id, ch, used }]
+      slots: [],      // tileId or null
+      checked: false,
+      results: [],    // { item, guess, ok }
+      sub: false,
+      done: false
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makeScrambledTiles(word) {
+      const chars = word.split('');
+      let mixed = shuffle(chars);
+      if (chars.length > 1 && mixed.join('') === word) {
+        mixed = [...chars.slice(1), chars[0]];
+      }
+      return mixed.map((ch, idx) => ({ id: idx, ch, used: false }));
+    }
+
+    /* SpeechSynthesis (en-GB) & Web Audio SFX */
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.88;
+      speechSynthesis.speak(u);
+    }
+
+    let ctx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        ctx = ctx || new C();
+        const now = ctx.currentTime;
+        const notes = tp === 'tap' ? [460] : tp === 'ok' ? [523, 659] : tp === 'win' ? [523, 659, 784, 1046] : [250, 195];
+        notes.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = tp === 'no' ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, now + i * .08);
+          g.gain.setValueAtTime(.001, now + i * .08);
+          g.gain.exponentialRampToValueAtTime(.1, now + i * .08 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .08 + .16);
+          o.connect(g).connect(ctx.destination);
+          o.start(now + i * .08);
+          o.stop(now + i * .08 + .17);
+        });
+      } catch (_) {}
+    }
+
+    /* Profile, Room Auto-Format & Switch Account */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() {
+      $('lErr').textContent = '';
+      $('mLogin').classList.add('on');
+      setTimeout(() => $('inName').focus(), 50);
+    }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#EF4444', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      initGame();
+      openLogin();
+    };
+
+    /* Game Flow */
+    function initGame() {
+      st.order = shuffle(ITEMS);
+      st.qIdx = 0;
+      st.results = [];
+      st.done = false;
+      $('qPlay').style.display = 'block';
+      $('qRev').classList.remove('on');
+      setupQuestion();
+    }
+
+    function setupQuestion() {
+      const item = st.order[st.qIdx];
+      st.tiles = makeScrambledTiles(item.word);
+      st.slots = Array(item.word.length).fill(null);
+      st.checked = false;
+
+      $('qCnt').textContent = `Question ${st.qIdx + 1} of ${st.order.length}`;
+      $('qDots').innerHTML = st.order.map((_, k) =>
+        `<span class="dot ${k < st.results.length ? (st.results[k].ok ? 'ok' : 'no') : k === st.qIdx ? 'cur' : ''}"></span>`
+      ).join('');
+
+      $('sceneBox').innerHTML = item.svg;
+      $('promptTxt').textContent = `Hint: ${item.hint} (${item.word.length} letters)`;
+      $('qFb').className = 'fb';
+      $('qFb').textContent = '';
+
+      $('btnCheckQ').style.display = 'inline-block';
+      $('btnClearSlots').style.display = 'inline-block';
+      $('btnNextQ').style.display = 'none';
+      $('btnNextQ').textContent = st.qIdx === st.order.length - 1 ? 'ส่งคะแนนและดูผลลัพธ์ →' : 'Next Question →';
+
+      renderBoard();
+    }
+
+    function renderBoard() {
+      const item = st.order[st.qIdx];
+
+      $('slotsWrap').innerHTML = st.slots.map((tid, idx) => {
+        const t = tid !== null ? st.tiles.find(x => x.id === tid) : null;
+        let cls = 'slot';
+        if (t) cls += ' filled';
+        if (st.checked) {
+          const rightCh = item.word[idx];
+          cls += t && t.ch === rightCh ? ' is-ok' : ' is-no';
+        }
+        return `<button type="button" class="${cls}" data-slot="${idx}" ${st.checked ? 'disabled' : ''}>${t ? t.ch : ''}</button>`;
+      }).join('');
+
+      $('tilesWrap').innerHTML = st.tiles.map(t =>
+        `<button type="button" class="tile ${t.used ? 'used' : ''}" data-tile="${t.id}" ${t.used || st.checked ? 'disabled' : ''}>${t.ch}</button>`
+      ).join('');
+
+      const full = st.slots.every(x => x !== null);
+      $('btnCheckQ').disabled = !full || st.checked;
+      $('btnClearSlots').disabled = st.slots.every(x => x === null) || st.checked;
+    }
+
+    $('tilesWrap').onclick = e => {
+      if (st.checked) return;
+      const btn = e.target.closest('[data-tile]');
+      if (!btn) return;
+      const tid = Number(btn.dataset.tile);
+      const tile = st.tiles.find(x => x.id === tid);
+      const emptyIdx = st.slots.findIndex(x => x === null);
+      if (!tile || tile.used || emptyIdx === -1) return;
+
+      tile.used = true;
+      st.slots[emptyIdx] = tid;
+      tone('tap');
+      renderBoard();
+    };
+
+    $('slotsWrap').onclick = e => {
+      if (st.checked) return;
+      const btn = e.target.closest('[data-slot]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.slot);
+      const tid = st.slots[idx];
+      if (tid === null) return;
+
+      const tile = st.tiles.find(x => x.id === tid);
+      if (tile) tile.used = false;
+      st.slots[idx] = null;
+      tone('tap');
+      renderBoard();
+    };
+
+    $('btnClearSlots').onclick = () => {
+      if (st.checked) return;
+      st.tiles.forEach(t => { t.used = false; });
+      st.slots.fill(null);
+      tone('tap');
+      renderBoard();
+    };
+
+    $('btnAud').onclick = () => {
+      const item = st.order[st.qIdx];
+      if (item) speak(item.word);
+    };
+
+    $('btnCheckQ').onclick = () => {
+      if (st.checked || st.slots.some(x => x === null)) return;
+      st.checked = true;
+      const item = st.order[st.qIdx];
+      const guess = st.slots.map(tid => st.tiles.find(t => t.id === tid).ch).join('');
+      const ok = guess === item.word;
+      st.results.push({ item, guess, ok });
+
+      renderBoard();
+      tone(ok ? 'ok' : 'no');
+      speak(item.word);
+
+      const fb = $('qFb');
+      fb.className = `fb on ${ok ? 'ok' : 'no'}`;
+      fb.innerHTML = ok
+        ? `✓ ถูกต้อง! <strong>${item.word}</strong> — ${item.th}`
+        : `✕ คำที่ถูกต้องคือ <strong>${item.word}</strong> — ${item.th}`;
+
+      $('qDots').children[st.qIdx].className = `dot ${ok ? 'ok' : 'no'}`;
+      $('btnCheckQ').style.display = 'none';
+      $('btnClearSlots').style.display = 'none';
+      $('btnNextQ').style.display = 'inline-block';
+    };
+
+    $('btnNextQ').onclick = () => {
+      if (!st.checked) return;
+      if (st.qIdx < st.order.length - 1) {
+        st.qIdx++;
+        setupQuestion();
+      } else {
+        finishAndSubmit();
+      }
+    };
+
+    async function finishAndSubmit() {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      st.sub = true; st.done = true;
+
+      const sc = st.results.filter(r => r.ok).length;
+      const maxScore = ITEMS.length;
+
+      $('qPlay').style.display = 'none';
+      $('qRev').classList.add('on');
+      $('rTitle').textContent = `สรุปผลคะแนน: ${sc} / ${maxScore} คะแนน`;
+      $('rList').innerHTML = st.results.map((r, i) =>
+        `<div class="rrow ${r.ok ? 'ok' : 'no'}">
+          <div><strong>${i + 1}. ${r.item.word}</strong> (${r.item.th})<br><small>คำตอบของคุณ: ${r.guess}</small></div>
+          <span>${r.ok ? '✓ ถูก' : '✕ ผิด'}</span>
+        </div>`
+      ).join('');
+
+      tone(sc >= 3 ? 'win' : 'ok');
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === maxScore
+        ? 'ยอดเยี่ยมมาก! สะกดคำศัพท์ร้านค้าได้ครบทั้ง 4 คำ 🎉'
+        : 'เก่งมากครับ! ลองดูเฉลยแล้วมาเล่นใหม่อีกครั้งได้นะ';
+
+      [$('btnTry'), $('btnRetryP')].forEach(b => { b.disabled = true; b.classList.add('lock'); });
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        [$('btnTry'), $('btnRetryP')].forEach(b => { b.disabled = false; b.classList.remove('lock'); });
+      }
+    }
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); initGame(); } };
+    $('btnRetryP').onclick = () => { if (!st.sub) initGame(); };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    initGame();
+  </script>
+</body>
+</html>
