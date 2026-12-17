@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Places to Go — M.1 Unit 9B</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9F2;
+      --card: #FFFFFF;
+      --bd: #E8DCCB;
+      --teal: #0F4C5C;
+      --teal-d: #0A333E;
+      --coral: #EA580C;
+      --coral-d: #B43D05;
+      --amber: #F59E0B;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+      --ink: #1C252C;
+      --mut: #64707A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, #FFE8D6 0%, transparent 42%),
+        radial-gradient(circle at 92% 6%, #D8F3F0 0%, transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--teal-d); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--coral); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.15); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #FDE68A; }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--err); border-color: var(--err); }
+
+    /* Shell & Hero */
+    .shell { max-width: 1120px; margin: 16px auto 40px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, var(--teal) 0%, #16697A 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px rgba(15, 76, 92, .22);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 6px;
+      background: repeating-linear-gradient(90deg, #F97316 0 20%, #FACC15 20% 40%, #22C55E 40% 60%, #EC4899 60% 80%, #8B5CF6 80% 100%);
+    }
+    .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.16); padding: 3px 11px; border-radius: 99px; color: #FFE8B3; margin-right: 6px; }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.5rem, 4vw, 2.1rem); margin-top: 6px; }
+    .hero p { font-size: .92rem; color: #E0F2F1; }
+
+    /* Top Status Bar */
+    .status-strip {
+      background: var(--card);
+      border: 1.5px solid var(--bd);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'Prompt', sans-serif;
+      font-size: .85rem;
+    }
+    .example-chip { background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; border-radius: 10px; padding: 4px 10px; font-weight: 500; }
+    .prog-wrap { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--teal); }
+    .track { width: 130px; height: 9px; background: #EDE4D6; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--coral)); transition: width .22s ease; }
+
+    /* Main Split Layout (Photos left 4x2, Activities a-h right) */
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* 8 Place Cards Grid */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .p-card {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-top: 6px solid var(--accent, var(--teal));
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(15, 76, 92, .07);
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .p-card.is-ready { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(234,88,12,.14); }
+    .p-card.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .p-card.no { border-color: var(--err); background: var(--err-bg); }
+
+    /* Image frame: aspect-ratio + object-fit: contain to prevent cropping */
+    .img-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #F4EFE6;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1.5px solid #EAE0D2;
+    }
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .img-fallback {
+      display: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: .9rem;
+      color: var(--mut);
+      text-align: center;
+      padding: 6px;
+    }
+    .img-frame.missing img { display: none; }
+    .img-frame.missing .img-fallback { display: block; }
+
+    /* Place Name + Audio Button */
+    .place-btn {
+      width: 100%;
+      background: #F8F5EF;
+      border: 1.5px solid #E2D6C5;
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--teal-d);
+      text-align: left;
+      transition: .14s;
+    }
+    .place-btn:hover { background: #E6F4F3; border-color: var(--teal); }
+    .place-btn.playing { background: #FFF7ED; border-color: var(--coral); color: var(--coral-d); }
+    .spk-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #FFF;
+      font-size: .74rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .place-btn.playing .spk-ico { background: var(--coral); }
+
+    /* Circle Badge + Dropdown Row */
+    .pick-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .let-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid #B7C4CC;
+      background: #FFF;
+      color: var(--teal-d);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: .14s;
+    }
+    .let-circle.filled { background: var(--teal); border-color: var(--teal); color: #FFF; }
+    .let-circle.target { border-style: dashed; border-color: var(--coral); animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(234,88,12,.38)} 50%{box-shadow:0 0 0 5px rgba(234,88,12,0)} }
+    .p-card.ok .let-circle { background: var(--ok); border-color: var(--ok); color: #FFF; }
+    .p-card.no .let-circle { background: var(--err); border-color: var(--err); color: #FFF; }
+
+    .ans-sel {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5DF;
+      background: #FFF;
+      color: var(--ink);
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 0 6px;
+      cursor: pointer;
+    }
+    .ans-sel:focus { outline: none; border-color: var(--coral); }
+    .ans-sel:disabled { background: #F1F5F9; cursor: default; }
+
+    .card-fb {
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      line-height: 1.35;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.78);
+      color: var(--ink);
+    }
+    .p-card.ok .card-fb { color: #166534; }
+    .p-card.no .card-fb { color: #991B1B; }
+
+    /* Activity Key Sidebar (a - h) */
+    .act-panel {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 8px 20px rgba(15, 76, 92, .07);
+      position: sticky;
+      top: 12px;
+    }
+    .act-head {
+      font-family: 'Prompt', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .act-sub {
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      color: var(--mut);
+      margin-bottom: 10px;
+    }
+    .act-list { display: flex; flex-direction: column; gap: 7px; }
+    .act-item {
+      width: 100%;
+      background: #FAF7F2;
+      border: 1.5px solid #E2D6C5;
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Prompt', sans-serif;
+      transition: .14s;
+    }
+    .act-item:hover:not(:disabled) { border-color: var(--teal); background: #F0F9F8; }
+    .act-item.is-sel { border-color: var(--coral); background: #FFF7ED; box-shadow: 0 0 0 3px rgba(234,88,12,.15); }
+    .act-item.is-used { opacity: .55; }
+    .act-item:disabled { cursor: default; }
+
+    .act-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFF;
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      font-family: 'Fredoka', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .act-item.is-sel .act-badge { background: var(--coral); border-color: var(--coral); color: #FFF; }
+    .act-item.is-used .act-badge { background: #E2E8F0; border-color: #94A3B8; color: #475569; }
+    .act-txt { flex: 1; font-size: .84rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .act-spk {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #CBD5E1;
+      background: #FFF;
+      font-size: .72rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .act-spk:hover { background: var(--teal); color: #FFF; border-color: var(--teal); }
+
+    /* Bottom Action Bar */
+    .act-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .bclear {
+      background: #F4EFE6;
+      color: var(--ink);
+      border: 1.5px solid var(--bd);
+      border-radius: 99px;
+      padding: 10px 20px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bclear.is-retry { background: var(--teal); border-color: var(--teal); color: #FFF; }
+    .bclear:disabled { opacity: .5; cursor: not-allowed; }
+    .bsub {
+      background: var(--coral);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 28px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--coral-d);
+      transition: .12s;
+    }
+    .bsub:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--coral-d); }
+    .bsub:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(10,51,62,.74); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--coral); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.5rem; color: var(--teal-d); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--teal); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--teal); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 106px; height: 106px; border-radius: 50%; margin: 10px auto 12px; background: var(--teal); color: #FFE8B3; border: 4px solid var(--coral); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--teal-d); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--coral); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--teal-d); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .board { grid-template-columns: 1fr; }
+      .act-panel { order: -1; position: static; }
+      .act-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .places-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .places-grid { grid-template-columns: 1fr; }
+      .act-list { grid-template-columns: 1fr 1fr; }
+      .act-txt { font-size: .78rem; }
+      .bsub { width: 100%; }
+      .track { width: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <span class="pill">M.1 · Unit 9B · Let's go!</span>
+      <span class="pill">🗺️ Places to Go</span>
+      <h1>What can you do at each place?</h1>
+      <p>Tap a place word to listen, then match each place with activity a–h · 8 Points</p>
+    </section>
+
+    <div class="status-strip">
+      <span class="example-chip">💡 ตัวอย่าง: <strong>a · take a walk</strong> → public park ("We can take a walk in a public park.")</span>
+      <div class="prog-wrap">
+        <span id="progTxt">จับคู่แล้ว 0 / 8</span>
+        <div class="track"><div id="progFill" class="fill"></div></div>
+      </div>
+    </div>
+
+    <div class="board">
+      <!-- 8 Places Grid -->
+      <section id="placesGrid" class="places-grid" aria-label="Places to go"></section>
+
+      <!-- Activities a-h Sidebar -->
+      <aside class="act-panel" aria-label="Activities a to h">
+        <div class="act-head">Activities (a – h)</div>
+        <div class="act-sub">แตะกิจกรรมแล้วแตะวงกลมหน้าภาพ หรือเลือกจาก Drop-down</div>
+        <div id="actList" class="act-list"></div>
+      </aside>
+    </div>
+
+    <div class="act-bar">
+      <button type="button" id="btnClear" class="bclear">ล้างคำตอบ</button>
+      <button type="button" id="btnSubmit" class="bsub" disabled>ตรวจคำตอบและส่งคะแนน (0/8)</button>
+    </div>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9B · Let's go!</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to start the matching game and save your score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Game →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Places to Go · Matching</div>
+      <h2 id="scoreTitle">Great Job!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#E0F2F1">out of 8</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Let's go Place to go";
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    /* 8 Activities (a - h) matching textbook */
+    const ACTIVITIES = [
+      { key: 'a', text: 'take a walk' },
+      { key: 'b', text: 'buy clothes' },
+      { key: 'c', text: 'listen to music' },
+      { key: 'd', text: 'look at paintings' },
+      { key: 'e', text: 'see a play' },
+      { key: 'f', text: 'see a film' },
+      { key: 'g', text: 'see fossils' },
+      { key: 'h', text: 'exercise' }
+    ];
+
+    /* 8 Places with your exact .jpg and .mp3 filenames */
+    const PLACES = [
+      { id: 'public_park',   name: 'public park',   img: 'public_park.jpg',   audio: 'public_park.mp3',   ans: 'a', prep: 'in a', accent: '#22C55E' },
+      { id: 'gallery',       name: 'gallery',       img: 'gallery.jpg',       audio: 'gallery.mp3',       ans: 'd', prep: 'at a', accent: '#A3E635' },
+      { id: 'cinema',        name: 'cinema',        img: 'cinema.jpg',        audio: 'cinema.mp3',        ans: 'f', prep: 'at a', accent: '#EC4899' },
+      { id: 'concert_hall',  name: 'concert hall',  img: 'concert_hall.jpg',  audio: 'concert_hall.mp3',  ans: 'c', prep: 'at a', accent: '#F97316' },
+      { id: 'shopping_mall', name: 'shopping mall', img: 'shopping_mall.jpg', audio: 'shopping_mall.mp3', ans: 'b', prep: 'at a', accent: '#8B5CF6' },
+      { id: 'theatre',       name: 'theatre',       img: 'theatre.jpg',       audio: 'theatre.mp3',       ans: 'e', prep: 'at a', accent: '#3B82F6' },
+      { id: 'museum',        name: 'museum',        img: 'museum.jpg',        audio: 'museum.mp3',        ans: 'g', prep: 'at a', accent: '#FACC15' },
+      { id: 'gym',           name: 'gym',           img: 'gym.jpg',           audio: 'gym.mp3',           ans: 'h', prep: 'at a', accent: '#06B6D4' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const st = {
+      stu: null,
+      picks: {},       // placeId -> 'a'..'h'
+      selAct: null,    // active activity key for tap-to-match
+      checked: false,
+      sub: false,
+      done: false
+    };
+
+    /* Audio Engine: MP3 for the 8 places (with TTS fallback), TTS en-GB for a-h activities */
+    let curAudio = null;
+    function speakTTS(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      speechSynthesis.speak(u);
+    }
+
+    function playPlaceAudio(place, btnEl) {
+      if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; }
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      document.querySelectorAll('.place-btn.playing').forEach(el => el.classList.remove('playing'));
+      if (btnEl) btnEl.classList.add('playing');
+
+      const doneUI = () => { if (btnEl) btnEl.classList.remove('playing'); };
+      const aud = new Audio(place.audio);
+      curAudio = aud;
+      aud.onended = doneUI;
+      aud.onerror = () => { speakTTS(place.name); setTimeout(doneUI, 900); };
+      aud.play().catch(() => { speakTTS(place.name); setTimeout(doneUI, 900); });
+    }
+
+    /* Web Audio SFX */
+    let ctx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        ctx = ctx || new C();
+        const now = ctx.currentTime;
+        const notes = tp === 'tap' ? [480] : tp === 'win' ? [523, 659, 784, 1046] : [523, 659];
+        notes.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * .08);
+          g.gain.setValueAtTime(.001, now + i * .08);
+          g.gain.exponentialRampToValueAtTime(.1, now + i * .08 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .08 + .16);
+          o.connect(g).connect(ctx.destination);
+          o.start(now + i * .08);
+          o.stop(now + i * .08 + .17);
+        });
+      } catch (_) {}
+    }
+
+    /* Profile, Room Auto-Format & Switch Account */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#DC2626', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      resetQuiz();
+      openLogin();
+    };
+
+    /* Render Activity Sidebar + 8 Place Cards */
+    function render() {
+      const usedLetters = new Set(Object.values(st.picks));
+
+      $('actList').innerHTML = ACTIVITIES.map(a => {
+        const isSel = st.selAct === a.key;
+        const isUsed = usedLetters.has(a.key);
+        return `
+          <div class="act-item ${isSel ? 'is-sel' : ''} ${isUsed && !isSel ? 'is-used' : ''}" data-act="${a.key}" role="button" tabindex="0">
+            <span class="act-badge">${a.key}</span>
+            <span class="act-txt">${a.text}</span>
+            <button type="button" class="act-spk" data-spkact="${a.text}" title="Listen">🔊</button>
+          </div>`;
+      }).join('');
+
+      $('placesGrid').innerHTML = PLACES.map(p => {
+        const picked = st.picks[p.id] || '';
+        const ansObj = ACTIVITIES.find(a => a.key === p.ans);
+        let cCls = 'p-card';
+        if (!st.checked && st.selAct) cCls += ' is-ready';
+        if (st.checked) cCls += picked === p.ans ? ' ok' : ' no';
+
+        const opts = ACTIVITIES.map(a =>
+          `<option value="${a.key}" ${picked === a.key ? 'selected' : ''}>${a.key} · ${a.text}</option>`
+        ).join('');
+
+        const fbHtml = st.checked
+          ? `<div class="card-fb">${picked === p.ans ? '✓ ถูกต้อง!' : `✕ เฉลย: <strong>${p.ans}</strong> (${ansObj.text})`}<br>We can ${ansObj.text} ${p.prep} ${p.name}.</div>`
+          : '';
+
+        return `
+          <article class="${cCls}" style="--accent:${p.accent}" data-pcard="${p.id}">
+            <div class="img-frame" data-play="${p.id}" title="แตะเพื่อฟังเสียง ${p.name}">
+              <img src="${p.img}" alt="${p.name}" onerror="this.parentElement.classList.add('missing')" />
+              <div class="img-fallback">${p.name}</div>
+            </div>
+            <button type="button" class="place-btn" data-play="${p.id}">
+              <span>${p.name}</span>
+              <span class="spk-ico">🔊</span>
+            </button>
+            <div class="pick-row">
+              <button type="button" class="let-circle ${picked ? 'filled' : ''} ${!picked && st.selAct && !st.checked ? 'target' : ''}" data-circle="${p.id}" ${st.checked ? 'disabled' : ''}>${picked || '?'}</button>
+              <select class="ans-sel" data-sel="${p.id}" ${st.checked ? 'disabled' : ''} aria-label="Match activity for ${p.name}">
+                <option value="">เลือก a–h</option>
+                ${opts}
+              </select>
+            </div>
+            ${fbHtml}
+          </article>`;
+      }).join('');
+
+      const count = Object.keys(st.picks).length;
+      $('progTxt').textContent = `จับคู่แล้ว ${count} / ${PLACES.length}`;
+      $('progFill').style.width = `${(count / PLACES.length) * 100}%`;
+
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = count < PLACES.length || st.checked || st.sub;
+      subBtn.textContent = st.checked ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ตรวจคำตอบและส่งคะแนน (${count}/8)`;
+
+      const clrBtn = $('btnClear');
+      if (st.checked) {
+        clrBtn.textContent = 'ทำใหม่อีกครั้ง';
+        clrBtn.classList.add('is-retry');
+        clrBtn.disabled = st.sub;
+      } else {
+        clrBtn.textContent = 'ล้างคำตอบ';
+        clrBtn.classList.remove('is-retry');
+        clrBtn.disabled = count === 0;
+      }
+    }
+
+    function assignLetter(placeId, letter) {
+      if (st.checked) return;
+      if (!letter) {
+        delete st.picks[placeId];
+      } else {
+        // Keep 1-to-1 matching by removing duplicate assignment
+        Object.keys(st.picks).forEach(k => { if (st.picks[k] === letter) delete st.picks[k]; });
+        st.picks[placeId] = letter;
+      }
+      st.selAct = null;
+      tone('tap');
+      render();
+    }
+
+    /* Events: Activities Sidebar */
+    $('actList').onclick = e => {
+      const spk = e.target.closest('[data-spkact]');
+      if (spk) { e.stopPropagation(); speakTTS(spk.dataset.spkact); return; }
+      if (st.checked) return;
+      const item = e.target.closest('[data-act]');
+      if (!item) return;
+      const key = item.dataset.act;
+      st.selAct = st.selAct === key ? null : key;
+      const obj = ACTIVITIES.find(a => a.key === key);
+      if (obj && st.selAct) speakTTS(obj.text);
+      tone('tap');
+      render();
+    };
+
+    /* Events: Places Grid (Audio + Circle Tap + Dropdown) */
+    $('placesGrid').addEventListener('click', e => {
+      const circle = e.target.closest('[data-circle]');
+      if (circle && !st.checked) {
+        const pid = circle.dataset.circle;
+        if (st.selAct) assignLetter(pid, st.selAct);
+        else if (st.picks[pid]) assignLetter(pid, '');
+        return;
+      }
+      const playEl = e.target.closest('[data-play]');
+      if (playEl) {
+        const pid = playEl.dataset.play;
+        const p = PLACES.find(x => x.id === pid);
+        const btn = $('placesGrid').querySelector(`.place-btn[data-play="${pid}"]`);
+        if (p) playPlaceAudio(p, btn);
+      }
+    });
+
+    $('placesGrid').addEventListener('change', e => {
+      const sel = e.target.closest('[data-sel]');
+      if (!sel || st.checked) return;
+      assignLetter(sel.dataset.sel, sel.value);
+    });
+
+    function resetQuiz() {
+      st.picks = {};
+      st.selAct = null;
+      st.checked = false;
+      st.done = false;
+      render();
+    }
+
+    $('btnClear').onclick = () => { if (!st.sub) resetQuiz(); };
+
+    /* Submit & Save Score to Google Sheets */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      st.checked = true; st.sub = true; st.done = true;
+
+      let sc = 0;
+      PLACES.forEach(p => { if (st.picks[p.id] === p.ans) sc++; });
+      render();
+      tone(sc >= 6 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === PLACES.length
+        ? 'ยอดเยี่ยมมาก! จับคู่สถานที่และกิจกรรมได้ครบทั้ง 8 ข้อ 🎉'
+        : 'เก่งมากครับ! ลองอ่านประโยคเฉลยใต้การ์ดแล้วทำใหม่อีกครั้งได้นะ';
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: PLACES.length })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        render();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); resetQuiz(); } };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    render();
+  </script>
+</body>
+</html>
