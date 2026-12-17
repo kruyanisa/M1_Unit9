@@ -11,69 +11,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F3F7FA;
-      --card: #FFFFFF;
-      --bd: #D9E4EE;
-      --navy: #0F344C;
-      --navy-d: #082030;
-      --amber: #E58A1E;
-      --coral: #DC4343;
-      --green: #168A5B;
-      --gbg: #E7F7EF;
-      --rbg: #FDECEC;
-      --ink: #172430;
-      --mut: #5E6E7E;
+      --bg: #F3F7FA; --card: #FFFFFF; --bd: #D9E4EE;
+      --navy: #0F344C; --navy-d: #082030; --amber: #E58A1E;
+      --coral: #DC4343; --green: #168A5B; --gbg: #E7F7EF; --rbg: #FDECEC;
+      --ink: #172430; --mut: #5E6E7E;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Sarabun', 'Prompt', sans-serif;
-      background: radial-gradient(circle at 10% 0%, #DFEEF7 0%, transparent 45%), var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      line-height: 1.5;
-    }
+    body { font-family: 'Sarabun', 'Prompt', sans-serif; background: radial-gradient(circle at 10% 0%, #DFEEF7 0%, transparent 45%), var(--bg); color: var(--ink); min-height: 100vh; line-height: 1.5; }
 
     /* Profile Bar */
     .pbar { display: none; background: var(--navy-d); color: #F1F6FA; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--amber); }
     .pbar.on { display: block; }
-    .pbar-in { max-width: 880px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pbar-in { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pbadge { background: rgba(255,255,255,.14); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #FFE1A8; }
     .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
     .bsw:hover { background: var(--coral); border-color: var(--coral); }
 
     /* Shell & Hero */
-    .shell { max-width: 880px; margin: 16px auto 40px; padding: 0 12px; }
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #1B5478 100%);
-      color: #FFF;
-      border-radius: 22px;
-      padding: 20px 22px;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(15, 52, 76, .2);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 5px;
-      background: linear-gradient(90deg, #38BDF8, var(--amber), #10B981);
-    }
+    .shell { max-width: 820px; margin: 14px auto 36px; padding: 0 12px; }
+    .hero { background: linear-gradient(135deg, var(--navy), #1B5478); color: #FFF; border-radius: 20px; padding: 18px 20px; position: relative; overflow: hidden; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(15,52,76,.18); }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 5px; background: linear-gradient(90deg, #38BDF8, var(--amber), #10B981); }
     .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.16); padding: 3px 11px; border-radius: 99px; color: #FFE3AD; margin-right: 6px; }
-    .hero h1 { font-family: 'Outfit', 'Prompt', sans-serif; font-size: clamp(1.5rem, 4vw, 2.15rem); margin-top: 6px; }
-    .hero p { font-size: .92rem; color: #DCECF5; }
+    .hero h1 { font-family: 'Outfit', 'Prompt', sans-serif; font-size: clamp(1.45rem, 4vw, 2rem); margin-top: 5px; }
+    .hero p { font-size: .9rem; color: #DCECF5; }
+
+    /* Role Selector */
+    .role-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--card); padding: 6px; border-radius: 16px; border: 1.5px solid var(--bd); margin-bottom: 14px; }
+    .role-btn { border: none; background: transparent; border-radius: 11px; padding: 10px; font-family: 'Prompt', sans-serif; font-size: .9rem; font-weight: 600; color: var(--mut); cursor: pointer; transition: .18s; }
+    .role-btn.on { background: var(--navy); color: #FFF; box-shadow: 0 4px 12px rgba(15,52,76,.2); }
 
     /* Main Card */
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--bd);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 12px 28px rgba(15, 52, 76, .08);
-    }
-    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card { background: var(--card); border: 1.5px solid var(--bd); border-radius: 22px; padding: 18px; box-shadow: 0 12px 28px rgba(15,52,76,.08); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .q-cnt { font-family: 'Prompt', sans-serif; font-size: .9rem; font-weight: 700; color: var(--navy); }
     .dots { display: flex; gap: 6px; }
     .dot { width: 26px; height: 9px; border-radius: 99px; background: #DCE5EE; transition: .2s; }
@@ -81,148 +51,28 @@
     .dot.ok { background: var(--green); }
 
     /* Shop Photo Stage */
-    .stage {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto 14px;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #0F172A;
-      border: 2px solid var(--bd);
-    }
+    .stage { position: relative; width: 100%; max-width: 540px; margin: 0 auto 16px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0F172A; border: 2px solid var(--bd); }
     .stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .voice-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(8, 32, 48, .85);
-      color: #FFE1A8;
-      font-family: 'Prompt', sans-serif;
-      font-size: .76rem;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 99px;
-      border: 1px solid rgba(255,255,255,.25);
-    }
+    .voice-tag { position: absolute; top: 10px; left: 10px; background: rgba(8,32,48,.85); color: #FFE1A8; font-family: 'Prompt', sans-serif; font-size: .76rem; font-weight: 600; padding: 4px 11px; border-radius: 99px; border: 1px solid rgba(255,255,255,.25); }
+    .turn-tag { position: absolute; top: 10px; right: 10px; background: rgba(229,138,30,.92); color: #FFF; font-family: 'Prompt', sans-serif; font-size: .74rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
 
-    /* Dialogue Bubbles */
-    .chat-box { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin: 0 auto 16px; }
-    .bub {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      opacity: .42;
-      transition: .22s;
-    }
-    .bub.active { opacity: 1; transform: scale(1.01); box-shadow: 0 4px 14px rgba(15,52,76,.08); }
-    .bub.done { opacity: .92; }
-    .bub.shop { background: #EEF5FA; border: 1.5px solid #CFE0EE; }
-    .bub.you { background: #FFF8EC; border: 1.5px solid #F4DCB4; }
-    .bub.you.done { background: var(--gbg); border-color: var(--green); }
+    /* Single-Sentence Mic Panel (like Image 2) */
+    .mic-panel { max-width: 620px; margin: 0 auto; background: #F8FAFC; border: 1.5px dashed #C7D6E4; border-radius: 18px; padding: 18px 16px; text-align: center; }
+    .partner-line { font-family: 'Prompt', sans-serif; font-size: .84rem; color: var(--mut); margin-bottom: 6px; min-height: 22px; }
+    .target-say { font-family: 'Outfit', 'Prompt', sans-serif; font-size: clamp(1.08rem, 3vw, 1.28rem); font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .target-th { font-size: .86rem; color: var(--mut); margin-bottom: 14px; }
 
-    .ava {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: .88rem;
-      color: #FFF;
-      flex-shrink: 0;
-    }
-    .bub.shop .ava { background: var(--navy); }
-    .bub.you .ava { background: var(--amber); }
-    .bub.you.done .ava { background: var(--green); }
-
-    .b-txt { font-family: 'Outfit', 'Prompt', sans-serif; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
-    .b-th { font-size: .84rem; color: var(--mut); }
-    .btn-mini {
-      margin-left: auto;
-      background: #FFF;
-      border: 1px solid var(--bd);
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .btn-mini:hover { background: var(--navy); color: #FFF; }
-
-    /* Mic Control Area */
-    .mic-panel {
-      max-width: 640px;
-      margin: 0 auto;
-      background: #F8FAFC;
-      border: 1.5px dashed #C7D6E4;
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-    }
-    .heard-box {
-      font-family: 'Prompt', sans-serif;
-      font-size: .9rem;
-      color: var(--navy);
-      min-height: 26px;
-      margin-bottom: 12px;
-    }
     .btn-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-sec { background: #FFF; color: var(--navy); border: 1.5px solid #C7D6E4; border-radius: 99px; padding: 10px 18px; font-family: 'Prompt', sans-serif; font-size: .88rem; font-weight: 600; cursor: pointer; }
+    .btn-sec:hover { border-color: var(--navy); }
 
-    .btn-mic {
-      background: var(--coral);
-      color: #FFF;
-      border: none;
-      border-radius: 99px;
-      padding: 12px 26px;
-      font-family: 'Prompt', sans-serif;
-      font-size: .96rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #9E2626;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: .15s;
-    }
-    .btn-mic.listening {
-      background: #B91C1C;
-      animation: micPulse 1s infinite;
-    }
+    .btn-mic { background: var(--coral); color: #FFF; border: none; border-radius: 99px; padding: 11px 24px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #9E2626; display: inline-flex; align-items: center; gap: 8px; transition: .15s; }
+    .btn-mic.listening { background: #B91C1C; animation: micPulse 1s infinite; }
     @keyframes micPulse { 0%,100%{box-shadow:0 0 0 0 rgba(220,67,67,.5)} 50%{box-shadow:0 0 0 12px rgba(220,67,67,0)} }
     .btn-mic:disabled { background: #B8C4CE; box-shadow: none; cursor: not-allowed; }
 
-    .btn-sec {
-      background: #FFF;
-      color: var(--navy);
-      border: 1.5px solid #C7D6E4;
-      border-radius: 99px;
-      padding: 10px 18px;
-      font-family: 'Prompt', sans-serif;
-      font-size: .88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-next {
-      display: none;
-      background: var(--green);
-      color: #FFF;
-      border: none;
-      border-radius: 99px;
-      padding: 11px 26px;
-      font-family: 'Prompt', sans-serif;
-      font-size: .94rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #0E5E3D;
-    }
-    .btn-next.on { display: inline-flex; }
-
-    .fb { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-family: 'Prompt', sans-serif; font-size: .88rem; }
+    .heard-box { margin-top: 10px; font-family: 'Prompt', sans-serif; font-size: .84rem; color: var(--mut); min-height: 20px; }
+    .fb { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 12px; font-family: 'Prompt', sans-serif; font-size: .88rem; font-weight: 600; }
     .fb.on { display: block; }
     .fb.ok { background: var(--gbg); color: var(--green); }
     .fb.no { background: var(--rbg); color: var(--coral); }
@@ -255,9 +105,9 @@
     .bcls { background: #E2E8F0; color: var(--navy); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
 
     @media (max-width: 560px) {
-      .card { padding: 15px 12px; }
-      .b-txt { font-size: .98rem; }
-      .btn-mic, .btn-next { width: 100%; justify-content: center; }
+      .card { padding: 14px 12px; }
+      .role-btn { font-size: .82rem; padding: 9px 6px; }
+      .btn-mic, .btn-sec { width: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -278,8 +128,14 @@
       <span class="pill">M.1 · Unit 9A · Going Shopping</span>
       <span class="pill">🎙️ Interactive Speaking</span>
       <h1>Speaking: At the Shops</h1>
-      <p>Practice short shopping dialogues with 5 shopkeepers · 5 Points</p>
+      <p>Choose your role (Buyer or Seller) and speak 5 shops · 5 Points</p>
     </section>
+
+    <!-- Role Switcher -->
+    <nav class="role-bar" aria-label="Choose Role">
+      <button type="button" id="roleBuyer" class="role-btn on">🛍️ ผู้ซื้อ (Customer)</button>
+      <button type="button" id="roleSeller" class="role-btn">🏪 ผู้ขาย (Shopkeeper)</button>
+    </nav>
 
     <section class="card">
       <div id="playView">
@@ -291,17 +147,19 @@
         <div class="stage">
           <img id="shopImg" src="butchers.jpg" alt="Shop" />
           <span id="voiceTag" class="voice-tag">👨 Butcher's</span>
+          <span id="turnTag" class="turn-tag">ประโยคที่ 1 / 2</span>
         </div>
 
-        <div id="chatBox" class="chat-box"></div>
-
+        <!-- Single-Sentence Speaking Box -->
         <div class="mic-panel">
-          <div id="heardBox" class="heard-box">กด "ฟังพนักงาน" หรือกด "เริ่มพูด" เพื่อโต้ตอบ</div>
+          <div id="partnerLine" class="partner-line"></div>
+          <div id="targetSay" class="target-say"></div>
+          <div id="targetTh" class="target-th"></div>
           <div class="btn-row">
-            <button type="button" id="btnShopSpeak" class="btn-sec">🔊 ฟังพนักงานพูด</button>
-            <button type="button" id="btnMic" class="btn-mic">🎙️ กดเพื่อพูด (Turn 1)</button>
-            <button type="button" id="btnNextShop" class="btn-next">ร้านถัดไป →</button>
+            <button type="button" id="btnListen" class="btn-sec">🔊 ฟังเสียง</button>
+            <button type="button" id="btnMic" class="btn-mic">🎙️ กดเพื่อพูด</button>
           </div>
+          <div id="heardBox" class="heard-box"></div>
           <div id="fbBox" class="fb" role="status" aria-live="polite"></div>
         </div>
       </div>
@@ -351,89 +209,34 @@
     const LESSON = 'ม.1 Unit 9 Going Shopping Speaking';
     const KEY = 'kruyanisa_m1_student_profile';
 
-    /* 5 Shops: Female = florist's & bakery | Male = butcher's, greengrocer's, newsagent's */
+    /* Female = florist's & bakery | Male = butcher's, greengrocer's, newsagent's */
     const SHOPS = [
-      {
-        shop: "Butcher's",
-        img: 'butchers.jpg',
-        gender: 'male',
-        ask: 'Can I help you?',
-        askTh: 'มีอะไรให้ผมช่วยไหมครับ?',
-        reply: "Yes, please. I'd like a kilo of meat.",
-        replyTh: 'ครับ/ค่ะ ขอซื้อเนื้อสัตว์ 1 กิโลกรัม',
-        keywords: ['meat']
-      },
-      {
-        shop: 'Bakery',
-        img: 'bakery.jpg',
-        gender: 'female',
-        ask: 'How can I help you?',
-        askTh: 'ให้ดิฉันช่วยอะไรดีคะ?',
-        reply: "Yes, please. I'd like a loaf of bread.",
-        replyTh: 'ครับ/ค่ะ ขอซื้อขนมปัง 1 แถว',
-        keywords: ['bread']
-      },
-      {
-        shop: "Greengrocer's",
-        img: 'greengrocers.jpg',
-        gender: 'male',
-        ask: 'Can I help you?',
-        askTh: 'มีอะไรให้ผมช่วยไหมครับ?',
-        reply: "Yes, please. I'd like a kilo of tomatoes.",
-        replyTh: 'ครับ/ค่ะ ขอซื้อมะเขือเทศ 1 กิโลกรัม',
-        keywords: ['tomato', 'tomatoes']
-      },
-      {
-        shop: "Florist's",
-        img: 'florists.jpg',
-        gender: 'female',
-        ask: 'How can I help you?',
-        askTh: 'ให้ดิฉันช่วยอะไรดีคะ?',
-        reply: "Yes, please. I'd like twelve tulips.",
-        replyTh: 'ครับ/ค่ะ ขอซื้อดอกทิวลิป 12 ดอก',
-        keywords: ['tulip', 'tulips']
-      },
-      {
-        shop: "Newsagent's",
-        img: 'newsagents.jpg',
-        gender: 'male',
-        ask: 'Can I help you?',
-        askTh: 'มีอะไรให้ผมช่วยไหมครับ?',
-        reply: "Yes, please. I'd like some snacks.",
-        replyTh: 'ครับ/ค่ะ ขอซื้อขนมขบเคี้ยวหน่อย',
-        keywords: ['snack', 'snacks']
-      }
+      { shop: "Butcher's",     img: 'butchers.jpg',     gender: 'male',   ask: 'Can I help you?',     askTh: 'มีอะไรให้ช่วยไหมครับ?', reply: "Yes, please. I'd like a kilo of meat.",     replyTh: 'ครับ/ค่ะ ขอซื้อเนื้อสัตว์ 1 กิโลกรัม', keys: ['meat'] },
+      { shop: 'Bakery',        img: 'bakery.jpg',       gender: 'female', ask: 'How can I help you?', askTh: 'ให้ช่วยอะไรดีคะ?',       reply: "Yes, please. I'd like a loaf of bread.",    replyTh: 'ครับ/ค่ะ ขอซื้อขนมปัง 1 แถว',          keys: ['bread'] },
+      { shop: "Greengrocer's", img: 'greengrocers.jpg', gender: 'male',   ask: 'Can I help you?',     askTh: 'มีอะไรให้ช่วยไหมครับ?', reply: "Yes, please. I'd like a kilo of tomatoes.", replyTh: 'ครับ/ค่ะ ขอซื้อมะเขือเทศ 1 กิโลกรัม',   keys: ['tomato', 'tomatoes'] },
+      { shop: "Florist's",     img: 'florists.jpg',     gender: 'female', ask: 'How can I help you?', askTh: 'ให้ช่วยอะไรดีคะ?',       reply: "Yes, please. I'd like twelve tulips.",      replyTh: 'ครับ/ค่ะ ขอซื้อดอกทิวลิป 12 ดอก',       keys: ['tulip', 'tulips'] },
+      { shop: "Newsagent's",   img: 'newsagents.jpg',   gender: 'male',   ask: 'Can I help you?',     askTh: 'มีอะไรให้ช่วยไหมครับ?', reply: "Yes, please. I'd like some snacks.",        replyTh: 'ครับ/ค่ะ ขอซื้อขนมขบเคี้ยวหน่อย',       keys: ['snack', 'snacks'] }
     ];
 
     const $ = id => document.getElementById(id);
-    const st = {
-      stu: null,
-      idx: 0,
-      turn: 1, // 1 = student orders, 2 = student says Thanks, 3 = shop complete
-      completed: [],
-      listening: false,
-      sub: false,
-      done: false
-    };
+    const st = { stu: null, role: 'buyer', idx: 0, turn: 1, completed: [], listening: false, advancing: false, sub: false, done: false };
 
-    /* Voice Selection (Male vs Female) */
+    /* Voices */
     let voices = [];
-    function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+    const loadVoices = () => { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; };
     loadVoices();
     if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = loadVoices;
 
     function pickVoice(gender) {
       const en = voices.filter(v => /^en/i.test(v.lang));
-      const femaleRe = /(female|samantha|victoria|karen|moira|tessa|fiona|libby|sonia|hazel|zira|susan|aria|jenny|google uk english female)/i;
-      const maleRe = /(male|daniel|george|ryan|arthur|oliver|david|mark|alex|guy|google uk english male)/i;
-      const re = gender === 'female' ? femaleRe : maleRe;
-      return en.find(v => /en-GB/i.test(v.lang) && re.test(v.name)) ||
-             en.find(v => re.test(v.name)) ||
-             en.find(v => /en-GB/i.test(v.lang)) || en[0] || null;
+      const re = gender === 'female'
+        ? /(female|samantha|victoria|karen|moira|tessa|fiona|libby|sonia|hazel|zira|susan|aria|jenny)/i
+        : /(male|daniel|george|ryan|arthur|oliver|david|mark|alex|guy)/i;
+      return en.find(v => /en-GB/i.test(v.lang) && re.test(v.name)) || en.find(v => re.test(v.name)) || en.find(v => /en-GB/i.test(v.lang)) || en[0] || null;
     }
 
-    function speak(text, gender = 'female') {
-      if (!('speechSynthesis' in window)) return;
+    function speak(text, gender = 'female', onEnd = null) {
+      if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-GB';
@@ -441,10 +244,10 @@
       u.pitch = gender === 'female' ? 1.15 : 0.82;
       const v = pickVoice(gender);
       if (v) u.voice = v;
+      if (onEnd) u.onend = onEnd;
       speechSynthesis.speak(u);
     }
 
-    /* Web Audio SFX */
     let ctx;
     function tone(tp) {
       try {
@@ -467,7 +270,6 @@
       } catch (_) {}
     }
 
-    /* Speech Recognition */
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let rec = null;
 
@@ -484,11 +286,7 @@
       $('pfId').textContent = st.stu.id;
       $('pbar').classList.add('on');
     }
-    function openLogin() {
-      $('lErr').textContent = '';
-      $('mLogin').classList.add('on');
-      setTimeout(() => $('inName').focus(), 50);
-    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
 
     $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
     $('fLogin').addEventListener('submit', e => {
@@ -518,9 +316,35 @@
       openLogin();
     };
 
-    /* Render Current Shop Dialogue */
-    function renderShop(autoSpeak = false) {
+    /* Role Switch */
+    function setRole(role) {
+      if (st.role === role) return;
+      st.role = role;
+      $('roleBuyer').classList.toggle('on', role === 'buyer');
+      $('roleSeller').classList.toggle('on', role === 'seller');
+      initAll();
+    }
+    $('roleBuyer').onclick = () => setRole('buyer');
+    $('roleSeller').onclick = () => setRole('seller');
+
+    /* Current Step Data */
+    function getStepInfo() {
       const s = SHOPS[st.idx];
+      if (st.role === 'buyer') {
+        return st.turn === 1
+          ? { partner: `พนักงานถาม: "${s.ask}"`, partnerSay: s.ask, say: s.reply, th: s.replyTh, btn: '🎙️ กดเพื่อพูดสั่งซื้อ (ผู้ซื้อ)' }
+          : { partner: 'พนักงานพูด: "Here you are."', partnerSay: 'Here you are.', say: 'Thanks.', th: 'ขอบคุณครับ / ค่ะ', btn: '🎙️ กดเพื่อพูดขอบคุณ (ผู้ซื้อ)' };
+      } else {
+        return st.turn === 1
+          ? { partner: 'ลูกค้าเดินเข้าร้านมาหาคุณ', partnerSay: s.ask, say: s.ask, th: s.askTh, btn: '🎙️ กดเพื่อทักทายลูกค้า (ผู้ขาย)' }
+          : { partner: `ลูกค้าสั่ง: "${s.reply}"`, partnerSay: s.reply, say: 'Here you are.', th: 'นี่ครับ / นี่ค่ะ (ยื่นสินค้าให้ลูกค้า)', btn: '🎙️ กดเพื่อยื่นของให้ลูกค้า (ผู้ขาย)' };
+      }
+    }
+
+    function renderStep(autoSpeak = false) {
+      const s = SHOPS[st.idx];
+      const info = getStepInfo();
+
       $('qCnt').textContent = `Shop ${st.idx + 1} of ${SHOPS.length}: ${s.shop}`;
       $('qDots').innerHTML = SHOPS.map((_, i) =>
         `<span class="dot ${st.completed.includes(i) ? 'ok' : i === st.idx ? 'cur' : ''}"></span>`
@@ -529,110 +353,87 @@
       $('shopImg').src = s.img;
       $('shopImg').alt = s.shop;
       $('voiceTag').textContent = `${s.gender === 'female' ? '👩 เสียงผู้หญิง' : '👨 เสียงผู้ชาย'} · ${s.shop}`;
+      $('turnTag').textContent = `ประโยคที่ ${st.turn} / 2`;
 
-      const lines = [
-        { role: 'shop', who: 'A', text: s.ask, th: s.askTh, state: st.turn >= 1 ? 'done' : '' },
-        { role: 'you',  who: 'B', text: s.reply, th: s.replyTh, state: st.turn === 1 ? 'active' : 'done' },
-        { role: 'shop', who: 'A', text: 'Here you are.', th: 'นี่ครับ / นี่ค่ะ', state: st.turn >= 2 ? 'done' : '' },
-        { role: 'you',  who: 'B', text: 'Thanks.', th: 'ขอบคุณครับ / ค่ะ', state: st.turn === 2 ? 'active' : st.turn === 3 ? 'done' : '' }
-      ];
+      $('partnerLine').textContent = info.partner;
+      $('targetSay').textContent = `พูดว่า: "${info.say}"`;
+      $('targetTh').textContent = info.th;
+      $('btnListen').textContent = st.role === 'buyer' ? '🔊 ฟังพนักงานพูด' : (st.turn === 1 ? '🔊 ฟังตัวอย่างประโยค' : '🔊 ฟังลูกค้าสั่ง');
+      $('btnMic').textContent = info.btn;
+      $('btnMic').disabled = false;
+      $('heardBox').textContent = '';
 
-      $('chatBox').innerHTML = lines.map((l, i) => `
-        <div class="bub ${l.role} ${l.state}">
-          <div class="ava">${l.who}</div>
-          <div>
-            <div class="b-txt">${l.text}</div>
-            <div class="b-th">${l.th}</div>
-          </div>
-          <button type="button" class="btn-mini" data-say="${i}" title="Listen">🔊</button>
-        </div>`).join('');
-
-      const micBtn = $('btnMic');
-      const nextBtn = $('btnNextShop');
-      if (st.turn === 1) {
-        micBtn.style.display = 'inline-flex';
-        micBtn.disabled = false;
-        micBtn.textContent = '🎙️ กดเพื่อพูดสั่งซื้อ (B)';
-        nextBtn.className = 'btn-next';
-        $('heardBox').textContent = `พูดว่า: "${s.reply}"`;
-      } else if (st.turn === 2) {
-        micBtn.style.display = 'inline-flex';
-        micBtn.disabled = false;
-        micBtn.textContent = '🎙️ กดเพื่อพูด "Thanks." (B)';
-        nextBtn.className = 'btn-next';
-        $('heardBox').textContent = 'พูดว่า: "Thanks."';
-      } else {
-        micBtn.style.display = 'none';
-        nextBtn.className = 'btn-next on';
-        nextBtn.textContent = st.idx === SHOPS.length - 1 ? 'ส่งคะแนนและดูผลลัพธ์ →' : 'ไปร้านถัดไป →';
-        $('heardBox').textContent = '✓ สนทนาร้านนี้สำเร็จแล้ว (+1 คะแนน)';
-      }
-
-      if (autoSpeak) speak(st.turn === 1 ? s.ask : 'Here you are.', s.gender);
+      if (autoSpeak) speak(info.partnerSay, s.gender);
     }
 
-    $('chatBox').onclick = e => {
-      const b = e.target.closest('[data-say]');
-      if (!b) return;
+    $('btnListen').onclick = () => {
       const s = SHOPS[st.idx];
-      const texts = [s.ask, s.reply, 'Here you are.', 'Thanks.'];
-      const g = (b.dataset.say === '0' || b.dataset.say === '2') ? s.gender : 'female';
-      speak(texts[Number(b.dataset.say)], g);
+      const info = getStepInfo();
+      speak(info.partnerSay, s.gender);
     };
 
-    $('btnShopSpeak').onclick = () => {
-      const s = SHOPS[st.idx];
-      speak(st.turn === 1 ? s.ask : 'Here you are.', s.gender);
-    };
-
-    function handleSpeechResult(transcript) {
+    function checkSpeech(transcript) {
       const clean = transcript.toLowerCase().trim();
       const s = SHOPS[st.idx];
       $('heardBox').textContent = `ระบบได้ยิน: "${transcript}"`;
       const fb = $('fbBox');
 
+      let pass = false;
+      if (st.role === 'buyer') {
+        pass = st.turn === 1
+          ? s.keys.some(k => clean.includes(k)) && /(yes|please|like|want|kilo|loaf|twelve|12|some)/i.test(clean)
+          : /(thank|thanks|thank you)/i.test(clean);
+      } else {
+        pass = st.turn === 1
+          ? /(can|how)/i.test(clean) && /(help)/i.test(clean)
+          : /(here|you|are)/i.test(clean) && clean.includes('here');
+      }
+
+      if (!pass) {
+        tone('no');
+        fb.className = 'fb on no';
+        fb.textContent = `ลองพูดใหม่อีกครั้งนะ: "${getStepInfo().say}"`;
+        return;
+      }
+
+      tone('ok');
+      $('btnMic').disabled = true;
+
       if (st.turn === 1) {
-        const hasKey = s.keywords.some(k => clean.includes(k));
-        const hasPolite = /(yes|please|like|want|kilo|loaf|twelve|12|some)/i.test(clean);
-        if (hasKey && hasPolite) {
-          tone('ok');
-          fb.className = 'fb on ok';
-          fb.textContent = '✓ เยี่ยมมาก! พนักงานกำลังยื่นของให้...';
-          st.turn = 2;
-          renderShop(true);
+        fb.className = 'fb on ok';
+        fb.textContent = '✓ เยี่ยมมาก! ไปประโยคถัดไป...';
+        st.turn = 2;
+        setTimeout(() => {
+          fb.className = 'fb';
+          renderStep(true);
+        }, 900);
+      } else {
+        if (!st.completed.includes(st.idx)) st.completed.push(st.idx);
+        fb.className = 'fb on ok';
+        fb.textContent = st.idx < SHOPS.length - 1 ? '✓ ผ่านแล้ว! กำลังไปร้านถัดไปอัตโนมัติ...' : '✓ ครบทั้ง 5 ร้านแล้ว! กำลังบันทึกคะแนน...';
+
+        const nextStep = () => {
+          fb.className = 'fb';
+          if (st.idx < SHOPS.length - 1) {
+            st.idx++;
+            st.turn = 1;
+            renderStep(st.role === 'buyer');
+          } else {
+            finishAndSubmit();
+          }
+        };
+
+        if (st.role === 'seller') {
+          speak('Thanks.', s.gender, () => setTimeout(nextStep, 700));
         } else {
-          tone('no');
-          fb.className = 'fb on no';
-          fb.textContent = `ลองพูดใหม่อีกครั้งนะ: "${s.reply}"`;
-        }
-      } else if (st.turn === 2) {
-        if (/(thank|thanks|thank you)/i.test(clean)) {
-          tone('ok');
-          fb.className = 'fb on ok';
-          fb.textContent = '✓ ยอดเยี่ยม! จบบทสนทนาร้านนี้แล้ว (+1 คะแนน)';
-          if (!st.completed.includes(st.idx)) st.completed.push(st.idx);
-          st.turn = 3;
-          renderShop(false);
-        } else {
-          tone('no');
-          fb.className = 'fb on no';
-          fb.textContent = 'ลองพูดว่า "Thanks." หรือ "Thank you." นะครับ';
+          setTimeout(nextStep, 1100);
         }
       }
     }
 
     $('btnMic').onclick = () => {
-      const fb = $('fbBox');
-      fb.className = 'fb';
-
-      if (!SpeechRec) {
-        // Fallback if browser doesn't support SpeechRecognition
-        const s = SHOPS[st.idx];
-        const target = st.turn === 1 ? s.reply : 'Thanks.';
-        handleSpeechResult(target);
-        return;
-      }
-
+      $('fbBox').className = 'fb';
+      if (!SpeechRec) { checkSpeech(getStepInfo().say); return; }
       if (st.listening && rec) { rec.stop(); return; }
 
       rec = new SpeechRec();
@@ -645,32 +446,17 @@
         $('btnMic').classList.add('listening');
         $('btnMic').textContent = '🔴 กำลังฟัง... พูดได้เลย';
       };
-      rec.onresult = e => {
-        const text = e.results[0][0].transcript;
-        handleSpeechResult(text);
-      };
+      rec.onresult = e => checkSpeech(e.results[0][0].transcript);
       rec.onerror = () => {
-        fb.className = 'fb on no';
-        fb.textContent = 'ไม่ได้ยินเสียง กรุณาอนุญาตไมโครโฟนแล้วลองพูดใหม่อีกครั้ง';
+        $('fbBox').className = 'fb on no';
+        $('fbBox').textContent = 'ไม่ได้ยินเสียง กรุณาอนุญาตไมโครโฟนแล้วลองใหม่';
       };
       rec.onend = () => {
         st.listening = false;
         $('btnMic').classList.remove('listening');
-        if (st.turn === 1) $('btnMic').textContent = '🎙️ กดเพื่อพูดสั่งซื้อ (B)';
-        else if (st.turn === 2) $('btnMic').textContent = '🎙️ กดเพื่อพูด "Thanks." (B)';
+        if (!$('btnMic').disabled) $('btnMic').textContent = getStepInfo().btn;
       };
       rec.start();
-    };
-
-    $('btnNextShop').onclick = () => {
-      $('fbBox').className = 'fb';
-      if (st.idx < SHOPS.length - 1) {
-        st.idx++;
-        st.turn = 1;
-        renderShop(true);
-      } else {
-        finishAndSubmit();
-      }
     };
 
     async function finishAndSubmit() {
@@ -683,14 +469,14 @@
 
       $('playView').style.display = 'none';
       $('revView').classList.add('on');
-      $('rTitle').textContent = `ฝึกพูดครบทั้ง ${score} / ${maxScore} ร้านเรียบร้อยแล้ว!`;
+      $('rTitle').textContent = `ฝึกพูด (${st.role === 'buyer' ? 'ผู้ซื้อ' : 'ผู้ขาย'}) ครบ ${score} / ${maxScore} ร้านแล้ว!`;
       $('rList').innerHTML = SHOPS.map(s =>
-        `<div class="rrow"><div><strong>${s.shop}</strong> — "${s.reply}"</div><span>✓ +1</span></div>`
+        `<div class="rrow"><div><strong>${s.shop}</strong> — "${st.role === 'buyer' ? s.reply : s.ask}"</div><span>✓ +1</span></div>`
       ).join('');
 
       tone('win');
       $('sVal').textContent = score;
-      $('sMsg').textContent = 'เก่งมากครับ! ฝึกพูดซื้อของครบทั้ง 5 ร้านแล้ว 🎉';
+      $('sMsg').textContent = 'เก่งมากครับ! ฝึกพูดครบทั้ง 5 ร้านเรียบร้อยแล้ว 🎉';
       [$('btnTry'), $('btnRetryP')].forEach(b => { b.disabled = true; b.classList.add('lock'); });
       $('sStat').className = 'sstat';
       $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
@@ -727,7 +513,7 @@
       $('playView').style.display = 'block';
       $('revView').classList.remove('on');
       $('fbBox').className = 'fb';
-      renderShop(false);
+      renderStep(false);
     }
 
     $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
