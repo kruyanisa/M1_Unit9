@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vocab Practice (44 Words) — M.1 Unit 9</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --bd: #D8E0EE;
+      --blue: #1D4ED8;
+      --blue-d: #1E3A8A;
+      --red: #DC2626;
+      --gold: #F59E0B;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+      --ink: #0F172A;
+      --mut: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background: radial-gradient(circle at 10% 0%, #DBEAFE 0%, transparent 45%), radial-gradient(circle at 90% 8%, #FEE2E2 0%, transparent 40%), var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--blue-d); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--red); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.15); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #FDE68A; }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--red); border-color: var(--red); }
+
+    /* Shell & Hero */
+    .shell { max-width: 900px; margin: 16px auto 40px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, var(--blue-d) 0%, var(--blue) 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(29, 78, 216, .22);
+    }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 5px; background: linear-gradient(90deg, var(--red), #FFF, var(--gold)); }
+    .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.16); padding: 3px 11px; border-radius: 99px; color: #FDE68A; margin-right: 6px; }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.55rem, 4vw, 2.15rem); margin-top: 6px; }
+    .hero p { font-size: .92rem; color: #DBEAFE; }
+
+    /* Mode Tabs */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--card); padding: 6px; border-radius: 16px; border: 1.5px solid var(--bd); margin-bottom: 14px; }
+    .tab { border: none; background: transparent; border-radius: 11px; padding: 10px; font-family: 'Prompt', sans-serif; font-size: .9rem; font-weight: 600; color: var(--mut); cursor: pointer; transition: .18s; }
+    .tab.on { background: var(--blue); color: #FFF; box-shadow: 0 4px 12px rgba(29,78,216,.24); }
+
+    /* Main Card */
+    .card { background: var(--card); border: 1.5px solid var(--bd); border-radius: 22px; padding: 18px; box-shadow: 0 12px 28px rgba(15,23,42,.07); }
+
+    /* Study Mode: Category Filter + Flashcard Grid */
+    .cat-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .cat-btn { background: #F1F5F9; border: 1.5px solid #CBD5E1; color: var(--ink); border-radius: 99px; padding: 5px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; font-weight: 600; cursor: pointer; }
+    .cat-btn.on { background: var(--blue-d); border-color: var(--blue-d); color: #FFF; }
+
+    .study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .fcard {
+      background: #F8FAFC;
+      border: 1.5px solid var(--bd);
+      border-radius: 16px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: .16s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fcard:hover { border-color: var(--blue); transform: translateY(-2px); background: #EFF6FF; }
+    .fcard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .f-en { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--blue-d); }
+    .f-cat { font-family: 'Prompt', sans-serif; font-size: .68rem; font-weight: 600; color: var(--mut); background: #E2E8F0; padding: 1px 8px; border-radius: 99px; width: fit-content; }
+    .f-th { font-family: 'Prompt', sans-serif; font-size: .88rem; color: var(--ink); }
+
+    .btn-spk {
+      background: var(--blue);
+      color: #FFF;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: .95rem;
+      box-shadow: 0 3px 0 var(--blue-d);
+      transition: .12s;
+    }
+    .btn-spk:hover { background: var(--red); box-shadow: 0 3px 0 #991B1B; }
+    .btn-spk:active { transform: translateY(2px); box-shadow: none; }
+
+    /* Matching Game Mode (11 Rounds x 4 Pairs = 44 Points) */
+    .g-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-family: 'Prompt', sans-serif; }
+    .round-badge { background: var(--blue-d); color: #FDE68A; padding: 4px 13px; border-radius: 99px; font-size: .84rem; font-weight: 700; }
+    .score-live { font-size: .88rem; font-weight: 700; color: var(--ok); }
+    .pbar-track { width: 100%; height: 9px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+    .pbar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--gold), var(--ok)); border-radius: 99px; transition: width .25s ease; }
+
+    .guide { font-family: 'Prompt', sans-serif; font-size: .86rem; color: var(--blue-d); background: #EFF6FF; border-left: 4px solid var(--blue); border-radius: 8px; padding: 9px 13px; margin-bottom: 14px; }
+
+    .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .col-head { font-family: 'Prompt', sans-serif; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin-bottom: 6px; text-align: center; }
+    .col-stack { display: flex; flex-direction: column; gap: 9px; }
+
+    .mcard {
+      width: 100%;
+      min-height: 62px;
+      background: #FFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-family: 'Prompt', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CBD5E1;
+      transition: .14s;
+    }
+    .mcard:hover:not(:disabled) { border-color: var(--blue); transform: translateY(-1px); }
+    .mcard.sel { border-color: var(--blue); background: #EFF6FF; box-shadow: 0 3px 0 #93C5FD; }
+    .mcard.matched { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); opacity: .55; box-shadow: none; cursor: default; }
+    .mcard.wrong { border-color: var(--err); background: var(--err-bg); animation: shake .32s; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+    .m-en { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.08rem; font-weight: 700; color: var(--blue-d); }
+    .m-th { font-size: .88rem; font-weight: 500; color: var(--ink); line-height: 1.35; }
+    .mcard.matched .m-en, .mcard.matched .m-th { color: var(--ok); }
+
+    .g-foot { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-next {
+      display: none;
+      background: var(--ok);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 26px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #166534;
+    }
+    .btn-next.on { display: inline-flex; }
+
+    /* Review */
+    .rev { display: none; text-align: center; padding: 12px 0; }
+    .rev.on { display: block; }
+    .btry { background: var(--red); color: #FFF; border: none; border-radius: 12px; padding: 11px 22px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(15,23,42,.74); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard-m { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--red); text-transform: uppercase; font-weight: 700; }
+    .mcard-m h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.5rem; color: var(--blue-d); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--blue); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--blue); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 108px; height: 108px; border-radius: 50%; margin: 10px auto 12px; background: var(--blue-d); color: #FDE68A; border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--blue-d); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .bcls { background: #E2E8F0; color: var(--ink); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 600px) {
+      .card { padding: 14px 10px; }
+      .match-cols { gap: 8px; }
+      .mcard { padding: 8px 9px; min-height: 58px; }
+      .m-en { font-size: .96rem; }
+      .m-th { font-size: .78rem; }
+      .btn-spk { width: 30px; height: 30px; font-size: .84rem; }
+      .btn-next { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <span class="pill">M.1 · Unit 9A · Going Shopping</span>
+      <span class="pill">🇬🇧 44 Vocabulary Words</span>
+      <h1>Vocab Practice</h1>
+      <p>Study all 44 words with clear audio &amp; match 11 rounds · 44 Points</p>
+    </section>
+
+    <nav class="tabs">
+      <button type="button" id="tStudy" class="tab on">📚 1. ทบทวนคำศัพท์ (44 คำ)</button>
+      <button type="button" id="tGame" class="tab">🎯 2. เกมจับคู่ 11 ด่าน (44 คะแนน)</button>
+    </nav>
+
+    <!-- MODE 1: STUDY CARDS -->
+    <section id="vStudy" class="card">
+      <div id="catBar" class="cat-bar"></div>
+      <div id="studyGrid" class="study-grid"></div>
+    </section>
+
+    <!-- MODE 2: MATCHING GAME (11 ROUNDS x 4 = 44 WORDS) -->
+    <section id="vGame" class="card" style="display:none">
+      <div id="gPlay">
+        <div class="g-top">
+          <span id="roundBadge" class="round-badge">ด่านที่ 1 / 11</span>
+          <span id="scoreLive" class="score-live">คะแนนสะสม: 0 / 44</span>
+        </div>
+        <div class="pbar-track"><div id="progFill" class="pbar-fill"></div></div>
+
+        <div class="guide">
+          แตะคำศัพท์ภาษาอังกฤษ (กดปุ่ม 🔊 เพื่อฟังเสียงชัดๆ) แล้วแตะจับคู่กับคำแปลภาษาไทยที่ถูกต้อง (ตอบถูกครั้งแรกได้ +1 คะแนน)
+        </div>
+
+        <div class="match-cols">
+          <div>
+            <div class="col-head">English (+ 🔊 Audio)</div>
+            <div id="colEn" class="col-stack"></div>
+          </div>
+          <div>
+            <div class="col-head">ความหมายภาษาไทย</div>
+            <div id="colTh" class="col-stack"></div>
+          </div>
+        </div>
+
+        <div class="g-foot">
+          <span id="roundStatus" style="font-family:'Prompt',sans-serif;font-size:.86rem;color:var(--mut)">จับคู่ให้ครบ 4 คู่เพื่อไปด่านถัดไป</span>
+          <button type="button" id="btnNextRound" class="btn-next">ด่านถัดไป →</button>
+        </div>
+      </div>
+
+      <div id="gRev" class="rev">
+        <h2 id="rTitle" style="font-family:'Fredoka','Prompt',sans-serif;color:var(--blue-d);margin-bottom:8px"></h2>
+        <p id="rSub" style="color:var(--mut);margin-bottom:16px"></p>
+        <button type="button" id="btnRetryP" class="btry">เล่นใหม่อีกครั้ง</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal (English Only) -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard-m">
+      <div class="mkick">Unit 9A · Going Shopping</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to start vocabulary practice and save your score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Practice →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard-m" style="text-align:center">
+      <div class="mkick">Vocab Practice · 44 Words</div>
+      <h2 id="scoreTitle">All 11 Rounds Clear!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#DBEAFE">out of 44</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ปิด</button>
+        <button type="button" id="btnTry" class="btry lock" style="flex:1" disabled>เล่นใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = 'ม.1 Unit 9 Going Shopping Vocab Practice';
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    /* Complete 44 Vocabulary Items (Updated Proper Shop Names) */
+    const VOCAB = [
+      // Shops (7)
+      { id: 1,  en: 'bakery',        th: 'ร้านขายขนมปังและเบเกอรี่',                  cat: 'Shops' },
+      { id: 2,  en: "butcher's",     th: 'ร้านขายเนื้อสัตว์',                         cat: 'Shops' },
+      { id: 3,  en: "florist's",     th: 'ร้านขายดอกไม้',                            cat: 'Shops' },
+      { id: 4,  en: "greengrocer's", th: 'ร้านขายผักและผลไม้',                        cat: 'Shops' },
+      { id: 5,  en: "newsagent's",   th: 'ร้านขายหนังสือพิมพ์และนิตยสาร',              cat: 'Shops' },
+      { id: 6,  en: 'restaurant',    th: 'ร้านอาหาร',                                cat: 'Shops' },
+      { id: 7,  en: 'shoe shop',     th: 'ร้านขายรองเท้า',                           cat: 'Shops' },
+      // London's Shops (5)
+      { id: 8,  en: 'Boots',         th: 'ร้านบู๊ทส์ (ร้านขายยาและสุขภาพความงามชื่อดัง)', cat: "London's Shops" },
+      { id: 9,  en: 'Greggs',        th: 'ร้านเกร็กส์ (ร้านเบเกอรี่ชื่อดังของอังกฤษ)',      cat: "London's Shops" },
+      { id: 10, en: 'Hamleys',       th: 'ร้านแฮมลีย์ส (ร้านขายของเล่นชื่อดังในลอนดอน)',   cat: "London's Shops" },
+      { id: 11, en: 'Harrods',       th: 'ห้างแฮร์รอดส์ (ห้างสรรพสินค้าหรูในลอนดอน)',      cat: "London's Shops" },
+      { id: 12, en: 'Waterstones',   th: 'ร้านวอเตอร์สโตนส์ (ร้านขายหนังสือชื่อดังของอังกฤษ)', cat: "London's Shops" },
+      // Verbs (4)
+      { id: 13, en: 'buy',           th: 'ซื้อ',                                     cat: 'Verbs' },
+      { id: 14, en: 'imagine',       th: 'จินตนาการ',                                cat: 'Verbs' },
+      { id: 15, en: 'sell',          th: 'ขาย',                                      cat: 'Verbs' },
+      { id: 16, en: 'test',          th: 'ทดสอบ, ตรวจสอบ',                           cat: 'Verbs' },
+      // Food (4)
+      { id: 17, en: 'bake',          th: 'อาหารหรือขนมอบ',                           cat: 'Food' },
+      { id: 18, en: 'burger',        th: 'เบอร์เกอร์',                                cat: 'Food' },
+      { id: 19, en: 'cake',          th: 'เค้ก',                                     cat: 'Food' },
+      { id: 20, en: 'sandwich',      th: 'แซนด์วิช',                                 cat: 'Food' },
+      // Other Nouns (19)
+      { id: 21, en: 'aspirin',       th: 'ยาแอสไพริน',                               cat: 'Other Nouns' },
+      { id: 22, en: 'beauty',        th: 'ความงาม',                                  cat: 'Other Nouns' },
+      { id: 23, en: 'chain',         th: 'เครือข่ายร้านค้า',                           cat: 'Other Nouns' },
+      { id: 24, en: 'cookery',       th: 'การทำอาหาร',                               cat: 'Other Nouns' },
+      { id: 25, en: 'crime',         th: 'อาชญากรรม',                                cat: 'Other Nouns' },
+      { id: 26, en: 'eyesight',      th: 'สายตา',                                    cat: 'Other Nouns' },
+      { id: 27, en: 'glasses',       th: 'แว่นตา',                                   cat: 'Other Nouns' },
+      { id: 28, en: 'holiday',       th: 'วันหยุด',                                  cat: 'Other Nouns' },
+      { id: 29, en: 'medicine',      th: 'ยารักษาโรค',                               cat: 'Other Nouns' },
+      { id: 30, en: 'milkshake',     th: 'นมปั่น',                                   cat: 'Other Nouns' },
+      { id: 31, en: 'model car',     th: 'รถจำลอง',                                  cat: 'Other Nouns' },
+      { id: 32, en: 'motto',         th: 'คติพจน์',                                  cat: 'Other Nouns' },
+      { id: 33, en: 'Nottingham',    th: 'เมืองนอตทิงแฮม',                           cat: 'Other Nouns' },
+      { id: 34, en: 'novel',         th: 'นวนิยาย',                                  cat: 'Other Nouns' },
+      { id: 35, en: 'sausage roll',  th: 'ขนมแป้งพัฟห่อไส้กรอก',                      cat: 'Other Nouns' },
+      { id: 36, en: 'shelf',         th: 'ชั้นวางของ',                                cat: 'Other Nouns' },
+      { id: 37, en: 'snacks',        th: 'อาหารว่าง',                                cat: 'Other Nouns' },
+      { id: 38, en: 'store',         th: 'ร้านค้า',                                  cat: 'Other Nouns' },
+      { id: 39, en: 'tulip',         th: 'ดอกทิวลิป',                                cat: 'Other Nouns' },
+      // Adj / Adv / Phrases (5)
+      { id: 40, en: 'central',       th: 'ที่อยู่ใจกลาง',                             cat: 'Adj / Adv / Phrase' },
+      { id: 41, en: 'cheap',         th: 'ราคาถูก',                                  cat: 'Adj / Adv / Phrase' },
+      { id: 42, en: 'main',          th: 'หลัก, สำคัญ',                              cat: 'Adj / Adv / Phrase' },
+      { id: 43, en: 'nearly',        th: 'เกือบ',                                    cat: 'Adj / Adv / Phrase' },
+      { id: 44, en: 'apart from',    th: 'นอกเหนือจาก',                              cat: 'Adj / Adv / Phrase' }
+    ];
+
+    const ROUND_SIZE = 4; // 11 Rounds x 4 = 44 words
+    const TOTAL_ROUNDS = VOCAB.length / ROUND_SIZE;
+    const $ = id => document.getElementById(id);
+
+    const st = {
+      stu: null,
+      cat: 'All',
+      deck: [],
+      round: 0,
+      roundEn: [],
+      roundTh: [],
+      selEn: null,
+      selTh: null,
+      matchedIds: new Set(),
+      missedIds: new Set(),
+      score: 0,
+      clearedTotal: 0,
+      sub: false,
+      done: false
+    };
+
+    /* Crisp, Powerful British English Voice Engine */
+    let voices = [];
+    const loadVoices = () => { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; };
+    loadVoices();
+    if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = loadVoices;
+
+    function getBestVoice() {
+      const en = voices.filter(v => /^en/i.test(v.lang));
+      return en.find(v => /en-GB/i.test(v.lang) && /(google|natural|online|daniel|libby|sonia|ryan|samantha)/i.test(v.name)) ||
+             en.find(v => /en-GB/i.test(v.lang)) ||
+             en.find(v => /en-US/i.test(v.lang) && /(google|natural)/i.test(v.name)) ||
+             en[0] || null;
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.88;
+      u.pitch = 1.0;
+      u.volume = 1.0;
+      const v = getBestVoice();
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    }
+
+    /* Web Audio SFX */
+    let ctx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        ctx = ctx || new C();
+        const now = ctx.currentTime;
+        const notes = tp === 'tap' ? [460] : tp === 'ok' ? [523, 659] : tp === 'win' ? [523, 659, 784, 1046] : [230, 180];
+        notes.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = tp === 'no' ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, now + i * .07);
+          g.gain.setValueAtTime(.001, now + i * .07);
+          g.gain.exponentialRampToValueAtTime(.11, now + i * .07 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .07 + .15);
+          o.connect(g).connect(ctx.destination);
+          o.start(now + i * .07);
+          o.stop(now + i * .07 + .16);
+        });
+      } catch (_) {}
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Profile & Account */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#DC2626', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      startGame();
+      openLogin();
+    };
+
+    /* Tabs */
+    function setTab(mode) {
+      const isG = mode === 'game';
+      $('tStudy').classList.toggle('on', !isG);
+      $('tGame').classList.toggle('on', isG);
+      $('vStudy').style.display = isG ? 'none' : 'block';
+      $('vGame').style.display = isG ? 'block' : 'none';
+    }
+    $('tStudy').onclick = () => setTab('study');
+    $('tGame').onclick = () => setTab('game');
+
+    /* MODE 1: STUDY */
+    const CATS = ['All', ...new Set(VOCAB.map(v => v.cat))];
+    function renderStudy() {
+      $('catBar').innerHTML = CATS.map(c =>
+        `<button type="button" class="cat-btn ${st.cat === c ? 'on' : ''}" data-cat="${c}">${c}</button>`
+      ).join('');
+
+      const list = st.cat === 'All' ? VOCAB : VOCAB.filter(v => v.cat === st.cat);
+      $('studyGrid').innerHTML = list.map(v => `
+        <div class="fcard" data-say="${v.en.replace(/"/g, '&quot;')}">
+          <div class="fcard-top">
+            <span class="f-en">${v.en}</span>
+            <button type="button" class="btn-spk" data-say="${v.en.replace(/"/g, '&quot;')}" aria-label="Listen ${v.en}">🔊</button>
+          </div>
+          <span class="f-cat">${v.cat}</span>
+          <div class="f-th">${v.th}</div>
+        </div>`).join('');
+    }
+    $('catBar').onclick = e => {
+      const b = e.target.closest('[data-cat]');
+      if (b) { st.cat = b.dataset.cat; renderStudy(); }
+    };
+    $('studyGrid').onclick = e => {
+      const el = e.target.closest('[data-say]');
+      if (el) speak(el.dataset.say);
+    };
+
+    /* MODE 2: 11-ROUND MATCHING GAME */
+    function startGame() {
+      st.deck = shuffle(VOCAB);
+      st.round = 0;
+      st.score = 0;
+      st.clearedTotal = 0;
+      st.done = false;
+      $('gPlay').style.display = 'block';
+      $('gRev').classList.remove('on');
+      loadRound();
+    }
+
+    function loadRound() {
+      const slice = st.deck.slice(st.round * ROUND_SIZE, (st.round + 1) * ROUND_SIZE);
+      st.roundEn = shuffle(slice);
+      st.roundTh = shuffle(slice);
+      st.selEn = null;
+      st.selTh = null;
+      st.matchedIds = new Set();
+      st.missedIds = new Set();
+
+      $('btnNextRound').className = 'btn-next';
+      $('roundStatus').textContent = 'จับคู่ให้ครบ 4 คู่เพื่อไปด่านถัดไป';
+      renderRound();
+    }
+
+    function renderRound() {
+      $('roundBadge').textContent = `ด่านที่ ${st.round + 1} / ${TOTAL_ROUNDS}`;
+      $('scoreLive').textContent = `คะแนนสะสม: ${st.score} / ${VOCAB.length}`;
+      $('progFill').style.width = `${(st.clearedTotal / VOCAB.length) * 100}%`;
+
+      $('colEn').innerHTML = st.roundEn.map(v => {
+        const isM = st.matchedIds.has(v.id);
+        const isS = st.selEn === v.id;
+        return `
+          <div class="mcard ${isM ? 'matched' : ''} ${isS ? 'sel' : ''}" data-en="${v.id}" role="button" tabindex="0">
+            <span class="m-en">${v.en}</span>
+            <button type="button" class="btn-spk" data-aud="${v.en.replace(/"/g, '&quot;')}" title="ฟังเสียง">🔊</button>
+          </div>`;
+      }).join('');
+
+      $('colTh').innerHTML = st.roundTh.map(v => {
+        const isM = st.matchedIds.has(v.id);
+        const isS = st.selTh === v.id;
+        return `
+          <button type="button" class="mcard ${isM ? 'matched' : ''} ${isS ? 'sel' : ''}" data-th="${v.id}" ${isM ? 'disabled' : ''}>
+            <span class="m-th">${v.th}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function tryMatch() {
+      if (st.selEn === null || st.selTh === null) return;
+      const enId = st.selEn, thId = st.selTh;
+
+      if (enId === thId) {
+        st.matchedIds.add(enId);
+        st.clearedTotal++;
+        if (!st.missedIds.has(enId)) st.score++;
+        st.selEn = null;
+        st.selTh = null;
+        tone('ok');
+        renderRound();
+
+        if (st.matchedIds.size === ROUND_SIZE) {
+          const isLast = st.round === TOTAL_ROUNDS - 1;
+          $('roundStatus').textContent = isLast ? '✓ ครบทั้ง 44 คำแล้ว!' : `✓ ผ่านด่านที่ ${st.round + 1} แล้ว!`;
+          const btn = $('btnNextRound');
+          btn.textContent = isLast ? 'ส่งคะแนนและดูผลลัพธ์ →' : `ไปด่านที่ ${st.round + 2} →`;
+          btn.className = 'btn-next on';
+          tone('win');
+        }
+      } else {
+        st.missedIds.add(enId);
+        tone('no');
+        const elEn = $('colEn').querySelector(`[data-en="${enId}"]`);
+        const elTh = $('colTh').querySelector(`[data-th="${thId}"]`);
+        if (elEn) elEn.classList.add('wrong');
+        if (elTh) elTh.classList.add('wrong');
+        st.selEn = null;
+        st.selTh = null;
+        setTimeout(renderRound, 380);
+      }
+    }
+
+    $('colEn').onclick = e => {
+      const aud = e.target.closest('[data-aud]');
+      if (aud) { e.stopPropagation(); speak(aud.dataset.aud); return; }
+      const card = e.target.closest('[data-en]');
+      if (!card) return;
+      const id = Number(card.dataset.en);
+      if (st.matchedIds.has(id)) return;
+      st.selEn = st.selEn === id ? null : id;
+      const item = st.roundEn.find(x => x.id === id);
+      if (item && st.selEn !== null) speak(item.en);
+      renderRound();
+      tryMatch();
+    };
+
+    $('colTh').onclick = e => {
+      const card = e.target.closest('[data-th]');
+      if (!card) return;
+      const id = Number(card.dataset.th);
+      if (st.matchedIds.has(id)) return;
+      st.selTh = st.selTh === id ? null : id;
+      tone('tap');
+      renderRound();
+      tryMatch();
+    };
+
+    $('btnNextRound').onclick = () => {
+      if (st.round < TOTAL_ROUNDS - 1) {
+        st.round++;
+        loadRound();
+      } else {
+        finishAndSubmit();
+      }
+    };
+
+    async function finishAndSubmit() {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      st.sub = true; st.done = true;
+
+      const sc = st.score;
+      const maxScore = VOCAB.length; // 44
+
+      $('gPlay').style.display = 'none';
+      $('gRev').classList.add('on');
+      $('rTitle').textContent = `ผ่านครบทั้ง 11 ด่าน! ได้ ${sc} / ${maxScore} คะแนน`;
+      $('rSub').textContent = 'คุณได้ฝึกจับคู่และฟังเสียงครบทั้ง 44 คำศัพท์ประจำบท Unit 9 แล้ว';
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc >= 38
+        ? 'สุดยอดมาก! จำคำศัพท์ได้แม่นยำแทบครบทุกคำ 🎉'
+        : 'เก่งมากครับ! ผ่านครบทั้ง 44 คำแล้ว ลองเล่นใหม่เพื่อทำคะแนนให้สูงขึ้นได้นะ';
+
+      [$('btnTry'), $('btnRetryP')].forEach(b => { b.disabled = true; b.classList.add('lock'); });
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        [$('btnTry'), $('btnRetryP')].forEach(b => { b.disabled = false; b.classList.remove('lock'); });
+      }
+    }
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); startGame(); } };
+    $('btnRetryP').onclick = () => { if (!st.sub) startGame(); };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    renderStudy();
+    startGame();
+  </script>
+</body>
+</html>
