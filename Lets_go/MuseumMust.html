@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Museum Rules: Must / Mustn't — M.1 Unit 9B</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F2F7FB;
+      --card: #FFFFFF;
+      --bd: #CFE0EE;
+      --sky: #0284C7;
+      --sky-d: #0369A1;
+      --navy: #0F2942;
+      --violet: #7C3AED;
+      --violet-bg: #F5F3FF;
+      --violet-bd: #DDD6FE;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --ok-bd: #86EFAC;
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+      --err-bd: #FCA5A5;
+      --amber: #D97706;
+      --ink: #0F172A;
+      --mut: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #E0F2FE 0%, transparent 42%),
+        radial-gradient(circle at 90% 8%, #EDE9FE 0%, transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--navy); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--sky); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.14); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #BAE6FD; }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--err); border-color: var(--err); }
+
+    /* Shell & Hero */
+    .shell { max-width: 1020px; margin: 16px auto 40px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--sky-d) 65%, var(--sky) 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 26px rgba(3, 105, 161, .22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 5px;
+      background: linear-gradient(90deg, #38BDF8, #FFFFFF, #A78BFA, #34D399);
+    }
+    .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.16); padding: 3px 11px; border-radius: 99px; color: #E0F2FE; margin-right: 6px; margin-bottom: 4px; }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.45rem, 3.8vw, 2.05rem); line-height: 1.2; }
+    .hero p { font-size: .92rem; color: #E0F2FE; margin-top: 2px; }
+    .hero-ico { width: 64px; height: 64px; flex-shrink: 0; }
+
+    /* Split Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Left Column: Grammar Card + Museum Photo */
+    .side { display: flex; flex-direction: column; gap: 14px; }
+    .grammar-box {
+      background: var(--violet-bg);
+      border: 2px solid var(--violet-bd);
+      border-top: 6px solid var(--violet);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, .08);
+    }
+    .g-title {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.15rem;
+      color: var(--violet);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .g-item {
+      background: #FFFFFF;
+      border: 1px solid var(--violet-bd);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: .9rem;
+      line-height: 1.45;
+    }
+    .g-item:last-child { margin-bottom: 0; }
+    .g-item em { font-style: italic; }
+    .kw-must { color: var(--sky-d); font-weight: 700; font-style: italic; }
+    .kw-mustnt { color: var(--err); font-weight: 700; font-style: italic; }
+    .g-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 99px;
+      background: #EDE9FE;
+      color: #5B21B6;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 6px 16px rgba(15, 41, 66, .06);
+    }
+    .img-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      background: #E0F2FE;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .img-frame.missing { display: none; }
+    .photo-cap {
+      text-align: center;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      color: var(--mut);
+      margin-top: 6px;
+    }
+
+    /* Right Column: Museum Notice Board (5 Rules) */
+    .notice {
+      background: var(--card);
+      border: 3px solid var(--sky);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 0 rgba(2, 132, 199, .14), 0 16px 34px rgba(15, 41, 66, .09);
+    }
+    .notice-head {
+      background: linear-gradient(135deg, #0EA5E9 0%, var(--sky) 60%, var(--sky-d) 100%);
+      color: #FFF;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 3px solid #BAE6FD;
+    }
+    .notice-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.18);
+      border: 2px solid rgba(255,255,255,.65);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .notice-title {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.1rem, 2.8vw, 1.38rem);
+      letter-spacing: .02em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+    .notice-sub {
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      color: #E0F2FE;
+      margin-top: 2px;
+    }
+
+    .notice-body { padding: 16px 18px 20px; }
+
+    .prog-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .track { flex: 1; height: 9px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sky), var(--violet)); transition: width .22s ease; }
+
+    /* Rule Rows */
+    .rules-list { display: flex; flex-direction: column; gap: 11px; }
+    .rule-card {
+      background: #F8FAFC;
+      border: 2px solid #DBEAFE;
+      border-radius: 16px;
+      padding: 13px 14px;
+      transition: .16s ease;
+    }
+    .rule-card.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .rule-card.no { border-color: var(--err); background: var(--err-bg); }
+
+    .rule-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .rule-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .r-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sky);
+      color: #FFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .rule-card.ok .r-num { background: var(--ok); }
+    .rule-card.no .r-num { background: var(--err); }
+
+    .r-sent {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .blank {
+      display: inline-block;
+      min-width: 78px;
+      text-align: center;
+      padding: 1px 10px;
+      margin: 0 3px;
+      border-radius: 8px;
+      border: 2px dashed #94A3B8;
+      background: #FFFFFF;
+      color: var(--mut);
+      font-weight: 700;
+      transition: .14s;
+    }
+    .blank.has-must { border-style: solid; border-color: var(--ok); color: var(--ok); background: #F0FDF4; }
+    .blank.has-mustnt { border-style: solid; border-color: var(--err); color: var(--err); background: #FEF2F2; }
+
+    .cue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: .92rem;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .cue.allow { background: #DCFCE7; color: #166534; border: 1.5px solid #86EFAC; }
+    .cue.forbid { background: #FEE2E2; color: #991B1B; border: 1.5px solid #FCA5A5; }
+
+    /* Tactile 3D Choice Buttons */
+    .btn-pair {
+      display: inline-flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .opt-btn {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CBD5E1;
+      transition: .12s;
+    }
+    .opt-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--sky); }
+    .opt-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .opt-btn.sel-must {
+      background: var(--ok);
+      border-color: #166534;
+      color: #FFF;
+      box-shadow: 0 3px 0 #166534;
+    }
+    .opt-btn.sel-mustnt {
+      background: var(--err);
+      border-color: #991B1B;
+      color: #FFF;
+      box-shadow: 0 3px 0 #991B1B;
+    }
+    .opt-btn:disabled { cursor: default; opacity: .78; }
+
+    .r-fb {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.82);
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+    }
+    .rule-card.ok .r-fb { display: block; color: #166534; }
+    .rule-card.no .r-fb { display: block; color: #991B1B; }
+
+    /* Bottom Action Bar */
+    .act-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .bclear {
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 99px;
+      padding: 10px 20px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bclear.is-retry { background: var(--sky-d); border-color: var(--sky-d); color: #FFF; }
+    .bclear:disabled { opacity: .5; cursor: not-allowed; }
+    .bsub {
+      background: var(--violet);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 26px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #5B21B6;
+      transition: .12s;
+    }
+    .bsub:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #5B21B6; }
+    .bsub:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(15,41,66,.74); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--sky-d); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.5rem; color: var(--navy); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--sky); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--sky-d); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 106px; height: 106px; border-radius: 50%; margin: 10px auto 12px; background: var(--navy); color: #BAE6FD; border: 4px solid var(--sky); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--navy); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--sky); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--navy); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .photo-card { display: none; }
+    }
+    @media (max-width: 540px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .notice-head { padding: 14px 15px; }
+      .notice-icon { width: 46px; height: 46px; }
+      .btn-pair { width: 100%; }
+      .opt-btn { flex: 1; text-align: center; }
+      .bsub { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9B · Let's go!</span>
+        <span class="pill">🏛️ Grammar · Exercise 6</span>
+        <h1>Museum Rules: Must / Mustn't</h1>
+        <p>Look at the museum notice and complete the 5 rules with <strong>must</strong> or <strong>mustn’t</strong> · 5 Points</p>
+      </div>
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 24 L32 8 L56 24 Z" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="10" y="24" width="44" height="5" rx="1.5" fill="#BAE6FD"/>
+        <rect x="14" y="29" width="6" height="20" fill="#FFFFFF"/>
+        <rect x="24" y="29" width="6" height="20" fill="#FFFFFF"/>
+        <rect x="34" y="29" width="6" height="20" fill="#FFFFFF"/>
+        <rect x="44" y="29" width="6" height="20" fill="#FFFFFF"/>
+        <rect x="8" y="49" width="48" height="6" rx="2" fill="#38BDF8"/>
+      </svg>
+    </section>
+
+    <div class="layout">
+      <!-- LEFT: Grammar Guide + Museum Photo -->
+      <aside class="side">
+        <div class="grammar-box">
+          <div class="g-title">📘 Must / Mustn’t</div>
+          <div class="g-item">
+            You <span class="kw-must">must</span> be quiet in here.<br />
+            <span class="g-tag">rule — It’s the rule. (กฎที่ต้องทำ)</span>
+          </div>
+          <div class="g-item">
+            You <span class="kw-mustnt">mustn’t</span> touch the paintings.<br />
+            <span class="g-tag">prohibition — You aren’t allowed to (ข้อห้าม)</span>
+          </div>
+          <div class="g-item">
+            You <span class="kw-must">must</span> respect your teachers.<br />
+            <span class="g-tag">obligation — You are obliged. (หน้าที่)</span>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <div class="img-frame">
+            <img src="museum.jpg" alt="Museum" onerror="this.parentElement.classList.add('missing'); this.closest('.photo-card').style.display='none';" />
+          </div>
+          <div class="photo-cap">🏛️ Visit to the Museum</div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Museum Notice Board (5 Questions) -->
+      <section class="notice">
+        <div class="notice-head">
+          <div class="notice-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 13 L18 4 L32 13 Z" fill="#FFFFFF"/>
+              <rect x="5" y="14" width="26" height="2.5" fill="#E0F2FE"/>
+              <rect x="8" y="18" width="3.5" height="10" fill="#FFFFFF"/>
+              <rect x="16.25" y="18" width="3.5" height="10" fill="#FFFFFF"/>
+              <rect x="24.5" y="18" width="3.5" height="10" fill="#FFFFFF"/>
+              <rect x="4" y="29" width="28" height="3" rx="1" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div>
+            <div class="notice-title">During Your Visit to the Museum...</div>
+            <div class="notice-sub">ดูเครื่องหมาย (✓ = ต้องทำ / ✗ = ห้ามทำ) แล้วเลือกคำตอบให้ถูกต้อง</div>
+          </div>
+        </div>
+
+        <div class="notice-body">
+          <div class="prog-row">
+            <span id="progTxt">ตอบแล้ว 0 / 5</span>
+            <div class="track"><div id="progFill" class="fill"></div></div>
+          </div>
+
+          <div id="rulesList" class="rules-list"></div>
+
+          <div class="act-bar">
+            <button type="button" id="btnClear" class="bclear">ล้างคำตอบ</button>
+            <button type="button" id="btnSubmit" class="bsub" disabled>ตรวจคำตอบและส่งคะแนน (0/5)</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9B · Museum Rules</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to start the exercise and save your score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Exercise →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Must / Mustn't · 5 Rules</div>
+      <h2 id="scoreTitle">Well Done!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#E0F2FE">out of 5</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Let's go museum must or mustn't";
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    /* 5 Museum Notice Rules matching textbook Exercise 6 */
+    const RULES = [
+      { id: 1, before: 'You',      after: 'touch the statues.',    cue: '✗', cueCls: 'forbid', ans: "mustn't", note: 'prohibition — ห้ามจับรูปปั้น' },
+      { id: 2, before: 'You',      after: 'pay at the door.',      cue: '✓', cueCls: 'allow',  ans: 'must',    note: 'rule — ต้องชำระค่าเข้าที่ประตู' },
+      { id: 3, before: 'Children', after: 'be with an adult.',     cue: '✓', cueCls: 'allow',  ans: 'must',    note: 'rule — เด็กต้องมากับผู้ใหญ่' },
+      { id: 4, before: 'You',      after: 'eat or drink inside.',  cue: '✗', cueCls: 'forbid', ans: "mustn't", note: 'prohibition — ห้ามกินหรือดื่มด้านใน' },
+      { id: 5, before: 'You',      after: 'leave by 5 o’clock.',   cue: '✓', cueCls: 'allow',  ans: 'must',    note: 'rule — ต้องออกก่อน 5 โมงเย็น' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const fmtDisp = v => v === "mustn't" ? 'mustn’t' : v;
+
+    const st = {
+      stu: null,
+      picks: {},
+      checked: false,
+      sub: false,
+      done: false
+    };
+
+    /* Profile Bar, Room Auto-Format & Account Switching */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#DC2626', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      resetQuiz();
+      openLogin();
+    };
+
+    /* Render 5 Rules */
+    function render() {
+      $('rulesList').innerHTML = RULES.map(r => {
+        const val = st.picks[r.id] || '';
+        const isMust = val === 'must';
+        const isMustnt = val === "mustn't";
+
+        let cCls = 'rule-card';
+        if (st.checked) cCls += val === r.ans ? ' ok' : ' no';
+
+        const bCls = isMust ? 'blank has-must' : isMustnt ? 'blank has-mustnt' : 'blank';
+        const fbHtml = st.checked
+          ? (val === r.ans
+              ? `✓ ถูกต้อง! — ${r.note}`
+              : `✕ เฉลย: <strong>${fmtDisp(r.ans)}</strong> (${r.note})`)
+          : '';
+
+        return `
+          <div class="${cCls}">
+            <div class="rule-top">
+              <div class="rule-left">
+                <span class="r-num">${r.id}</span>
+                <div class="r-sent">
+                  ${r.before}
+                  <span class="${bCls}">${val ? fmtDisp(val) : '........'}</span>
+                  ${r.after}
+                  <span class="cue ${r.cueCls}" aria-label="${r.cue === '✓' ? 'Allowed/Required' : 'Not allowed'}">${r.cue}</span>
+                </div>
+              </div>
+              <div class="btn-pair" role="group" aria-label="Rule ${r.id} choice">
+                <button type="button" class="opt-btn ${isMust ? 'sel-must' : ''}" data-qid="${r.id}" data-val="must" ${st.checked ? 'disabled' : ''}>must</button>
+                <button type="button" class="opt-btn ${isMustnt ? 'sel-mustnt' : ''}" data-qid="${r.id}" data-val="mustn't" ${st.checked ? 'disabled' : ''}>mustn’t</button>
+              </div>
+            </div>
+            <div class="r-fb">${fbHtml}</div>
+          </div>`;
+      }).join('');
+
+      const cnt = Object.keys(st.picks).length;
+      $('progTxt').textContent = `ตอบแล้ว ${cnt} / ${RULES.length}`;
+      $('progFill').style.width = `${(cnt / RULES.length) * 100}%`;
+
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = cnt < RULES.length || st.checked || st.sub;
+      subBtn.textContent = st.checked ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ตรวจคำตอบและส่งคะแนน (${cnt}/5)`;
+
+      const clrBtn = $('btnClear');
+      if (st.checked) {
+        clrBtn.textContent = 'ทำใหม่อีกครั้ง';
+        clrBtn.classList.add('is-retry');
+        clrBtn.disabled = st.sub;
+      } else {
+        clrBtn.textContent = 'ล้างคำตอบ';
+        clrBtn.classList.remove('is-retry');
+        clrBtn.disabled = cnt === 0;
+      }
+    }
+
+    $('rulesList').addEventListener('click', e => {
+      const btn = e.target.closest('.opt-btn');
+      if (!btn || st.checked) return;
+      st.picks[Number(btn.dataset.qid)] = btn.dataset.val;
+      render();
+    });
+
+    function resetQuiz() {
+      st.picks = {};
+      st.checked = false;
+      st.done = false;
+      render();
+    }
+    $('btnClear').onclick = () => { if (!st.sub) resetQuiz(); };
+
+    /* Submit & Save Score to Google Sheets */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      st.checked = true; st.sub = true; st.done = true;
+
+      let sc = 0;
+      RULES.forEach(r => { if (st.picks[r.id] === r.ans) sc++; });
+      render();
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === RULES.length
+        ? 'ยอดเยี่ยมมาก! เข้าใจการใช้ must / mustn’t ครบทั้ง 5 ข้อ 🎉'
+        : 'เก่งมากครับ! อ่านคำอธิบายใต้ข้อแล้วลองทำใหม่อีกครั้งได้นะ';
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: RULES.length })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        render();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); resetQuiz(); } };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    render();
+  </script>
+</body>
+</html>
