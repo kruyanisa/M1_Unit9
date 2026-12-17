@@ -67,12 +67,7 @@
     .hero p { font-size: .92rem; color: #E2E8F0; }
 
     /* Step Indicator */
-    .steps-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    .steps-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .step-pill {
       background: #FFF;
       border: 2px solid var(--bd);
@@ -87,17 +82,8 @@
       justify-content: center;
       gap: 8px;
     }
-    .step-pill.active {
-      border-color: var(--navy);
-      background: #EFF6FF;
-      color: var(--navy);
-      box-shadow: 0 4px 12px rgba(22,50,79,.08);
-    }
-    .step-pill.done {
-      border-color: var(--green);
-      background: var(--gbg);
-      color: #065F46;
-    }
+    .step-pill.active { border-color: var(--navy); background: #EFF6FF; color: var(--navy); box-shadow: 0 4px 12px rgba(22,50,79,.08); }
+    .step-pill.done { border-color: var(--green); background: var(--gbg); color: #065F46; }
 
     /* Main Card */
     .game-card {
@@ -115,17 +101,18 @@
     .dot.ok { background: var(--green); }
     .dot.no { background: var(--coral); }
 
-    /* Part 1: Unscramble */
+    /* Part 1: Photo Stage */
     .scene-box {
-      max-width: 300px;
-      margin: 0 auto 12px;
-      border-radius: 22px;
+      max-width: 420px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
       border: 3px solid #DCE7F3;
-      background: #F8FAFC;
-      padding: 8px;
-      box-shadow: 0 8px 20px rgba(22, 50, 79, .08);
+      background: #0F172A;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 8px 20px rgba(22, 50, 79, .12);
     }
-    .scene-box svg { width: 100%; height: auto; display: block; border-radius: 16px; }
+    .scene-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .prompt-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; text-align: center; }
     .prompt-txt { font-family: 'Prompt', sans-serif; font-size: 1rem; font-weight: 600; color: var(--navy); }
@@ -218,37 +205,16 @@
     .fb.ok { background: var(--gbg); color: #065F46; border: 1px solid #6EE7B7; }
     .fb.no { background: var(--rbg); color: #991B1B; border: 1px solid #FCA5A5; }
 
-    /* Part 2: Matching A-D (like image 2) */
-    .match-layout {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 18px;
-      align-items: start;
-    }
+    /* Part 2: Matching A-D */
+    .match-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: 18px; align-items: start; }
     .word-rows { display: flex; flex-direction: column; gap: 12px; }
-    .w-match-card {
-      background: #F8FAFC;
-      border: 2px solid #DCE6F0;
-      border-radius: 16px;
-      padding: 12px 14px;
-      transition: .15s;
-    }
+    .w-match-card { background: #F8FAFC; border: 2px solid #DCE6F0; border-radius: 16px; padding: 12px 14px; transition: .15s; }
     .w-match-card.selected { border-color: var(--sky); background: #EFF6FF; box-shadow: 0 0 0 3px rgba(37,99,235,.14); }
     .w-match-card.ok { border-color: var(--green); background: var(--gbg); }
     .w-match-card.no { border-color: var(--coral); background: var(--rbg); }
 
     .w-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .w-badge-btn {
-      background: var(--navy);
-      color: #FFF;
-      border: none;
-      border-radius: 99px;
-      padding: 4px 12px;
-      font-family: 'Prompt', sans-serif;
-      font-size: .8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .w-badge-btn { background: var(--navy); color: #FFF; border: none; border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .8rem; font-weight: 600; cursor: pointer; }
     .letter-pills { display: flex; flex-wrap: wrap; gap: 5px; }
     .lpill {
       width: 34px;
@@ -285,11 +251,7 @@
     }
     .pick-slot-btn.filled { border-style: solid; border-color: var(--navy); background: #E0F2FE; }
 
-    .shops-4grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .shops-4grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .shop-opt-card {
       position: relative;
       background: #FFF;
@@ -307,8 +269,8 @@
 
     .shop-let-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 12px;
+      left: 12px;
       width: 30px;
       height: 30px;
       border-radius: 50%;
@@ -320,18 +282,18 @@
       font-weight: 700;
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,.15);
+      box-shadow: 0 2px 6px rgba(0,0,0,.22);
       z-index: 2;
     }
-    .shop-opt-card svg { width: 100%; height: auto; display: block; border-radius: 12px; }
-    .shop-caption {
-      margin-top: 6px;
-      font-family: 'Prompt', sans-serif;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--navy);
-      min-height: 20px;
+    .shop-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0F172A;
     }
+    .shop-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shop-caption { margin-top: 6px; font-family: 'Prompt', sans-serif; font-size: .82rem; font-weight: 600; color: var(--navy); min-height: 20px; }
 
     /* Review */
     .rev { display: none; }
@@ -362,9 +324,7 @@
     .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
     .bcls { background: #E2E8F0; color: var(--navy); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
 
-    @media (max-width: 720px) {
-      .match-layout { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 720px) { .match-layout { grid-template-columns: 1fr; } }
     @media (max-width: 520px) {
       .game-card { padding: 15px 12px; }
       .steps-bar { grid-template-columns: 1fr; }
@@ -401,14 +361,14 @@
     </div>
 
     <section class="game-card">
-      <!-- PART 1: UNSCRAMBLE (4 ITEMS) -->
+      <!-- PART 1: UNSCRAMBLE -->
       <div id="part1View">
         <div class="q-top">
           <span id="qCnt" class="q-cnt">Word 1 of 4</span>
           <div id="qDots" class="dots"></div>
         </div>
 
-        <div id="sceneBox" class="scene-box"></div>
+        <div class="scene-box"><img id="sceneImg" src="bakery.jpg" alt="Shop photo" /></div>
 
         <div class="prompt-row">
           <span id="promptTxt" class="prompt-txt">Tap the letters to spell the word.</span>
@@ -427,7 +387,7 @@
         </div>
       </div>
 
-      <!-- PART 2: MATCH WORDS TO SHOPS A-D (4 ITEMS) -->
+      <!-- PART 2: MATCH A-D -->
       <div id="part2View" style="display:none">
         <div class="prompt-row" style="justify-content:space-between;text-align:left">
           <div>
@@ -441,8 +401,6 @@
           <div id="wordRows" class="word-rows"></div>
           <div id="shops4Grid" class="shops-4grid"></div>
         </div>
-
-        <div id="mFb" class="fb" role="status" aria-live="polite"></div>
 
         <div class="ctrl-row" style="margin-top:18px">
           <button type="button" id="btnClearMatch" class="btn-sec">ล้างการจับคู่</button>
@@ -496,105 +454,21 @@
     const LESSON = 'ม.1 Unit 9 Going Shopping Vocab Shops Game';
     const KEY = 'kruyanisa_m1_student_profile';
 
-    /* Refined Crisp Illustrated Shop SVGs */
-    const SHOP_SVGS = {
-      butcher: `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#E0F2FE"/>
-          </linearGradient>
-        </defs>
-        <rect width="240" height="150" fill="url(#skyB)"/>
-        <rect x="20" y="28" width="200" height="106" rx="12" fill="#FFF7ED" stroke="#991B1B" stroke-width="3"/>
-        <path d="M14 28H226L216 48H24L14 28Z" fill="#DC2626"/>
-        <text x="120" y="42" text-anchor="middle" fill="#FFF" font-family="Prompt,sans-serif" font-size="11" font-weight="700">BUTCHER'S</text>
-        <!-- Hanging meat cuts -->
-        <line x1="65" y1="54" x2="65" y2="70" stroke="#475569" stroke-width="2.5"/>
-        <path d="M55 70C55 66 75 66 75 70L78 96C78 102 52 102 52 96Z" fill="#F43F5E" stroke="#881337" stroke-width="2"/>
-        <circle cx="65" cy="84" r="5" fill="#FFE4E6"/>
-        <line x1="120" y1="54" x2="120" y2="74" stroke="#475569" stroke-width="2.5"/>
-        <path d="M108 74H132L128 102H112Z" fill="#E11D48" stroke="#881337" stroke-width="2"/>
-        <!-- Counter display -->
-        <rect x="148" y="84" width="56" height="36" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="2"/>
-        <ellipse cx="166" cy="102" rx="9" ry="6" fill="#FB7185"/>
-        <ellipse cx="186" cy="102" rx="9" ry="6" fill="#F43F5E"/>
-        <rect x="20" y="124" width="200" height="10" rx="4" fill="#B91C1C"/>
-      </svg>`,
-
-      chemist: `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#D1FAE5"/><stop offset="100%" stop-color="#ECFDF5"/>
-          </linearGradient>
-        </defs>
-        <rect width="240" height="150" fill="url(#skyC)"/>
-        <rect x="20" y="28" width="200" height="106" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="3"/>
-        <path d="M14 28H226L216 48H24L14 28Z" fill="#059669"/>
-        <text x="120" y="42" text-anchor="middle" fill="#FFF" font-family="Prompt,sans-serif" font-size="11" font-weight="700">CHEMIST'S</text>
-        <!-- Pharmacy cross badge -->
-        <rect x="44" y="64" width="44" height="44" rx="10" fill="#10B981"/>
-        <rect x="61" y="72" width="10" height="28" rx="2.5" fill="#FFF"/>
-        <rect x="52" y="81" width="28" height="10" rx="2.5" fill="#FFF"/>
-        <!-- Medicine bottles -->
-        <rect x="112" y="72" width="24" height="34" rx="5" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/>
-        <rect x="117" y="65" width="14" height="7" rx="2" fill="#0284C7"/>
-        <rect x="116" y="83" width="16" height="10" rx="2" fill="#FFF"/>
-        <rect x="148" y="78" width="22" height="28" rx="5" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
-        <rect x="152" y="71" width="14" height="7" rx="2" fill="#D97706"/>
-        <rect x="180" y="84" width="20" height="22" rx="4" fill="#A7F3D0" stroke="#047857" stroke-width="2"/>
-        <rect x="20" y="124" width="200" height="10" rx="4" fill="#047857"/>
-      </svg>`,
-
-      greengrocer: `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#DCFCE7"/><stop offset="100%" stop-color="#F0FDF4"/>
-          </linearGradient>
-        </defs>
-        <rect width="240" height="150" fill="url(#skyG)"/>
-        <rect x="20" y="28" width="200" height="106" rx="12" fill="#FFFBEB" stroke="#15803D" stroke-width="3"/>
-        <path d="M14 28H226L216 48H24L14 28Z" fill="#16A34A"/>
-        <text x="120" y="42" text-anchor="middle" fill="#FFF" font-family="Prompt,sans-serif" font-size="11" font-weight="700">GREENGROCER'S</text>
-        <!-- Fruit & Veggie crates -->
-        <rect x="34" y="82" width="52" height="34" rx="5" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
-        <circle cx="48" cy="76" r="9" fill="#EF4444"/><circle cx="64" cy="75" r="9" fill="#F97316"/><circle cx="56" cy="68" r="8" fill="#22C55E"/>
-        <rect x="94" y="82" width="52" height="34" rx="5" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
-        <circle cx="110" cy="76" r="9" fill="#FACC15"/><circle cx="128" cy="76" r="9" fill="#A3E635"/>
-        <rect x="154" y="82" width="52" height="34" rx="5" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
-        <circle cx="170" cy="76" r="9" fill="#FB923C"/><circle cx="188" cy="76" r="9" fill="#EF4444"/>
-        <rect x="20" y="124" width="200" height="10" rx="4" fill="#15803D"/>
-      </svg>`,
-
-      bakery: `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="skyBk" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FFFBEB"/>
-          </linearGradient>
-        </defs>
-        <rect width="240" height="150" fill="url(#skyBk)"/>
-        <rect x="20" y="28" width="200" height="106" rx="12" fill="#FFFDF7" stroke="#B45309" stroke-width="3"/>
-        <path d="M14 28H226L216 48H24L14 28Z" fill="#D97706"/>
-        <text x="120" y="42" text-anchor="middle" fill="#FFF" font-family="Prompt,sans-serif" font-size="11" font-weight="700">BAKERY</text>
-        <!-- Bread loaves & croissants -->
-        <path d="M42 84C42 70 88 70 88 84V98H42Z" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
-        <path d="M52 74V84M65 73V84M78 74V84" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="120" cy="86" rx="18" ry="10" fill="#D97706" stroke="#78350F" stroke-width="2"/>
-        <ellipse cx="164" cy="86" rx="18" ry="10" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
-        <circle cx="192" cy="84" r="10" fill="#F472B6" stroke="#9D174D" stroke-width="2"/>
-        <circle cx="192" cy="84" r="3" fill="#FFF"/>
-        <rect x="20" y="124" width="200" height="10" rx="4" fill="#B45309"/>
-      </svg>`
+    /* Shop Images (your .jpg files) */
+    const SHOP_IMGS = {
+      butcher:     'butchers.jpg',
+      chemist:     'Chemists.jpg',
+      greengrocer: 'greengrocers.jpg',
+      bakery:      'bakery.jpg'
     };
 
-    /* 4 Unscramble Words (matching image 1) */
     const UNSCRAMBLE_ITEMS = [
-      { word: 'bread',    th: 'ขนมปัง',       hint: 'Baked at the bakery',          svg: SHOP_SVGS.bakery },
-      { word: 'meat',     th: 'เนื้อสัตว์',     hint: 'Sold at the butcher\'s',       svg: SHOP_SVGS.butcher },
-      { word: 'fruit',    th: 'ผลไม้',        hint: 'Sold at the greengrocer\'s',   svg: SHOP_SVGS.greengrocer },
-      { word: 'medicine', th: 'ยารักษาโรค',    hint: 'Sold at the chemist\'s',       svg: SHOP_SVGS.chemist }
+      { word: 'bread',    th: 'ขนมปัง',    hint: 'Sold at the bakery',        img: SHOP_IMGS.bakery },
+      { word: 'meat',     th: 'เนื้อสัตว์',  hint: "Sold at the butcher's",     img: SHOP_IMGS.butcher },
+      { word: 'fruit',    th: 'ผลไม้',     hint: "Sold at the greengrocer's", img: SHOP_IMGS.greengrocer },
+      { word: 'medicine', th: 'ยารักษาโรค', hint: "Sold at the chemist's",     img: SHOP_IMGS.chemist }
     ];
 
-    /* 4 Matching Pairs (matching image 2: medicine, meat, fruit, bread -> A, B, C, D) */
     const MATCH_WORDS = [
       { id: 'medicine', word: 'medicine', th: 'ยารักษาโรค', answer: 'B' },
       { id: 'meat',     word: 'meat',     th: 'เนื้อสัตว์',   answer: 'A' },
@@ -603,26 +477,17 @@
     ];
 
     const SHOPS_AD = [
-      { letter: 'A', label: "Butcher's",     svg: SHOP_SVGS.butcher },
-      { letter: 'B', label: "Chemist's",     svg: SHOP_SVGS.chemist },
-      { letter: 'C', label: "Greengrocer's", svg: SHOP_SVGS.greengrocer },
-      { letter: 'D', label: "Bakery",        svg: SHOP_SVGS.bakery }
+      { letter: 'A', label: "Butcher's",     img: SHOP_IMGS.butcher },
+      { letter: 'B', label: "Chemist's",     img: SHOP_IMGS.chemist },
+      { letter: 'C', label: "Greengrocer's", img: SHOP_IMGS.greengrocer },
+      { letter: 'D', label: 'Bakery',        img: SHOP_IMGS.bakery }
     ];
 
     const $ = id => document.getElementById(id);
     const st = {
-      stu: null,
-      phase: 'p1', // 'p1' | 'p2' | 'rev'
-      qIdx: 0,
-      tiles: [],
-      slots: [],
-      qChecked: false,
-      p1Results: [],
-      selectedWordId: 'medicine',
-      matches: {}, // wordId -> shopLetter ('A'..'D')
-      mChecked: false,
-      sub: false,
-      done: false
+      stu: null, phase: 'p1', qIdx: 0, tiles: [], slots: [],
+      qChecked: false, p1Results: [], selectedWordId: 'medicine',
+      matches: {}, mChecked: false, sub: false, done: false
     };
 
     function shuffle(arr) {
@@ -739,7 +604,8 @@
         `<span class="dot ${k < st.p1Results.length ? (st.p1Results[k].ok ? 'ok' : 'no') : k === st.qIdx ? 'cur' : ''}"></span>`
       ).join('');
 
-      $('sceneBox').innerHTML = item.svg;
+      $('sceneImg').src = item.img;
+      $('sceneImg').alt = item.word;
       $('promptTxt').textContent = `${item.hint} (${item.word.length} letters)`;
       $('qFb').className = 'fb';
       $('btnCheckQ').style.display = 'inline-block';
@@ -872,13 +738,11 @@
         const matchedWord = MATCH_WORDS.find(w => st.matches[w.id] === s.letter);
         let sCls = 'shop-opt-card';
         if (matchedWord) sCls += ' has-pick';
-        if (st.mChecked && matchedWord) {
-          sCls += matchedWord.answer === s.letter ? ' ok' : ' no';
-        }
+        if (st.mChecked && matchedWord) sCls += matchedWord.answer === s.letter ? ' ok' : ' no';
         return `
           <button type="button" class="${sCls}" data-shopad="${s.letter}" ${st.mChecked ? 'disabled' : ''}>
             <span class="shop-let-badge">${s.letter}</span>
-            ${s.svg}
+            <div class="shop-thumb"><img src="${s.img}" alt="${s.label}" /></div>
             <div class="shop-caption">${matchedWord ? `✓ ${matchedWord.word}` : 'แตะเลือก'}</div>
           </button>`;
       }).join('');
@@ -892,26 +756,16 @@
       if (st.mChecked) return;
       const sp = e.target.closest('[data-speakw]');
       if (sp) return speak(sp.dataset.speakw);
-
       const pickBtn = e.target.closest('[data-pickw]');
       if (pickBtn) {
         const wid = pickBtn.dataset.pickw;
-        if (st.matches[wid] && st.selectedWordId === wid) {
-          delete st.matches[wid];
-        } else {
-          st.selectedWordId = wid;
-        }
+        if (st.matches[wid] && st.selectedWordId === wid) delete st.matches[wid];
+        else st.selectedWordId = wid;
         tone('tap');
-        renderMatchPhase();
-        return;
+        return renderMatchPhase();
       }
-
       const card = e.target.closest('[data-wcard]');
-      if (card) {
-        st.selectedWordId = card.dataset.wcard;
-        tone('tap');
-        renderMatchPhase();
-      }
+      if (card) { st.selectedWordId = card.dataset.wcard; tone('tap'); renderMatchPhase(); }
     };
 
     $('shops4Grid').onclick = e => {
@@ -920,14 +774,9 @@
       if (!btn) return;
       const letter = btn.dataset.shopad;
       const wid = st.selectedWordId || MATCH_WORDS[0].id;
-
-      // Remove previous use of this letter or this word
-      Object.keys(st.matches).forEach(k => {
-        if (st.matches[k] === letter || k === wid) delete st.matches[k];
-      });
+      Object.keys(st.matches).forEach(k => { if (st.matches[k] === letter || k === wid) delete st.matches[k]; });
       st.matches[wid] = letter;
       tone('tap');
-
       const nextUnmatched = MATCH_WORDS.find(w => !st.matches[w.id]);
       if (nextUnmatched) st.selectedWordId = nextUnmatched.id;
       renderMatchPhase();
@@ -945,16 +794,14 @@
       if (st.sub || st.done || Object.keys(st.matches).length < MATCH_WORDS.length) return;
       if (!st.stu) return openLogin();
 
-      st.mChecked = true;
-      st.sub = true;
-      st.done = true;
+      st.mChecked = true; st.sub = true; st.done = true;
 
       const p1Score = st.p1Results.filter(r => r.ok).length;
       let p2Score = 0;
       MATCH_WORDS.forEach(w => { if (st.matches[w.id] === w.answer) p2Score++; });
 
       const totalScore = p1Score + p2Score;
-      const maxScore = UNSCRAMBLE_ITEMS.length + MATCH_WORDS.length; // 8
+      const maxScore = UNSCRAMBLE_ITEMS.length + MATCH_WORDS.length;
 
       renderMatchPhase();
       st.phase = 'rev';
@@ -1009,13 +856,9 @@
     };
 
     function startAllGame() {
-      st.phase = 'p1';
-      st.qIdx = 0;
-      st.p1Results = [];
-      st.matches = {};
-      st.selectedWordId = 'medicine';
-      st.mChecked = false;
-      st.done = false;
+      st.phase = 'p1'; st.qIdx = 0; st.p1Results = [];
+      st.matches = {}; st.selectedWordId = 'medicine';
+      st.mChecked = false; st.done = false;
       updateStepBar();
       loadUnscrambleQ();
       renderMatchPhase();
