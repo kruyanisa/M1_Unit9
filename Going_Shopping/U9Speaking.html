@@ -58,8 +58,33 @@
 
     /* Single-Sentence Mic Panel */
     .mic-panel { max-width: 620px; margin: 0 auto; background: #F8FAFC; border: 1.5px dashed #C7D6E4; border-radius: 18px; padding: 18px 16px; text-align: center; }
-    .partner-line { font-family: 'Prompt', sans-serif; font-size: .84rem; color: var(--mut); margin-bottom: 6px; min-height: 22px; }
-    .target-say { font-family: 'Outfit', 'Prompt', sans-serif; font-size: clamp(1.08rem, 3vw, 1.28rem); font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .partner-line { font-family: 'Prompt', sans-serif; font-size: .86rem; color: var(--mut); margin-bottom: 10px; min-height: 22px; }
+
+    /* Stylish Slow-Blinking Speak Highlight */
+    .target-say {
+      display: inline-block;
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: clamp(1.08rem, 3vw, 1.3rem);
+      font-weight: 700;
+      color: var(--navy);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 2px solid #F59E0B;
+      border-radius: 14px;
+      padding: 10px 18px;
+      margin-bottom: 6px;
+      animation: slowGlow 2.2s ease-in-out infinite;
+    }
+    @keyframes slowGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.38), 0 4px 12px rgba(245, 158, 11, 0.14);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0), 0 6px 20px rgba(245, 158, 11, 0.32);
+        transform: scale(1.02);
+      }
+    }
+
     .target-th { font-size: .86rem; color: var(--mut); margin-bottom: 14px; }
 
     .btn-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
@@ -108,6 +133,7 @@
       .card { padding: 14px 12px; }
       .role-btn { font-size: .82rem; padding: 9px 6px; }
       .btn-mic, .btn-sec { width: 100%; justify-content: center; }
+      .target-say { padding: 8px 12px; }
     }
   </style>
 </head>
@@ -207,8 +233,6 @@
     const LESSON = 'ม.1 Unit 9 Going Shopping Speaking';
     const KEY = 'kruyanisa_m1_student_profile';
 
-    /* Female = florist's & bakery | Male = butcher's, greengrocer's, newsagent's */
-    /* extra = 2nd item after "Anything else?" */
     const SHOPS = [
       {
         shop: "Butcher's", img: 'butchers.jpg', gender: 'male',
@@ -320,6 +344,8 @@
       localStorage.setItem(KEY, JSON.stringify(st.stu));
       $('mLogin').classList.remove('on');
       showBar();
+      /* Speak immediately after check-in if Buyer */
+      if (st.role === 'buyer') renderStep(true);
     });
 
     $('btnSw').onclick = async () => {
@@ -332,7 +358,7 @@
       showBar();
       $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
       $('mScore').classList.remove('on');
-      initAll();
+      initAll(false);
       openLogin();
     };
 
@@ -341,12 +367,11 @@
       st.role = role;
       $('roleBuyer').classList.toggle('on', role === 'buyer');
       $('roleSeller').classList.toggle('on', role === 'seller');
-      initAll();
+      initAll(role === 'buyer');
     }
     $('roleBuyer').onclick = () => setRole('buyer');
     $('roleSeller').onclick = () => setRole('seller');
 
-    /* Build Step Sequence Dynamically (2 turns or 3 turns with "Anything else?") */
     function getStepsForShop(s) {
       if (st.role === 'buyer') {
         const list = [
@@ -402,7 +427,7 @@
       $('turnTag').textContent = `ประโยคที่ ${st.turn} / ${steps.length}`;
 
       $('partnerLine').textContent = info.partner;
-      $('targetSay').textContent = `พูดว่า: "${info.say}"`;
+      $('targetSay').textContent = `🎙️ "${info.say}"`;
       $('targetTh').textContent = info.th;
       $('btnListen').textContent = st.role === 'buyer' ? '🔊 ฟังพนักงานพูด' : (st.turn === 1 ? '🔊 ฟังตัวอย่างประโยค' : '🔊 ฟังลูกค้าสั่ง');
       $('btnMic').textContent = info.btn;
@@ -549,23 +574,32 @@
       }
     }
 
-    function initAll() {
+    function initAll(autoSpeak = false) {
       st.idx = 0; st.turn = 1; st.completed = []; st.done = false;
       $('playView').style.display = 'block';
       $('revView').classList.remove('on');
       $('fbBox').className = 'fb';
-      renderStep(false);
+      renderStep(autoSpeak);
     }
 
     $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
-    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); initAll(); } };
-    $('btnRetryP').onclick = () => { if (!st.sub) initAll(); };
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); initAll(st.role === 'buyer'); } };
+    $('btnRetryP').onclick = () => { if (!st.sub) initAll(st.role === 'buyer'); };
 
     try {
       const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
-    } catch (_) { openLogin(); }
-    initAll();
+      if (sv && sv.name && sv.room && sv.id) {
+        st.stu = sv;
+        showBar();
+        initAll(st.role === 'buyer');
+      } else {
+        initAll(false);
+        openLogin();
+      }
+    } catch (_) {
+      initAll(false);
+      openLogin();
+    }
   </script>
 </body>
 </html>
