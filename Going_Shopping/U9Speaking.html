@@ -56,7 +56,7 @@
     .voice-tag { position: absolute; top: 10px; left: 10px; background: rgba(8,32,48,.85); color: #FFE1A8; font-family: 'Prompt', sans-serif; font-size: .76rem; font-weight: 600; padding: 4px 11px; border-radius: 99px; border: 1px solid rgba(255,255,255,.25); }
     .turn-tag { position: absolute; top: 10px; right: 10px; background: rgba(229,138,30,.92); color: #FFF; font-family: 'Prompt', sans-serif; font-size: .74rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
 
-    /* Single-Sentence Mic Panel (like Image 2) */
+    /* Single-Sentence Mic Panel */
     .mic-panel { max-width: 620px; margin: 0 auto; background: #F8FAFC; border: 1.5px dashed #C7D6E4; border-radius: 18px; padding: 18px 16px; text-align: center; }
     .partner-line { font-family: 'Prompt', sans-serif; font-size: .84rem; color: var(--mut); margin-bottom: 6px; min-height: 22px; }
     .target-say { font-family: 'Outfit', 'Prompt', sans-serif; font-size: clamp(1.08rem, 3vw, 1.28rem); font-weight: 700; color: var(--navy); margin-bottom: 4px; }
@@ -131,7 +131,6 @@
       <p>Choose your role (Buyer or Seller) and speak 5 shops · 5 Points</p>
     </section>
 
-    <!-- Role Switcher -->
     <nav class="role-bar" aria-label="Choose Role">
       <button type="button" id="roleBuyer" class="role-btn on">🛍️ ผู้ซื้อ (Customer)</button>
       <button type="button" id="roleSeller" class="role-btn">🏪 ผู้ขาย (Shopkeeper)</button>
@@ -147,10 +146,9 @@
         <div class="stage">
           <img id="shopImg" src="butchers.jpg" alt="Shop" />
           <span id="voiceTag" class="voice-tag">👨 Butcher's</span>
-          <span id="turnTag" class="turn-tag">ประโยคที่ 1 / 2</span>
+          <span id="turnTag" class="turn-tag">ประโยคที่ 1 / 3</span>
         </div>
 
-        <!-- Single-Sentence Speaking Box -->
         <div class="mic-panel">
           <div id="partnerLine" class="partner-line"></div>
           <div id="targetSay" class="target-say"></div>
@@ -210,18 +208,40 @@
     const KEY = 'kruyanisa_m1_student_profile';
 
     /* Female = florist's & bakery | Male = butcher's, greengrocer's, newsagent's */
+    /* extra = 2nd item after "Anything else?" */
     const SHOPS = [
-      { shop: "Butcher's",     img: 'butchers.jpg',     gender: 'male',   ask: 'Can I help you?',     askTh: 'มีอะไรให้ช่วยไหมครับ?', reply: "Yes, please. I'd like a kilo of meat.",     replyTh: 'ครับ/ค่ะ ขอซื้อเนื้อสัตว์ 1 กิโลกรัม', keys: ['meat'] },
-      { shop: 'Bakery',        img: 'bakery.jpg',       gender: 'female', ask: 'How can I help you?', askTh: 'ให้ช่วยอะไรดีคะ?',       reply: "Yes, please. I'd like a loaf of bread.",    replyTh: 'ครับ/ค่ะ ขอซื้อขนมปัง 1 แถว',          keys: ['bread'] },
-      { shop: "Greengrocer's", img: 'greengrocers.jpg', gender: 'male',   ask: 'Can I help you?',     askTh: 'มีอะไรให้ช่วยไหมครับ?', reply: "Yes, please. I'd like a kilo of tomatoes.", replyTh: 'ครับ/ค่ะ ขอซื้อมะเขือเทศ 1 กิโลกรัม',   keys: ['tomato', 'tomatoes'] },
-      { shop: "Florist's",     img: 'florists.jpg',     gender: 'female', ask: 'How can I help you?', askTh: 'ให้ช่วยอะไรดีคะ?',       reply: "Yes, please. I'd like twelve tulips.",      replyTh: 'ครับ/ค่ะ ขอซื้อดอกทิวลิป 12 ดอก',       keys: ['tulip', 'tulips'] },
-      { shop: "Newsagent's",   img: 'newsagents.jpg',   gender: 'male',   ask: 'Can I help you?',     askTh: 'มีอะไรให้ช่วยไหมครับ?', reply: "Yes, please. I'd like some snacks.",        replyTh: 'ครับ/ค่ะ ขอซื้อขนมขบเคี้ยวหน่อย',       keys: ['snack', 'snacks'] }
+      {
+        shop: "Butcher's", img: 'butchers.jpg', gender: 'male',
+        ask: 'Can I help you?', askTh: 'มีอะไรให้ช่วยไหมครับ?',
+        reply: "Yes, please. I'd like a kilo of meat.", replyTh: 'ครับ/ค่ะ ขอซื้อเนื้อสัตว์ 1 กิโลกรัม', keys: ['meat'],
+        extra: { reply: "Yes, I'd like a kilo of lamb, please.", replyTh: 'ครับ/ค่ะ ขอเนื้อแกะ 1 กิโลกรัมเพิ่มด้วย', keys: ['lamb', 'lamp'] }
+      },
+      {
+        shop: 'Bakery', img: 'bakery.jpg', gender: 'female',
+        ask: 'How can I help you?', askTh: 'ให้ช่วยอะไรดีคะ?',
+        reply: "Yes, please. I'd like a loaf of bread.", replyTh: 'ครับ/ค่ะ ขอซื้อขนมปัง 1 แถว', keys: ['bread']
+      },
+      {
+        shop: "Greengrocer's", img: 'greengrocers.jpg', gender: 'male',
+        ask: 'Can I help you?', askTh: 'มีอะไรให้ช่วยไหมครับ?',
+        reply: "Yes, please. I'd like a kilo of tomatoes.", replyTh: 'ครับ/ค่ะ ขอซื้อมะเขือเทศ 1 กิโลกรัม', keys: ['tomato', 'tomatoes']
+      },
+      {
+        shop: "Florist's", img: 'florists.jpg', gender: 'female',
+        ask: 'How can I help you?', askTh: 'ให้ช่วยอะไรดีคะ?',
+        reply: "Yes, please. I'd like twelve tulips.", replyTh: 'ครับ/ค่ะ ขอซื้อดอกทิวลิป 12 ดอก', keys: ['tulip', 'tulips']
+      },
+      {
+        shop: "Newsagent's", img: 'newsagents.jpg', gender: 'male',
+        ask: 'Can I help you?', askTh: 'มีอะไรให้ช่วยไหมครับ?',
+        reply: "Yes, please. I'd like some snacks.", replyTh: 'ครับ/ค่ะ ขอซื้อขนมขบเคี้ยวหน่อย', keys: ['snack', 'snacks'],
+        extra: { reply: "Yes, I'd like a can of cola, please.", replyTh: 'ครับ/ค่ะ ขอโคล่า 1 กระป๋องเพิ่มด้วย', keys: ['cola', 'coke'] }
+      }
     ];
 
     const $ = id => document.getElementById(id);
-    const st = { stu: null, role: 'buyer', idx: 0, turn: 1, completed: [], listening: false, advancing: false, sub: false, done: false };
+    const st = { stu: null, role: 'buyer', idx: 0, turn: 1, completed: [], listening: false, sub: false, done: false };
 
-    /* Voices */
     let voices = [];
     const loadVoices = () => { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; };
     loadVoices();
@@ -316,7 +336,6 @@
       openLogin();
     };
 
-    /* Role Switch */
     function setRole(role) {
       if (st.role === role) return;
       st.role = role;
@@ -327,23 +346,50 @@
     $('roleBuyer').onclick = () => setRole('buyer');
     $('roleSeller').onclick = () => setRole('seller');
 
-    /* Current Step Data */
-    function getStepInfo() {
-      const s = SHOPS[st.idx];
+    /* Build Step Sequence Dynamically (2 turns or 3 turns with "Anything else?") */
+    function getStepsForShop(s) {
       if (st.role === 'buyer') {
-        return st.turn === 1
-          ? { partner: `พนักงานถาม: "${s.ask}"`, partnerSay: s.ask, say: s.reply, th: s.replyTh, btn: '🎙️ กดเพื่อพูดสั่งซื้อ (ผู้ซื้อ)' }
-          : { partner: 'พนักงานพูด: "Here you are."', partnerSay: 'Here you are.', say: 'Thanks.', th: 'ขอบคุณครับ / ค่ะ', btn: '🎙️ กดเพื่อพูดขอบคุณ (ผู้ซื้อ)' };
+        const list = [
+          { partner: `พนักงานถาม: "${s.ask}"`, partnerSay: s.ask, say: s.reply, th: s.replyTh, btn: '🎙️ กดเพื่อพูดสั่งซื้อ (ผู้ซื้อ)', check: c => s.keys.some(k => c.includes(k)) && /(yes|please|like|want|kilo|loaf|twelve|12|some)/i.test(c) }
+        ];
+        if (s.extra) {
+          list.push({
+            partner: 'พนักงานถาม: "Anything else?"', partnerSay: 'Anything else?',
+            say: s.extra.reply, th: s.extra.replyTh, btn: '🎙️ กดเพื่อสั่งเพิ่ม (ผู้ซื้อ)',
+            check: c => s.extra.keys.some(k => c.includes(k))
+          });
+        }
+        list.push({
+          partner: 'พนักงานพูด: "Here you are."', partnerSay: 'Here you are.',
+          say: 'Thanks.', th: 'ขอบคุณครับ / ค่ะ', btn: '🎙️ กดเพื่อพูดขอบคุณ (ผู้ซื้อ)',
+          check: c => /(thank|thanks|thank you)/i.test(c)
+        });
+        return list;
       } else {
-        return st.turn === 1
-          ? { partner: 'ลูกค้าเดินเข้าร้านมาหาคุณ', partnerSay: s.ask, say: s.ask, th: s.askTh, btn: '🎙️ กดเพื่อทักทายลูกค้า (ผู้ขาย)' }
-          : { partner: `ลูกค้าสั่ง: "${s.reply}"`, partnerSay: s.reply, say: 'Here you are.', th: 'นี่ครับ / นี่ค่ะ (ยื่นสินค้าให้ลูกค้า)', btn: '🎙️ กดเพื่อยื่นของให้ลูกค้า (ผู้ขาย)' };
+        const list = [
+          { partner: 'ลูกค้าเดินเข้าร้านมาหาคุณ', partnerSay: s.ask, say: s.ask, th: s.askTh, btn: '🎙️ กดเพื่อทักทายลูกค้า (ผู้ขาย)', check: c => /(can|how)/i.test(c) && c.includes('help') }
+        ];
+        if (s.extra) {
+          list.push({
+            partner: `ลูกค้าสั่ง: "${s.reply}"`, partnerSay: s.reply,
+            say: 'Anything else?', th: 'รับอะไรเพิ่มอีกไหมครับ / คะ?', btn: '🎙️ กดเพื่อถามรับเพิ่มไหม (ผู้ขาย)',
+            check: c => c.includes('anything') || c.includes('else')
+          });
+        }
+        const lastOrder = s.extra ? s.extra.reply : s.reply;
+        list.push({
+          partner: `ลูกค้าสั่ง: "${lastOrder}"`, partnerSay: lastOrder,
+          say: 'Here you are.', th: 'นี่ครับ / นี่ค่ะ (ยื่นสินค้าให้ลูกค้า)', btn: '🎙️ กดเพื่อยื่นของให้ลูกค้า (ผู้ขาย)',
+          check: c => c.includes('here') && /(you|are)/i.test(c)
+        });
+        return list;
       }
     }
 
     function renderStep(autoSpeak = false) {
       const s = SHOPS[st.idx];
-      const info = getStepInfo();
+      const steps = getStepsForShop(s);
+      const info = steps[st.turn - 1];
 
       $('qCnt').textContent = `Shop ${st.idx + 1} of ${SHOPS.length}: ${s.shop}`;
       $('qDots').innerHTML = SHOPS.map((_, i) =>
@@ -353,7 +399,7 @@
       $('shopImg').src = s.img;
       $('shopImg').alt = s.shop;
       $('voiceTag').textContent = `${s.gender === 'female' ? '👩 เสียงผู้หญิง' : '👨 เสียงผู้ชาย'} · ${s.shop}`;
-      $('turnTag').textContent = `ประโยคที่ ${st.turn} / 2`;
+      $('turnTag').textContent = `ประโยคที่ ${st.turn} / ${steps.length}`;
 
       $('partnerLine').textContent = info.partner;
       $('targetSay').textContent = `พูดว่า: "${info.say}"`;
@@ -368,45 +414,36 @@
 
     $('btnListen').onclick = () => {
       const s = SHOPS[st.idx];
-      const info = getStepInfo();
+      const info = getStepsForShop(s)[st.turn - 1];
       speak(info.partnerSay, s.gender);
     };
 
     function checkSpeech(transcript) {
       const clean = transcript.toLowerCase().trim();
       const s = SHOPS[st.idx];
+      const steps = getStepsForShop(s);
+      const info = steps[st.turn - 1];
       $('heardBox').textContent = `ระบบได้ยิน: "${transcript}"`;
       const fb = $('fbBox');
 
-      let pass = false;
-      if (st.role === 'buyer') {
-        pass = st.turn === 1
-          ? s.keys.some(k => clean.includes(k)) && /(yes|please|like|want|kilo|loaf|twelve|12|some)/i.test(clean)
-          : /(thank|thanks|thank you)/i.test(clean);
-      } else {
-        pass = st.turn === 1
-          ? /(can|how)/i.test(clean) && /(help)/i.test(clean)
-          : /(here|you|are)/i.test(clean) && clean.includes('here');
-      }
-
-      if (!pass) {
+      if (!info.check(clean)) {
         tone('no');
         fb.className = 'fb on no';
-        fb.textContent = `ลองพูดใหม่อีกครั้งนะ: "${getStepInfo().say}"`;
+        fb.textContent = `ลองพูดใหม่อีกครั้งนะ: "${info.say}"`;
         return;
       }
 
       tone('ok');
       $('btnMic').disabled = true;
 
-      if (st.turn === 1) {
+      if (st.turn < steps.length) {
         fb.className = 'fb on ok';
         fb.textContent = '✓ เยี่ยมมาก! ไปประโยคถัดไป...';
-        st.turn = 2;
+        st.turn++;
         setTimeout(() => {
           fb.className = 'fb';
           renderStep(true);
-        }, 900);
+        }, 850);
       } else {
         if (!st.completed.includes(st.idx)) st.completed.push(st.idx);
         fb.className = 'fb on ok';
@@ -426,14 +463,15 @@
         if (st.role === 'seller') {
           speak('Thanks.', s.gender, () => setTimeout(nextStep, 700));
         } else {
-          setTimeout(nextStep, 1100);
+          setTimeout(nextStep, 1000);
         }
       }
     }
 
     $('btnMic').onclick = () => {
       $('fbBox').className = 'fb';
-      if (!SpeechRec) { checkSpeech(getStepInfo().say); return; }
+      const info = getStepsForShop(SHOPS[st.idx])[st.turn - 1];
+      if (!SpeechRec) { checkSpeech(info.say); return; }
       if (st.listening && rec) { rec.stop(); return; }
 
       rec = new SpeechRec();
@@ -454,7 +492,7 @@
       rec.onend = () => {
         st.listening = false;
         $('btnMic').classList.remove('listening');
-        if (!$('btnMic').disabled) $('btnMic').textContent = getStepInfo().btn;
+        if (!$('btnMic').disabled) $('btnMic').textContent = getStepsForShop(SHOPS[st.idx])[st.turn - 1].btn;
       };
       rec.start();
     };
@@ -470,9 +508,12 @@
       $('playView').style.display = 'none';
       $('revView').classList.add('on');
       $('rTitle').textContent = `ฝึกพูด (${st.role === 'buyer' ? 'ผู้ซื้อ' : 'ผู้ขาย'}) ครบ ${score} / ${maxScore} ร้านแล้ว!`;
-      $('rList').innerHTML = SHOPS.map(s =>
-        `<div class="rrow"><div><strong>${s.shop}</strong> — "${st.role === 'buyer' ? s.reply : s.ask}"</div><span>✓ +1</span></div>`
-      ).join('');
+      $('rList').innerHTML = SHOPS.map(s => {
+        const summary = st.role === 'buyer'
+          ? (s.extra ? `${s.reply} / ${s.extra.reply}` : s.reply)
+          : (s.extra ? `${s.ask} / Anything else?` : s.ask);
+        return `<div class="rrow"><div><strong>${s.shop}</strong> — "${summary}"</div><span>✓ +1</span></div>`;
+      }).join('');
 
       tone('win');
       $('sVal').textContent = score;
