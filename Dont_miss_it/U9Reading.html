@@ -353,7 +353,7 @@
       line-height: 1.45;
     }
 
-    /* Evidence Spans 1–5 (plain crisp bold digits) */
+    /* Evidence Spans A–E (distinct from question numbers 1–5) */
     .ev {
       cursor: pointer;
       border-bottom: 2.5px solid var(--brass);
@@ -364,7 +364,7 @@
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
     }
-    .ev[data-ev="1"] {
+    .ev[data-ev="A"] {
       display: block;
       padding: 8px 10px;
       border-radius: 9px;
@@ -389,16 +389,42 @@
       50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, .52); }
     }
 
+    /* Linked underline for Q3's extra phrase ("Newt Scamander") */
+    .ev-link {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 2px;
+      margin-right: 3px;
+      transition: background .16s ease, border-color .16s ease;
+      border-bottom: 2px solid transparent;
+    }
+    .ev-link.ev-link-used {
+      background: rgba(15, 118, 110, .12);
+      border-bottom-color: var(--teal);
+    }
+    .ev-link.ev-link-active {
+      background: rgba(245, 158, 11, .34);
+      border-bottom-color: var(--brass-d);
+    }
+    .ev-link.ev-link-ok {
+      background: #DCFCE7;
+      border-bottom: 2.5px solid var(--ok);
+    }
+    .ev-link.ev-link-no {
+      background: #FEE2E2;
+      border-bottom: 2.5px solid var(--err);
+    }
+
     .ev-num {
       display: inline-block;
       text-align: center;
       font-family: 'Prompt', sans-serif;
-      font-size: .88rem;
+      font-size: .84rem;
       font-weight: 700;
       width: 24px;
       height: 24px;
       line-height: 21px;
-      border-radius: 50%;
+      border-radius: 7px;
       background: var(--obs);
       color: var(--brass-l);
       margin-right: 5px;
@@ -557,7 +583,7 @@
     .obtn.ans-no { background: var(--err); border-color: #991B1B; color: #FFF; box-shadow: none; }
     .obtn:disabled { cursor: default; }
 
-    /* Number Matching Buttons 1–5 (Q3, Q5) */
+    /* Letter Matching Buttons A–E (Q3, Q5) */
     .num-row {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -570,7 +596,7 @@
       border-radius: 10px;
       padding: 6px 2px;
       font-family: 'Prompt', sans-serif;
-      font-size: 1rem;
+      font-size: .98rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 2px 0 #D1C2A4;
@@ -685,9 +711,9 @@
     <section class="hero">
       <div>
         <span class="pill">M.1 · Unit 9C · Don't miss it!</span>
-        <span class="pill">📖 Reading &amp; Listening · Hybrid 1–5</span>
+        <span class="pill">📖 Reading &amp; Listening · Hybrid A–E</span>
         <h1>Film Review Reading</h1>
-        <p>ข้อ 1, 2, 4 เลือก 4 ตัวเลือก · ข้อ 3 และ 5 จับคู่หมายเลข 1–5 ที่ขีดเส้นใต้ในบทอ่าน</p>
+        <p>ข้อ 1, 2, 4 เลือก 4 ตัวเลือก · ข้อ 3 และ 5 จับคู่จุด <strong>A–E</strong> ที่ขีดเส้นใต้ในบทอ่าน</p>
       </div>
       <!-- Antique Brass Magic Suitcase Emblem -->
       <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -730,7 +756,7 @@
     </section>
 
     <div class="layout">
-      <!-- LEFT: Vertical 2:3 Poster + Parchment Review Text with 1-5 Evidence -->
+      <!-- LEFT: Vertical 2:3 Poster + Parchment Review Text with A–E Evidence -->
       <section class="review-shell" id="readingCard">
         <div class="review-inner-frame">
           <div class="poster-wrap">
@@ -751,27 +777,28 @@
 
             <div class="review-meta">
               <span class="now-showing">Now Showing · 1926</span>
-              <div class="ev" data-ev="1" role="button" tabindex="0">
+              <div class="ev" data-ev="A" role="button" tabindex="0">
                 <div class="rv-head-row">
-                  <span class="ev-num">1</span>
+                  <span class="ev-num">A</span>
                   <span class="rv-byline">by Adam Walker</span>
-                  <span class="ev-qtag" data-qtag="1" hidden></span>
+                  <span class="ev-qtag" data-qtag="A" hidden></span>
                 </div>
                 <span class="rv-title"><em>Fantastic Beasts and Where to Find Them</em></span>
               </div>
               <div class="scan-tip">
-                💡 สำหรับ <strong>ข้อ 3 และ 5</strong> แตะกรอบคำถามด้านขวา แล้วกดเลข <strong>1–5</strong> <em>หรือ</em> แตะประโยคขีดเส้นใต้ในบทอ่านเพื่อจับคู่ได้เลยครับ
+                💡 สำหรับ <strong>ข้อ 3 และ 5</strong> แตะกรอบคำถามด้านขวา แล้วกดปุ่ม <strong>A–E</strong> <em>หรือ</em> แตะข้อความขีดเส้นใต้ในบทอ่านเพื่อจับคู่ได้เลยครับ
               </div>
             </div>
           </div>
 
           <p class="rv-body">
             The year is 1926, and
-            <span class="ev" data-ev="2" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">2</span>Newt</span> Scamander (Eddie Redmayne)<span class="ev-qtag" data-qtag="2" hidden></span></span>
+            <span class="ev-link" data-ev-link="D">Newt Scamander</span>
+            <span class="ev" data-ev="B" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">B</span>(Eddie</span> Redmayne)<span class="ev-qtag" data-qtag="B" hidden></span></span>
             has just finished a worldwide trip to find and record amazing
-            <span class="ev" data-ev="3" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">3</span>magical</span> creatures.<span class="ev-qtag" data-qtag="3" hidden></span></span>
-            <span class="ev" data-ev="4" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">4</span>Arriving</span> in New York for a quick stopover, he might have come and gone without anything happening, were it not for a No-Maj (American for Muggle) named Jacob, a lost magical case, and the escape of some of Newt's fantastic beasts, which could mean trouble for both the wizarding and No-Maj worlds.<span class="ev-qtag" data-qtag="4" hidden></span></span>
-            <span class="ev" data-ev="5" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">5</span>The</span> special effects are great and the film is very exciting. It's a great film for the whole family.<span class="ev-qtag" data-qtag="5" hidden></span></span>
+            <span class="ev" data-ev="C" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">C</span>magical</span> creatures.<span class="ev-qtag" data-qtag="C" hidden></span></span>
+            <span class="ev" data-ev="D" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">D</span>Arriving</span> in New York for a quick stopover, he might have come and gone without anything happening, were it not for a No-Maj (American for Muggle) named Jacob, a lost magical case, and the escape of some of Newt's fantastic beasts, which could mean trouble for both the wizarding and No-Maj worlds.<span class="ev-qtag" data-qtag="D" hidden></span></span>
+            <span class="ev" data-ev="E" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">E</span>The</span> special effects are great and the film is very exciting. It's a great film for the whole family.<span class="ev-qtag" data-qtag="E" hidden></span></span>
             Don't miss it!
           </p>
         </div>
@@ -835,43 +862,45 @@
     const REVIEW_START = 4.2; // fantastic_beasts.mp3 enters at 4.2s
     const INTRO_END    = 5.0; // fantasy.mp3 fades to 0% and stops at 5.0s
 
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
     const REVIEW_SCRIPT =
       "Fantastic Beasts and Where to Find Them, by Adam Walker. " +
       "The year is 1926, and Newt Scamander — played by Eddie Redmayne — has just finished a worldwide trip to find and record amazing magical creatures. " +
       "Arriving in New York for a quick stopover, he might have come and gone without anything happening, were it not for a No-Maj (American for Muggle) named Jacob, a lost magical case, and the escape of some of Newt's fantastic beasts, which could mean trouble for both the wizarding and No-Maj worlds. " +
       "The special effects are great and the film is very exciting. It's a great film for the whole family. Don't miss it!";
 
-    /* Fixed textbook order 1–5 (Hybrid: Q1, Q2, Q4 = MCQ | Q3, Q5 = Match passage number 1–5) */
+    /* Fixed textbook order 1–5 (Evidence A–E never collides with question numbers 1–5) */
     const BASE_QUESTIONS = [
       {
-        id: 'q1', num: 1, type: 'mcq', ev: 1,
+        id: 'q1', num: 1, type: 'mcq', ev: 'A',
         en: 'What type of text is it?',
         th: 'บทความนี้เป็นงานเขียนประเภทใด?',
         ans: 'A film review.',
         options: ['A film review.', 'A diary entry.', 'A news report.', 'A party invitation.']
       },
       {
-        id: 'q2', num: 2, type: 'mcq', ev: 3,
+        id: 'q2', num: 2, type: 'mcq', ev: 'C',
         en: 'What type of film is it?',
         th: 'ภาพยนตร์เรื่องนี้เป็นหนังแนวไหน?',
         ans: 'Fantasy.',
         options: ['Fantasy.', 'Horror.', 'Romance.', 'Comedy.']
       },
       {
-        id: 'q3', num: 3, type: 'match', ev: 4,
+        id: 'q3', num: 3, type: 'match', ev: 'D',
         en: 'What is the film about?',
         th: 'เนื้อเรื่องของภาพยนตร์เกี่ยวกับอะไร?',
         ans: 'A guy makes a brief stop in New York but everything changes.'
       },
       {
-        id: 'q4', num: 4, type: 'mcq', ev: 2,
+        id: 'q4', num: 4, type: 'mcq', ev: 'B',
         en: 'Who are the lead actors?',
         th: 'ใครคือนักแสดงนำ?',
         ans: 'Eddie Redmayne.',
         options: ['Eddie Redmayne.', 'Adam Walker.', 'Jacob.', 'Daniel Radcliffe.']
       },
       {
-        id: 'q5', num: 5, type: 'match', ev: 5,
+        id: 'q5', num: 5, type: 'match', ev: 'E',
         en: 'How does Adam recommend it?',
         th: 'อดัมแนะนำภาพยนตร์เรื่องนี้อย่างไร?',
         ans: "He says that the special effects are great and the film is very exciting. He also says that it's a great film for the whole family."
@@ -886,9 +915,9 @@
 
     const st = {
       stu: null,
-      mcqOptions: {}, // qId -> shuffled 4 options (questions themselves stay fixed 1–5)
+      mcqOptions: {}, // qId -> shuffled 4 options (questions stay fixed 1–5)
       activeMatch: 'q3',
-      picks: {},      // mcq: option string | match: passage number 1–5
+      picks: {},      // mcq: option string | match: evidence letter A–E
       checked: false,
       sub: false,
       done: false
@@ -1009,6 +1038,17 @@
       syncPlayUI();
     }
 
+    function playReviewSafe() {
+      if (reviewStarting || reviewFailed) return;
+      reviewStarting = true;
+      reviewAudio.play()
+        .then(() => {
+          reviewStarting = false;
+          if (!isPlaying) reviewAudio.pause();
+        })
+        .catch(() => { reviewStarting = false; });
+    }
+
     function computeIntroGain(t) {
       if (t <= FADE_START) return 1;
       if (t >= INTRO_END) return 0;
@@ -1036,12 +1076,11 @@
       }
 
       if (!reviewFailed && timeline >= offset && reviewAudio.paused && !reviewAudio.ended && !reviewStarting) {
-        reviewStarting = true;
         const target = Math.max(0, timeline - offset);
         if (Math.abs(reviewAudio.currentTime - target) > 0.25) {
           try { reviewAudio.currentTime = target; } catch (_) {}
         }
-        reviewAudio.play().finally(() => { reviewStarting = false; }).catch(() => {});
+        playReviewSafe();
       }
 
       const tot = getTotalDur();
@@ -1081,13 +1120,13 @@
         setIntroVol(computeIntroGain(timeline));
         introAudio.play().catch(() => {});
       }
-      if (!reviewFailed && timeline >= offset && !reviewStarting) {
-        reviewStarting = true;
-        try { reviewAudio.currentTime = Math.max(0, timeline - offset); } catch (_) {}
-        reviewAudio.play().finally(() => { reviewStarting = false; }).catch(() => {});
-      }
 
       isPlaying = true;
+      if (!reviewFailed && timeline >= offset) {
+        try { reviewAudio.currentTime = Math.max(0, timeline - offset); } catch (_) {}
+        playReviewSafe();
+      }
+
       lastTs = performance.now();
       syncPlayUI();
       rafId = requestAnimationFrame(tick);
@@ -1117,10 +1156,7 @@
       if (!reviewFailed) {
         if (timeline >= offset) {
           try { reviewAudio.currentTime = Math.max(0, timeline - offset); } catch (_) {}
-          if (isPlaying && reviewAudio.paused && !reviewStarting) {
-            reviewStarting = true;
-            reviewAudio.play().finally(() => { reviewStarting = false; }).catch(() => {});
-          }
+          if (isPlaying && reviewAudio.paused) playReviewSafe();
         } else {
           reviewAudio.pause();
           try { reviewAudio.currentTime = 0; } catch (_) {}
@@ -1170,7 +1206,7 @@
     });
 
     /* ============================================================
-       HYBRID QUIZ ENGINE (Q1, Q2, Q4 = MCQ | Q3, Q5 = Match 1–5)
+       HYBRID QUIZ ENGINE (Q1, Q2, Q4 = MCQ | Q3, Q5 = Match A–E)
        ============================================================ */
     const isCorrect = q => (q.type === 'mcq' ? st.picks[q.id] === q.ans : st.picks[q.id] === q.ev);
 
@@ -1186,19 +1222,19 @@
       render();
     }
 
-    function assignMatch(qId, evNum) {
-      if (st.checked || !MATCH_IDS.includes(qId)) return;
+    function assignMatch(qId, evLetter) {
+      if (st.checked || !MATCH_IDS.includes(qId) || !LETTERS.includes(evLetter)) return;
 
-      if (st.picks[qId] === evNum) {
+      if (st.picks[qId] === evLetter) {
         delete st.picks[qId];
         st.activeMatch = qId;
         tone('tap');
         render();
         return;
       }
-      // Keep 1-to-1 only between match questions (Q3 & Q5)
-      MATCH_IDS.forEach(id => { if (st.picks[id] === evNum) delete st.picks[id]; });
-      st.picks[qId] = evNum;
+      // Keep 1-to-1 matching only between match questions (Q3 & Q5)
+      MATCH_IDS.forEach(id => { if (st.picks[id] === evLetter) delete st.picks[id]; });
+      st.picks[qId] = evLetter;
       tone('tap');
 
       const otherUnanswered = MATCH_IDS.find(id => id !== qId && !st.picks[id]);
@@ -1216,7 +1252,7 @@
     }
 
     function render() {
-      // Map passage number 1–5 -> assigned match question (only Q3/Q5 before submit)
+      // Map evidence letter A–E -> assigned match question (only Q3/Q5 before submit)
       const matchOwner = {};
       MATCH_IDS.forEach(id => {
         const picked = st.picks[id];
@@ -1224,22 +1260,34 @@
       });
       const activeMatchPick = st.picks[st.activeMatch];
 
-      /* 1. Update Reading Passage Underlines 1–5 */
+      /* 1. Update Reading Passage Underlines A–E */
       document.querySelectorAll('.ev[data-ev]').forEach(el => {
-        const evNum = Number(el.dataset.ev);
+        const evLt = el.dataset.ev;
         const qtag = el.querySelector('[data-qtag]');
         el.classList.remove('ev-used', 'ev-active-pick', 'ev-ok', 'ev-no');
 
         if (st.checked) {
-          const trueQ = BASE_QUESTIONS.find(q => q.ev === evNum);
+          const trueQ = BASE_QUESTIONS.find(q => q.ev === evLt);
           const ok = trueQ ? isCorrect(trueQ) : false;
           el.classList.add(ok ? 'ev-ok' : 'ev-no');
           if (qtag && trueQ) { qtag.hidden = false; qtag.textContent = `ข้อ ${trueQ.num}`; }
-        } else if (matchOwner[evNum]) {
-          el.classList.add(activeMatchPick === evNum ? 'ev-active-pick' : 'ev-used');
-          if (qtag) { qtag.hidden = false; qtag.textContent = `ข้อ ${matchOwner[evNum].num}`; }
+        } else if (matchOwner[evLt]) {
+          el.classList.add(activeMatchPick === evLt ? 'ev-active-pick' : 'ev-used');
+          if (qtag) { qtag.hidden = false; qtag.textContent = `ข้อ ${matchOwner[evLt].num}`; }
         } else {
           if (qtag) qtag.hidden = true;
+        }
+      });
+
+      /* 1b. Update Linked Phrase Underline ("Newt Scamander" synced with D / Q3) */
+      document.querySelectorAll('.ev-link[data-ev-link]').forEach(el => {
+        const evLt = el.dataset.evLink;
+        el.classList.remove('ev-link-used', 'ev-link-active', 'ev-link-ok', 'ev-link-no');
+        if (st.checked) {
+          const trueQ = BASE_QUESTIONS.find(q => q.ev === evLt);
+          if (trueQ) el.classList.add(isCorrect(trueQ) ? 'ev-link-ok' : 'ev-link-no');
+        } else if (matchOwner[evLt]) {
+          el.classList.add(activeMatchPick === evLt ? 'ev-link-active' : 'ev-link-used');
         }
       });
 
@@ -1251,7 +1299,7 @@
         const isMatch = q.type === 'match';
         const isActive = isMatch && !st.checked && st.activeMatch === q.id;
         const cls = `q-card ${isMatch ? 'is-match' : ''} ${isActive ? 'active' : ''} ${ok ? 'ok' : ''} ${no ? 'no' : ''}`;
-        const modeTxt = isMatch ? 'จับคู่เลข 1–5' : 'เลือก 1 ข้อ';
+        const modeTxt = isMatch ? 'จับคู่ A–E' : 'เลือก 1 ข้อ';
 
         let bodyHtml = '';
         if (q.type === 'mcq') {
@@ -1268,28 +1316,28 @@
               return `<button type="button" class="${bCls}" data-qid="${q.id}" data-oidx="${idx}" ${st.checked ? 'disabled' : ''}>${opt}</button>`;
             }).join('') + `</div>`;
         } else {
-          bodyHtml = `<div class="num-row" role="group" aria-label="Match evidence 1 to 5">` +
-            [1, 2, 3, 4, 5].map(num => {
-              const usedOther = matchOwner[num] && matchOwner[num].id !== q.id;
+          bodyHtml = `<div class="num-row" role="group" aria-label="Match evidence A to E">` +
+            LETTERS.map(lt => {
+              const usedOther = matchOwner[lt] && matchOwner[lt].id !== q.id;
               let bCls = 'nbtn';
               if (st.checked) {
-                if (num === q.ev) bCls += ' ans-ok';
-                else if (num === picked) bCls += ' ans-no';
+                if (lt === q.ev) bCls += ' ans-ok';
+                else if (lt === picked) bCls += ' ans-no';
                 else bCls += ' used-other';
               } else {
-                if (picked === num) bCls += ' picked';
+                if (picked === lt) bCls += ' picked';
                 else if (usedOther) bCls += ' used-other';
               }
-              return `<button type="button" class="${bCls}" data-qid="${q.id}" data-num="${num}" ${st.checked ? 'disabled' : ''}>${num}</button>`;
+              return `<button type="button" class="${bCls}" data-qid="${q.id}" data-letter="${lt}" ${st.checked ? 'disabled' : ''}>${lt}</button>`;
             }).join('') + `</div>`;
         }
 
         let ansBox = '';
         if (st.checked) {
           if (q.type === 'mcq') {
-            ansBox = `<div class="q-ans">${ok ? `✓ ถูกต้อง · หลักฐานข้อ <strong>${q.ev}</strong> ในบทอ่าน` : `✕ เฉลย: <strong>${q.ans}</strong> (หลักฐานเลข <strong>${q.ev}</strong> ในบทอ่าน)`}</div>`;
+            ansBox = `<div class="q-ans">${ok ? `✓ ถูกต้อง · จุด <strong>${q.ev}</strong> ในบทอ่าน` : `✕ เฉลย: <strong>${q.ans}</strong> (จุด <strong>${q.ev}</strong> ในบทอ่าน)`}</div>`;
           } else {
-            ansBox = `<div class="q-ans">${ok ? `✓ ถูกต้อง (เลข ${q.ev})` : `✕ ตอบ ${picked || '-'} → เฉลย: <strong>เลข ${q.ev}</strong>`}<br /><strong>Model Answer:</strong> ${q.ans}</div>`;
+            ansBox = `<div class="q-ans">${ok ? `✓ ถูกต้อง (จุด ${q.ev})` : `✕ ตอบ ${picked || '-'} → เฉลย: <strong>จุด ${q.ev}</strong>`}<br /><strong>Model Answer:</strong> ${q.ans}</div>`;
           }
         }
 
@@ -1336,9 +1384,9 @@
         assignMcq(optBtn.dataset.qid, Number(optBtn.dataset.oidx));
         return;
       }
-      const numBtn = e.target.closest('[data-num]');
-      if (numBtn) {
-        assignMatch(numBtn.dataset.qid, Number(numBtn.dataset.num));
+      const ltBtn = e.target.closest('[data-letter]');
+      if (ltBtn) {
+        assignMatch(ltBtn.dataset.qid, ltBtn.dataset.letter);
         return;
       }
       const matchCard = e.target.closest('[data-match-card]');
@@ -1349,16 +1397,16 @@
     });
 
     $('readingCard').addEventListener('click', e => {
-      const evEl = e.target.closest('.ev[data-ev]');
+      const evEl = e.target.closest('[data-ev], [data-ev-link]');
       if (!evEl || st.checked) return;
-      assignMatch(st.activeMatch, Number(evEl.dataset.ev));
+      assignMatch(st.activeMatch, evEl.dataset.ev || evEl.dataset.evLink);
     });
     $('readingCard').addEventListener('keydown', e => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       const evEl = e.target.closest('.ev[data-ev]');
       if (!evEl || st.checked) return;
       e.preventDefault();
-      assignMatch(st.activeMatch, Number(evEl.dataset.ev));
+      assignMatch(st.activeMatch, evEl.dataset.ev);
     });
 
     $('btnClear').onclick = () => {
@@ -1426,7 +1474,7 @@
       $('sVal').textContent = sc;
       $('sMsg').textContent = sc === 5
         ? 'สุดยอดมาก! ตอบถูกครบทั้ง 5 ข้อ 🎉'
-        : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อเทียบคำตอบเต็มกับจุดขีดเส้นใต้ในบทอ่านนะ';
+        : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อเทียบคำตอบเต็มกับจุด A–E ในบทอ่านนะ';
 
       $('btnTry').disabled = true;
       $('btnTry').classList.add('lock');
