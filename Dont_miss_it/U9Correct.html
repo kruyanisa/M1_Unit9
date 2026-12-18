@@ -120,6 +120,7 @@
       margin-bottom: 10px;
     }
     .hud-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hud-title { font-family: 'Prompt', sans-serif; font-size: .88rem; font-weight: 700; color: #FDE68A; }
     .slots { display: flex; gap: 6px; align-items: center; }
     .slot {
@@ -140,6 +141,19 @@
     .slot.filled { background: var(--blue); border-color: #93C5FD; color: #FFF; }
     .slot.ok { background: var(--emerald); border-color: #6EE7B7; color: #FFF; }
     .slot.no { background: var(--red); border-color: #FCA5A5; color: #FFF; }
+
+    .pen-badge {
+      display: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: rgba(220, 38, 38, .28);
+      border: 1px solid rgba(252, 165, 165, .5);
+      color: #FECACA;
+    }
+    .pen-badge.on { display: inline-block; }
 
     .btn-hint {
       background: var(--amber);
@@ -388,10 +402,11 @@
     }
     .rev-item.ok { background: var(--emerald-bg); border-color: #86EFAC; }
     .rev-item.no { background: var(--red-bg); border-color: #FCA5A5; }
-    .rev-pair { font-weight: 700; font-size: .88rem; margin-bottom: 2px; }
+    .rev-pair { font-weight: 700; font-size: .88rem; margin-bottom: 2px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .rev-pts { font-size: .74rem; font-weight: 700; }
     .rev-rule { color: var(--mut); font-size: .75rem; line-height: 1.38; }
 
-    /* Modals (Login, Word Fix Picker, Score) */
+    /* Modals */
     .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(7,13,23,.84); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
     .mbg.on { display: flex; }
     .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.46); }
@@ -457,8 +472,9 @@
     }
 
     /* Score Modal */
-    .scir { width: 108px; height: 108px; border-radius: 50%; margin: 10px auto 12px; background: var(--ink-dark); color: #FDE68A; border: 4px solid var(--amber); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .snum { font-family: 'Chakra Petch', sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1; }
+    .scir { width: 112px; height: 112px; border-radius: 50%; margin: 10px auto 12px; background: var(--ink-dark); color: #FDE68A; border: 4px solid var(--amber); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-family: 'Chakra Petch', sans-serif; font-size: 2.15rem; font-weight: 700; line-height: 1; }
+    .sbreak { font-size: .8rem; color: var(--mut); margin-top: 4px; }
     .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--ink); margin: 12px 0 14px; }
     .sstat.done { background: var(--emerald-bg); color: var(--emerald-d); }
     .mact { display: flex; gap: 10px; }
@@ -491,9 +507,9 @@
     <section class="hero">
       <div>
         <span class="pill red">TOP SECRET · CASE #9C</span>
-        <span class="pill">M.1 · Unit 9 · Don't miss it!</span>
+        <span class="pill">M.1 · Unit 9 · 14 Points</span>
         <h1>Spy Detective: Correct the Mistakes</h1>
-        <p>แตะหาคำผิดที่ซ่อนอยู่ทั้ง <strong>7 จุด</strong> ในเอกสารลับ แล้วเลือกคำแก้ให้ถูกต้อง</p>
+        <p>แตะหาคำผิดทั้ง <strong>7 จุด</strong> (จุดละ 2 คะแนน = เต็ม 14 คะแนน · ใช้คำใบ้หักจุดละ 1 คะแนน)</p>
       </div>
       <!-- Spy Magnifier & Classified Badge SVG -->
       <svg class="hero-ico" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -515,16 +531,19 @@
           <span class="hud-title" id="hudCount">พบและแก้แล้ว 0 / 7 จุด</span>
           <div class="slots" id="slotRow" aria-hidden="true"></div>
         </div>
-        <button type="button" id="btnHint" class="btn-hint">💡 ใบ้ตำแหน่ง</button>
+        <div class="hud-right">
+          <span id="penBadge" class="pen-badge">หักคำใบ้ -0 คะแนน</span>
+          <button type="button" id="btnHint" class="btn-hint">💡 ใบ้ตำแหน่ง (-1 คะแนน)</button>
+        </div>
       </div>
       <div class="track"><div id="progFill" class="fill"></div></div>
-      <div id="toast" class="toast">🔍 ลองอ่านเอกสารลับด้านล่าง แล้วแตะคำที่สะกดผิด ตัวพิมพ์เล็ก-ใหญ่ผิด หรือไวยากรณ์ผิดได้เลยครับ</div>
+      <div id="toast" class="toast">🔍 ลองอ่านเอกสารลับด้านล่าง แล้วแตะคำที่ผิดได้เลยครับ (จุดละ 2 คะแนน)</div>
     </section>
 
     <!-- Classified Spy Dossier -->
     <section class="dossier-wrap">
       <div class="dossier-head">
-        <span class="file-code">FILE: SPY-KIDS-02 · PROOFREAD MISSION</span>
+        <span class="file-code">FILE: SPY-KIDS-02 · MAX 14 PTS</span>
         <span class="stamp">CLASSIFIED</span>
       </div>
 
@@ -535,7 +554,7 @@
       <div class="legend">
         <span class="lg-item"><span class="lg-dot" style="background:#ECFDF5;border:1.5px dashed #059669"></span> ตัวอย่าง (แก้ให้แล้ว)</span>
         <span class="lg-item"><span class="lg-dot" style="background:#EFF6FF;border:1.5px solid #2563EB"></span> คำที่คุณแก้ไว้ (แตะเปลี่ยนได้)</span>
-        <span class="lg-item"><span class="lg-dot" style="background:#FEF08A;border:1.5px solid #B45309"></span> ตำแหน่งใบ้</span>
+        <span class="lg-item"><span class="lg-dot" style="background:#FEF08A;border:1.5px solid #B45309"></span> ตำแหน่งใบ้ (-1 คะแนน)</span>
       </div>
 
       <div class="act-bar">
@@ -545,7 +564,7 @@
 
       <!-- Explanations after submission -->
       <div id="reviewBox" class="review-box">
-        <h3>📋 สรุปเฉลยทั้ง 7 จุด</h3>
+        <h3>📋 สรุปเฉลยทั้ง 7 จุด (เต็ม 14 คะแนน)</h3>
         <div id="revGrid" class="rev-grid"></div>
       </div>
     </section>
@@ -588,8 +607,9 @@
     <div class="mcard" style="text-align:center">
       <div class="mkick">Don't miss it! · Correct the Mistakes</div>
       <h2 id="scoreTitle">Mission Complete!</h2>
-      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#CBD5E1">out of 7</span></div>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#CBD5E1">out of 14</span></div>
       <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sBreak" class="sbreak"></div>
       <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
       <div class="mact">
         <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
@@ -601,6 +621,8 @@
   <script>
     const LESSON = "ม.1 Unit 9 Don't miss it correct";
     const KEY = 'kruyanisa_m1_student_profile';
+    const MAX_SCORE = 14;
+    const PTS_PER_ITEM = 2;
 
     /* Exact textbook passage & 7 mistake targets */
     const TOKENS = [
@@ -692,10 +714,11 @@
 
     const st = {
       stu: null,
-      picks: {},     // mId -> selected string
-      optsMap: {},   // mId -> shuffled 3 options
-      hintId: '',    // currently highlighted hint mId
-      openId: '',    // currently open fix modal mId
+      picks: {},          // mId -> selected string
+      optsMap: {},        // mId -> shuffled 3 options
+      hintId: '',         // currently highlighted hint mId
+      hintedIds: new Set(), // unique hinted mistake IDs (-1 pt each)
+      openId: '',         // currently open fix modal mId
       checked: false,
       sub: false,
       done: false
@@ -751,11 +774,12 @@
       st.optsMap = {};
       MISTAKES.forEach(m => { st.optsMap[m.id] = shuffle(m.opts); });
       st.hintId = '';
+      st.hintedIds = new Set();
       st.openId = '';
       st.checked = false;
       st.done = false;
       $('reviewBox').classList.remove('on');
-      setToast('🔍 แตะคำที่คิดว่าผิดในเอกสารลับได้เลยครับ (ซ่อนอยู่ 7 จุด)');
+      setToast('🔍 แตะคำที่คิดว่าผิดในเอกสารลับได้เลยครับ (ซ่อนอยู่ 7 จุด · จุดละ 2 คะแนน)');
       render();
     }
 
@@ -792,10 +816,15 @@
         return `<span class="tok-grp">${b}<button type="button" class="${cls}" data-idx="${idx}" ${dis}>${label}</button>${a}</span>`;
       }).join(' ');
 
-      /* 2. Render HUD Slots & Progress */
+      /* 2. Render HUD Slots, Penalty & Progress */
       const cnt = Object.keys(st.picks).length;
+      const pen = st.hintedIds.size;
       $('hudCount').textContent = `พบและแก้แล้ว ${cnt} / 7 จุด`;
       $('progFill').style.width = `${(cnt / 7) * 100}%`;
+
+      const penEl = $('penBadge');
+      penEl.textContent = `หักคำใบ้ -${pen} คะแนน`;
+      penEl.classList.toggle('on', pen > 0);
 
       $('slotRow').innerHTML = MISTAKES.map((m, i) => {
         let sCls = 'slot';
@@ -828,9 +857,14 @@
         $('revGrid').innerHTML = MISTAKES.map((m, i) => {
           const picked = st.picks[m.id];
           const ok = picked === m.ans;
+          const usedHint = st.hintedIds.has(m.id);
+          const ptsTxt = `${ok ? '+2' : '0'}${usedHint ? ' (ใบ้ -1)' : ''}`;
           return `
             <div class="rev-item ${ok ? 'ok' : 'no'}">
-              <div class="rev-pair">${i + 1}. ${m.t} → ${m.ans} ${ok ? '✓' : `(คุณเลือก: ${picked || '-'})`}</div>
+              <div class="rev-pair">
+                <span>${i + 1}. ${m.t} → ${m.ans} ${ok ? '✓' : `(เลือก: ${picked || '-'})`}</span>
+                <span class="rev-pts">${ptsTxt}</span>
+              </div>
               <div class="rev-rule">${m.rule}</div>
             </div>`;
         }).join('');
@@ -909,18 +943,35 @@
     $('mFix').addEventListener('click', e => { if (e.target === $('mFix')) closeFixModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.openId) closeFixModal(); });
 
-    /* Hint Button: highlights 1 unfound mistake */
+    /* Hint Button: deducts 1 point per unique hinted mistake */
     $('btnHint').onclick = () => {
       if (st.checked) return;
+
+      // Prevent accidental double deduction if a hinted word is still waiting to be fixed
+      if (st.hintId && !st.picks[st.hintId]) {
+        const idx = TOKENS.findIndex(t => t.id === st.hintId);
+        const el = $('passage').querySelector(`button[data-idx="${idx}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setToast('💡 เปิดใบ้จุดสีเหลืองไว้ให้แล้ว แตะแก้คำที่กระพริบก่อนนะ (ยังไม่หักเพิ่ม)', 'warn');
+        return;
+      }
+
       const unfound = MISTAKES.find(m => !st.picks[m.id]);
       if (!unfound) return;
+
+      const isNewHint = !st.hintedIds.has(unfound.id);
+      if (isNewHint) st.hintedIds.add(unfound.id);
       st.hintId = unfound.id;
       tone('hint');
       render();
+
       const idx = TOKENS.findIndex(t => t.id === unfound.id);
       const targetBtn = $('passage').querySelector(`button[data-idx="${idx}"]`);
       if (targetBtn) targetBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setToast(`💡 ใบ้ตำแหน่ง: ดูคำที่กระพริบสีเหลือง (${unfound.clue}) แล้วแตะเพื่อแก้เลย!`, 'warn');
+      setToast(
+        `💡 ใบ้ตำแหน่ง (${unfound.clue}) · ${isNewHint ? 'หัก -1 คะแนน' : 'จุดนี้เคยใบ้แล้ว'} (รวมหัก -${st.hintedIds.size} คะแนน)`,
+        'warn'
+      );
     };
 
     $('btnClear').onclick = () => {
@@ -929,7 +980,11 @@
       else {
         st.picks = {};
         st.hintId = '';
-        setToast('🔄 ล้างคำตอบเรียบร้อย ลองหาคำผิดใหม่ทั้ง 7 จุดครับ');
+        setToast(
+          st.hintedIds.size > 0
+            ? `🔄 ล้างคำตอบแล้ว (ยังคงยอดหักคำใบ้ -${st.hintedIds.size} คะแนน)`
+            : '🔄 ล้างคำตอบเรียบร้อย ลองหาคำผิดใหม่ทั้ง 7 จุดครับ'
+        );
         render();
       }
     };
@@ -978,23 +1033,33 @@
       openLogin();
     };
 
-    /* Submit & Save Score to Google Sheets */
+    /* Submit & Save Score to Google Sheets (Max 14, -1 per hint) */
     $('btnSubmit').onclick = async () => {
       if (st.sub || st.done) return;
       if (!st.stu) return openLogin();
       st.checked = true; st.sub = true; st.done = true;
 
-      let sc = 0;
-      MISTAKES.forEach(m => { if (st.picks[m.id] === m.ans) sc++; });
-      render();
-      tone(sc >= 6 ? 'win' : 'ok');
+      let correctCnt = 0;
+      MISTAKES.forEach(m => { if (st.picks[m.id] === m.ans) correctCnt++; });
+      const rawScore = correctCnt * PTS_PER_ITEM;
+      const penalty = st.hintedIds.size;
+      const sc = Math.max(0, rawScore - penalty);
 
-      setToast(sc === 7 ? '🏆 เยี่ยมมาก! แก้เอกสารถูกครบทั้ง 7 จุด!' : `📋 ได้ ${sc} / 7 คะแนน — ดูคำอธิบายเฉลยด้านล่างได้เลยครับ`, sc >= 5 ? 'ok' : 'warn');
+      render();
+      tone(sc >= 12 ? 'win' : 'ok');
+
+      setToast(
+        sc === MAX_SCORE
+          ? '🏆 เต็ม 14 คะแนน! แก้เอกสารถูกครบโดยไม่ใช้คำใบ้เลย!'
+          : `📋 ได้ ${sc} / ${MAX_SCORE} คะแนน (ถูก ${correctCnt}/7 ข้อ${penalty ? ` · หักคำใบ้ -${penalty}` : ''})`,
+        sc >= 10 ? 'ok' : 'warn'
+      );
 
       $('sVal').textContent = sc;
-      $('sMsg').textContent = sc === 7
-        ? 'สุดยอดนักสืบ! แก้คำผิดถูกครบทั้ง 7 จุด 🎉'
+      $('sMsg').textContent = sc === MAX_SCORE
+        ? 'สุดยอดนักสืบ! เต็ม 14 คะแนนโดยไม่ใช้ตัวช่วย 🎉'
         : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อเช็กเหตุผลของแต่ละข้อนะ';
+      $('sBreak').textContent = `ตอบถูก ${correctCnt}/7 จุด (${rawScore} คะแนน)${penalty ? ` · ใช้คำใบ้ ${penalty} จุด (-${penalty} คะแนน)` : ' · ไม่ใช้คำใบ้'}`;
 
       $('btnTry').disabled = true;
       $('btnTry').classList.add('lock');
@@ -1013,7 +1078,7 @@
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: 7 })
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: MAX_SCORE })
           });
         } else {
           await new Promise(r => setTimeout(r, 500));
