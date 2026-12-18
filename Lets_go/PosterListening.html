@@ -212,8 +212,10 @@
       font-size: .78rem;
       font-weight: 700;
       cursor: pointer;
+      transition: .12s;
     }
     .btn-ico:hover { border-color: var(--royal); }
+    .btn-ico.on { background: var(--royal); color: var(--gold-l); border-color: var(--royal); }
 
     .speed-group { display: inline-flex; background: #D7E8F5; padding: 3px; border-radius: 99px; gap: 2px; margin-left: auto; }
     .spd {
@@ -233,7 +235,7 @@
     .seek-row input[type="range"] { flex: 1; accent-color: var(--aurora); cursor: pointer; height: 6px; }
     .audio-warn { display: none; font-family: 'Prompt', sans-serif; font-size: .78rem; color: var(--err); background: var(--err-bg); border-radius: 8px; padding: 6px 10px; }
 
-    /* Listening Tips (before submit) & Tapescript Reveal (after submit) */
+    /* Listening Tips */
     .tip-strip {
       margin-top: 12px;
       padding: 10px 13px;
@@ -244,6 +246,8 @@
       font-size: .8rem;
       color: var(--mut);
     }
+
+    /* Toggleable Dialog / Script Panel */
     .script-box {
       display: none;
       margin-top: 12px;
@@ -252,13 +256,43 @@
       border-left: 5px solid var(--aurora);
       border-radius: 14px;
       padding: 12px 14px;
+      animation: fadeSlide .16s ease;
     }
     .script-box.on { display: block; }
-    .script-box h3 {
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .script-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .script-head h3 {
       font-family: 'Prompt', sans-serif;
       font-size: .92rem;
       color: var(--royal);
+    }
+    .script-close {
+      background: #E2EEF7;
+      color: var(--royal);
+      border: none;
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .script-close:hover { background: var(--err-bg); color: var(--err); }
+    .script-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: .88rem;
+      color: var(--night);
       margin-bottom: 6px;
+      line-height: 1.4;
     }
     .script-box p { font-size: .95rem; line-height: 1.65; color: var(--ink); }
     .script-box mark { background: var(--gold-l); color: var(--night); padding: 1px 5px; border-radius: 5px; font-weight: 600; }
@@ -506,7 +540,7 @@
     </section>
 
     <div class="layout">
-      <!-- LEFT: 16:9 Poster Stage + Audio Player + Post-Submit Script -->
+      <!-- LEFT: 16:9 Poster Stage + Audio Player + Toggleable Dialog -->
       <section class="card">
         <div id="stage" class="stage">
           <img src="poster.jpg" alt="The Snow Queen poster" onerror="this.parentElement.classList.add('no-img')" />
@@ -527,6 +561,7 @@
           <div class="p-row">
             <button type="button" id="btnPlay" class="btn-play">▶️ Play</button>
             <button type="button" id="btnReplay" class="btn-ico" title="เริ่มฟังใหม่">↺</button>
+            <button type="button" id="btnDialog" class="btn-ico" aria-pressed="false" title="เปิด/ปิดบทเสียงประกาศ (Dialog)">📄 Dialog</button>
             <button type="button" id="btnFS" class="btn-ico" title="ขยายรูปเต็มจอ">⛶ Fullscreen</button>
             <div class="speed-group" role="group" aria-label="Playback speed">
               <button type="button" class="spd" data-rate="0.75">0.75x</button>
@@ -543,15 +578,16 @@
         </div>
 
         <div id="tipStrip" class="tip-strip">
-          💡 <strong>Listening Tip:</strong> กดฟังเสียงประกาศแล้วจับข้อมูลสำคัญตามป้ายคำใบ้ (<strong>name</strong>, <strong>day of the week</strong>, <strong>time</strong>, <strong>price</strong>, <strong>age</strong>) — สามารถปรับความเร็ว 0.75x ได้ครับ
+          💡 <strong>Listening Tip:</strong> กดฟังเสียงประกาศแล้วจับข้อมูลสำคัญตามป้ายคำใบ้ (<strong>name</strong>, <strong>day of the week</strong>, <strong>time</strong>, <strong>price</strong>, <strong>age</strong>) — กดปุ่ม <strong>📄 Dialog</strong> เพื่อเปิด/ปิดบทพูดได้ครับ
         </div>
 
-        <!-- Revealed ONLY after submitting answers -->
+        <!-- Toggleable Dialog / Script Panel -->
         <div id="scriptBox" class="script-box">
-          <h3>📝 บทเสียงประกาศ (เฉลยสำหรับการทบทวน)</h3>
-          <p>
-            Morris <mark>Theatre</mark> is proud to present <em>The Snow Queen</em>. You can watch this spectacular fairy tale by Hans Christian Andersen performed on stage from Monday 10th April to <mark>Friday</mark> 21st April. Performances are twice a day at two o’clock and again at <mark>seven o’clock</mark> (7:00 p.m.). Tickets are available at the box office and cost <mark>£10</mark>. Children under <mark>six</mark> (6) are free. Don’t be disappointed and book your tickets now!
-          </p>
+          <div class="script-head">
+            <h3 id="scriptTitle">📝 บทเสียงประกาศ (Dialog)</h3>
+            <button type="button" id="btnCloseScript" class="script-close">✕ ปิด</button>
+          </div>
+          <div id="scriptBody"></div>
         </div>
       </section>
 
@@ -674,6 +710,7 @@
       stu: null,
       picks: {},
       checked: false,
+      dialogOpen: false,
       sub: false,
       done: false
     };
@@ -754,6 +791,40 @@
       };
     });
 
+    /* Toggleable Dialog / Script Panel */
+    function renderScript() {
+      const btn = $('btnDialog');
+      btn.classList.toggle('on', st.dialogOpen);
+      btn.setAttribute('aria-pressed', String(st.dialogOpen));
+      btn.textContent = st.dialogOpen ? '📄 ปิด Dialog' : '📄 Dialog';
+      $('scriptBox').classList.toggle('on', st.dialogOpen);
+
+      if (st.checked) {
+        $('scriptTitle').textContent = '📝 บทเสียงประกาศ (เฉลยสำหรับการทบทวน)';
+        $('scriptBody').innerHTML = `
+          <div class="script-title">Morris <mark>Theatre</mark><br /><strong>THE SNOW QUEEN</strong></div>
+          <p>
+            Morris <mark>Theatre</mark> is proud to present <em>The Snow Queen</em>. You can watch this spectacular fairy tale by Hans Christian Andersen performed on stage from Monday 10th April to <mark>Friday</mark> 21st April. Performances are twice a day at two o’clock and again at <mark>seven o’clock</mark> (7:00 p.m.). Tickets are available at the box office and cost <mark>£10</mark>. Children under <mark>six</mark> (6) are free. Don’t be disappointed and book your tickets now!
+          </p>`;
+      } else {
+        $('scriptTitle').textContent = '📝 บทเสียงประกาศ (Dialog)';
+        $('scriptBody').innerHTML = `
+          <div class="script-title">Morris Theatre<br /><strong>THE SNOW QUEEN</strong></div>
+          <p>
+            Morris Theatre is proud to present <em>The Snow Queen</em>. You can watch this spectacular fairy tale by Hans Christian Andersen performed on stage from Monday 10th April to Friday 21st April. Performances are twice a day at two o’clock and again at seven o’clock. Tickets are available at the box office and cost £10. Children under six are free. Don’t be disappointed and book your tickets now!
+          </p>`;
+      }
+    }
+
+    $('btnDialog').onclick = () => {
+      st.dialogOpen = !st.dialogOpen;
+      renderScript();
+    };
+    $('btnCloseScript').onclick = () => {
+      st.dialogOpen = false;
+      renderScript();
+    };
+
     /* Fullscreen (Native + CSS Pseudo-Fullscreen Fallback) */
     function isFS() {
       return Boolean(document.fullscreenElement || document.webkitFullscreenElement || stage.classList.contains('is-fs'));
@@ -828,7 +899,7 @@
         clrBtn.disabled = cnt === 0;
       }
 
-      $('scriptBox').classList.toggle('on', st.checked);
+      renderScript();
     }
 
     $('gapsList').addEventListener('change', e => {
@@ -844,6 +915,7 @@
     function resetQuiz() {
       st.picks = {};
       st.checked = false;
+      st.dialogOpen = false;
       st.done = false;
       render();
     }
@@ -897,7 +969,7 @@
     $('btnSubmit').onclick = async () => {
       if (st.sub || st.done) return;
       if (!st.stu) return openLogin();
-      st.checked = true; st.sub = true; st.done = true;
+      st.checked = true; st.dialogOpen = true; st.sub = true; st.done = true;
 
       let sc = 0;
       GAPS.forEach(g => { if (st.picks[g.id] === g.ans) sc++; });
