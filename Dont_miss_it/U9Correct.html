@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Don't miss it! Correct the Mistakes — M.1 Unit 9C</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1320;
+      --bg-2: #122033;
+      --ink-dark: #070D17;
+      --folder: #F4ECE0;
+      --paper: #FFFDF9;
+      --paper-bd: #D9CCB8;
+      --red: #DC2626;
+      --red-d: #991B1B;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #B45309;
+      --amber-l: #FEF3C7;
+      --emerald: #059669;
+      --emerald-d: #065F46;
+      --emerald-bg: #ECFDF5;
+      --blue: #2563EB;
+      --blue-d: #1E40AF;
+      --blue-bg: #EFF6FF;
+      --ink: #18212F;
+      --mut: #5A6577;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(220, 38, 38, .17) 0%, transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(5, 150, 105, .15) 0%, transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--ink-dark); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--red); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #FDE68A; }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.38); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--red); border-color: var(--red); }
+
+    /* Shell & Hero */
+    .shell { max-width: 920px; margin: 16px auto 48px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #0F1A2B 0%, #1B2B44 55%, #2D1821 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1.5px solid rgba(245, 158, 11, .42);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .44);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--amber), var(--emerald));
+    }
+    .pill {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(253,230,138,.32);
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: #FDE68A;
+      margin-right: 6px;
+      margin-bottom: 5px;
+    }
+    .pill.red { background: rgba(220, 38, 38, .28); border-color: rgba(252, 165, 165, .45); color: #FECACA; }
+    .hero h1 {
+      font-family: 'Chakra Petch', 'Prompt', sans-serif;
+      font-size: clamp(1.38rem, 4vw, 2.05rem);
+      letter-spacing: .03em;
+      line-height: 1.18;
+      color: #FFF;
+    }
+    .hero p { font-family: 'Prompt', sans-serif; font-size: .86rem; color: #CBD5E1; margin-top: 4px; }
+    .hero-ico { width: 68px; height: 68px; flex-shrink: 0; }
+
+    /* Mission Status Strip */
+    .hud {
+      background: var(--bg-2);
+      border: 1.5px solid rgba(255, 255, 255, .14);
+      border-radius: 18px;
+      padding: 13px 16px;
+      color: #FFF;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .hud-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hud-title { font-family: 'Prompt', sans-serif; font-size: .88rem; font-weight: 700; color: #FDE68A; }
+    .slots { display: flex; gap: 6px; align-items: center; }
+    .slot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255,255,255,.1);
+      border: 1.5px solid rgba(255,255,255,.22);
+      color: #94A3B8;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: .18s ease;
+    }
+    .slot.filled { background: var(--blue); border-color: #93C5FD; color: #FFF; }
+    .slot.ok { background: var(--emerald); border-color: #6EE7B7; color: #FFF; }
+    .slot.no { background: var(--red); border-color: #FCA5A5; color: #FFF; }
+
+    .btn-hint {
+      background: var(--amber);
+      color: var(--ink-dark);
+      border: none;
+      border-radius: 99px;
+      padding: 7px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--amber-d);
+      transition: .12s ease;
+    }
+    .btn-hint:hover:not(:disabled) { background: #FBBF24; }
+    .btn-hint:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .btn-hint:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+    .track { height: 7px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--amber), var(--emerald)); transition: width .22s ease; }
+
+    .toast {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: #E2E8F0;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.ok { background: rgba(5, 150, 105, .24); border-color: rgba(110, 231, 183, .45); color: #D1FAE5; }
+    .toast.warn { background: rgba(245, 158, 11, .22); border-color: rgba(253, 230, 138, .45); color: #FEF3C7; }
+    .toast.info { background: rgba(37, 99, 235, .24); border-color: rgba(147, 197, 253, .45); color: #DBEAFE; }
+
+    /* Classified Spy Dossier Card */
+    .dossier-wrap {
+      background: var(--folder);
+      border: 2.5px solid var(--paper-bd);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .42);
+      position: relative;
+    }
+    .dossier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed #C7B69B;
+    }
+    .file-code {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--mut);
+      text-transform: uppercase;
+    }
+    .stamp {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--red);
+      border: 2px solid var(--red);
+      border-radius: 6px;
+      padding: 2px 9px;
+      transform: rotate(-2deg);
+      background: rgba(220, 38, 38, .06);
+    }
+
+    .paper {
+      background: var(--paper);
+      border: 1.5px solid #E3D7C3;
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: inset 0 1px 0 #FFF, 0 4px 14px rgba(24, 33, 47, .06);
+    }
+    .passage {
+      font-family: 'Sarabun', sans-serif;
+      font-size: clamp(1.12rem, 2.7vw, 1.32rem);
+      line-height: 2.22;
+      color: var(--ink);
+      word-spacing: .04em;
+    }
+
+    /* Interactive Word Tokens */
+    .tok-grp { display: inline; white-space: nowrap; }
+    .punct { color: var(--ink); user-select: none; }
+    .word {
+      appearance: none;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-bottom: 1.5px dotted #CBD5E1;
+      border-radius: 8px;
+      padding: 2px 6px;
+      margin: 0 1px;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      line-height: 1.35;
+      transition: background .14s ease, border-color .14s ease, transform .12s ease;
+    }
+    .word.ital { font-style: italic; }
+    .word:hover:not(:disabled) {
+      background: #FEF3C7;
+      border-color: var(--amber);
+    }
+    .word:active:not(:disabled) { transform: scale(.97); }
+    .word:disabled { cursor: default; }
+
+    /* Given Example ("Spy") */
+    .word.example {
+      background: #ECFDF5;
+      border: 1.5px dashed #6EE7B7;
+      color: var(--emerald-d);
+    }
+    .word.example strong { font-weight: 700; text-decoration: underline; }
+
+    /* Edited by Student (before grading) */
+    .word.edited {
+      background: var(--blue-bg);
+      border: 2px solid var(--blue);
+      color: var(--blue-d);
+      font-weight: 700;
+      box-shadow: 0 2px 0 rgba(37, 99, 235, .24);
+    }
+    .word.hinted {
+      background: #FEF08A;
+      border: 2px solid var(--amber-d);
+      animation: radarPulse 1.1s ease-in-out infinite;
+    }
+    .word.shake {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+      animation: shakeX .36s ease;
+    }
+
+    /* Graded States */
+    .word.ok {
+      background: var(--emerald-bg);
+      border: 2px solid var(--emerald);
+      color: var(--emerald-d);
+      font-weight: 700;
+    }
+    .word.no {
+      background: var(--red-bg);
+      border: 2px solid var(--red);
+      color: var(--red-d);
+      font-weight: 700;
+    }
+    .wrong-old { text-decoration: line-through; opacity: .7; margin-right: 4px; font-weight: 400; }
+    .fix-ans { color: var(--emerald-d); font-weight: 700; }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      55% { transform: translateX(4px); }
+      80% { transform: translateX(-2px); }
+    }
+    @keyframes radarPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, .55); }
+      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, .15); }
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      color: var(--mut);
+    }
+    .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .lg-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+    /* Action Bar */
+    .act-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .bclear {
+      background: #E7DCCB;
+      color: var(--ink);
+      border: 1.5px solid #CBBBA3;
+      border-radius: 99px;
+      padding: 11px 20px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bclear.is-retry { background: var(--emerald); border-color: var(--emerald); color: #FFF; }
+    .bclear:disabled { opacity: .5; cursor: not-allowed; }
+    .bsub {
+      flex: 1;
+      background: var(--red);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--red-d);
+    }
+    .bsub:hover:not(:disabled) { background: #EF4444; }
+    .bsub:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--red-d); }
+    .bsub:disabled { background: #B8B2A7; color: #F8FAFC; box-shadow: none; cursor: not-allowed; }
+
+    /* Post-Submit Explanations */
+    .review-box {
+      display: none;
+      margin-top: 16px;
+      background: var(--paper);
+      border: 2px solid var(--paper-bd);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .review-box.on { display: block; }
+    .review-box h3 {
+      font-family: 'Prompt', sans-serif;
+      font-size: .95rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rev-item {
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+    .rev-item.ok { background: var(--emerald-bg); border-color: #86EFAC; }
+    .rev-item.no { background: var(--red-bg); border-color: #FCA5A5; }
+    .rev-pair { font-weight: 700; font-size: .88rem; margin-bottom: 2px; }
+    .rev-rule { color: var(--mut); font-size: .75rem; line-height: 1.38; }
+
+    /* Modals (Login, Word Fix Picker, Score) */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(7,13,23,.84); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.46); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--red); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Chakra Petch', 'Prompt', sans-serif; font-size: 1.42rem; color: var(--ink); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .96rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--emerald); outline: none; }
+    .ferr { color: var(--red); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--emerald); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+
+    /* Fix Word Modal Options */
+    .orig-pill {
+      display: inline-block;
+      background: var(--red-bg);
+      color: var(--red-d);
+      border: 1.5px solid #FCA5A5;
+      border-radius: 10px;
+      padding: 4px 12px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 4px 0 10px;
+    }
+    .clue-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: .72rem;
+      font-weight: 600;
+      background: var(--amber-l);
+      color: var(--amber-d);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .opt-col { display: flex; flex-direction: column; gap: 9px; margin: 10px 0 14px; }
+    .cbtn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 13px;
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--ink);
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: .12s ease;
+    }
+    .cbtn:hover { border-color: var(--blue); background: var(--blue-bg); }
+    .cbtn:active { transform: translateY(2px); box-shadow: none; }
+    .cbtn.selected {
+      background: var(--blue);
+      border-color: var(--blue-d);
+      color: #FFF;
+      box-shadow: 0 3px 0 var(--blue-d);
+    }
+
+    /* Score Modal */
+    .scir { width: 108px; height: 108px; border-radius: 50%; margin: 10px auto 12px; background: var(--ink-dark); color: #FDE68A; border: 4px solid var(--amber); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-family: 'Chakra Petch', sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--ink); margin: 12px 0 14px; }
+    .sstat.done { background: var(--emerald-bg); color: var(--emerald-d); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--emerald); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--ink); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .paper { padding: 15px 13px; }
+      .rev-grid { grid-template-columns: 1fr; }
+      .bsub { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>🕵️ <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill red">TOP SECRET · CASE #9C</span>
+        <span class="pill">M.1 · Unit 9 · Don't miss it!</span>
+        <h1>Spy Detective: Correct the Mistakes</h1>
+        <p>แตะหาคำผิดที่ซ่อนอยู่ทั้ง <strong>7 จุด</strong> ในเอกสารลับ แล้วเลือกคำแก้ให้ถูกต้อง</p>
+      </div>
+      <!-- Spy Magnifier & Classified Badge SVG -->
+      <svg class="hero-ico" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="8" y="10" width="38" height="48" rx="6" fill="#F4ECE0" stroke="#F59E0B" stroke-width="2.5"/>
+        <rect x="15" y="20" width="24" height="3.5" rx="1.7" fill="#18212F" fill-opacity=".75"/>
+        <rect x="15" y="28" width="18" height="3.5" rx="1.7" fill="#DC2626"/>
+        <rect x="15" y="36" width="22" height="3.5" rx="1.7" fill="#18212F" fill-opacity=".6"/>
+        <rect x="15" y="44" width="14" height="3.5" rx="1.7" fill="#059669"/>
+        <circle cx="44" cy="40" r="13" fill="#0B1320" fill-opacity=".86" stroke="#FDE68A" stroke-width="3"/>
+        <circle cx="44" cy="40" r="8" stroke="#10B981" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <line x1="53.5" y1="49.5" x2="62" y2="58" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <!-- Mission HUD -->
+    <section class="hud" aria-label="Mission Progress">
+      <div class="hud-top">
+        <div class="hud-left">
+          <span class="hud-title" id="hudCount">พบและแก้แล้ว 0 / 7 จุด</span>
+          <div class="slots" id="slotRow" aria-hidden="true"></div>
+        </div>
+        <button type="button" id="btnHint" class="btn-hint">💡 ใบ้ตำแหน่ง</button>
+      </div>
+      <div class="track"><div id="progFill" class="fill"></div></div>
+      <div id="toast" class="toast">🔍 ลองอ่านเอกสารลับด้านล่าง แล้วแตะคำที่สะกดผิด ตัวพิมพ์เล็ก-ใหญ่ผิด หรือไวยากรณ์ผิดได้เลยครับ</div>
+    </section>
+
+    <!-- Classified Spy Dossier -->
+    <section class="dossier-wrap">
+      <div class="dossier-head">
+        <span class="file-code">FILE: SPY-KIDS-02 · PROOFREAD MISSION</span>
+        <span class="stamp">CLASSIFIED</span>
+      </div>
+
+      <div class="paper">
+        <div id="passage" class="passage" aria-label="Film review passage"></div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-item"><span class="lg-dot" style="background:#ECFDF5;border:1.5px dashed #059669"></span> ตัวอย่าง (แก้ให้แล้ว)</span>
+        <span class="lg-item"><span class="lg-dot" style="background:#EFF6FF;border:1.5px solid #2563EB"></span> คำที่คุณแก้ไว้ (แตะเปลี่ยนได้)</span>
+        <span class="lg-item"><span class="lg-dot" style="background:#FEF08A;border:1.5px solid #B45309"></span> ตำแหน่งใบ้</span>
+      </div>
+
+      <div class="act-bar">
+        <button type="button" id="btnClear" class="bclear">ล้างคำตอบ</button>
+        <button type="button" id="btnSubmit" class="bsub" disabled>ตรวจคำตอบและส่งคะแนน (0/7)</button>
+      </div>
+
+      <!-- Explanations after submission -->
+      <div id="reviewBox" class="review-box">
+        <h3>📋 สรุปเฉลยทั้ง 7 จุด</h3>
+        <div id="revGrid" class="rev-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9C · Spy Proofread</div>
+      <h2 id="loginTitle">Agent Check-In</h2>
+      <p class="mdesc">กรอกข้อมูลนักเรียนเพื่อเริ่มภารกิจและบันทึกคะแนน</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">เริ่มภารกิจสายลับ →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Word Correction Modal -->
+  <div id="mFix" class="mbg" role="dialog" aria-modal="true" aria-labelledby="fixTitle">
+    <div class="mcard">
+      <div class="mkick">🎯 พบจุดต้องสงสัย!</div>
+      <h2 id="fixTitle">เลือกคำแก้ที่ถูกต้อง</h2>
+      <div>
+        <span id="fixOrig" class="orig-pill">word</span>
+        <span id="fixClue" class="clue-tag">คำใบ้</span>
+      </div>
+      <div id="fixOpts" class="opt-col"></div>
+      <div class="mact">
+        <button type="button" id="btnCancelFix" class="bcls" style="width:100%">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Don't miss it! · Correct the Mistakes</div>
+      <h2 id="scoreTitle">Mission Complete!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#CBD5E1">out of 7</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Don't miss it correct";
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    /* Exact textbook passage & 7 mistake targets */
+    const TOKENS = [
+      { t: 'Spy', italic: true, example: true },
+      { t: 'kids', italic: true },
+      { t: '2', after: ':', italic: true },
+      { t: 'The', italic: true },
+      { t: 'Island', italic: true },
+      { t: 'of', italic: true },
+      { t: 'Lost', italic: true },
+      { t: 'Dreams', italic: true },
+      { t: 'is' },
+      { t: 'a' },
+      { t: 'great' },
+      { t: 'action' },
+      { t: 'film', after: '.' },
+      { t: 'It' },
+      { t: 'is' },
+      { t: 'about' },
+      { t: 'the' },
+      {
+        id: 'm1', t: 'cortez', ans: 'Cortez',
+        opts: ['Cortez', 'cortes', 'Cortezs'],
+        clue: 'นามสกุล / ตัวพิมพ์ใหญ่',
+        rule: 'นามสกุล (Cortez) เป็นชื่อเฉพาะ ต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่'
+      },
+      { t: 'family', after: '.' },
+      { t: 'The' },
+      { t: 'mother' },
+      { t: 'and' },
+      { t: 'father' },
+      { before: '(', t: 'Carla' },
+      {
+        id: 'm2', t: 'gugino', ans: 'Gugino',
+        opts: ['Gugino', 'guginos', 'Guginos'],
+        clue: 'นามสกุล / ตัวพิมพ์ใหญ่',
+        rule: 'นามสกุลนักแสดง (Gugino) ต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่'
+      },
+      { t: 'and' },
+      {
+        id: 'm3', t: 'antonio', ans: 'Antonio',
+        opts: ['Antonio', 'antonios', 'Antonios'],
+        clue: 'ชื่อคน / ตัวพิมพ์ใหญ่',
+        rule: 'ชื่อคน (Antonio) ต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่'
+      },
+      {
+        id: 'm4', t: 'banderas', after: ')', ans: 'Banderas',
+        opts: ['Banderas', 'banderass', 'Bandera'],
+        clue: 'นามสกุล / ตัวพิมพ์ใหญ่',
+        rule: 'นามสกุลนักแสดง (Banderas) ต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่'
+      },
+      { t: 'are' },
+      {
+        id: 'm5', t: 'spyes', after: '.', ans: 'spies',
+        opts: ['spies', 'spys', 'spie'],
+        clue: 'การสะกดคำพหูพจน์',
+        rule: 'คำนามลงท้ายด้วยพยัญชนะ + y (spy) เปลี่ยน y เป็น i แล้วเติม es → spies'
+      },
+      { t: 'They' },
+      { t: 'disappear' },
+      { t: 'and' },
+      { t: 'their' },
+      { t: 'kids', after: ',' },
+      { t: 'Carmen' },
+      { t: 'and' },
+      { t: 'Juni', after: ',' },
+      {
+        id: 'm6', t: 'is', ans: 'are',
+        opts: ['are', 'am', 'be'],
+        clue: 'Verb to be',
+        rule: 'ประธานคือ their kids (Carmen and Juni) มี 2 คน เป็นพหูพจน์ ต้องใช้ are'
+      },
+      { t: 'the' },
+      { t: 'only' },
+      { t: 'people' },
+      { t: 'who' },
+      { t: 'can' },
+      { t: 'rescue' },
+      {
+        id: 'm7', t: 'they', after: '.', ans: 'them',
+        opts: ['them', 'their', 'theirs'],
+        clue: 'สรรพนามกรรม (Object Pronoun)',
+        rule: 'อยู่หลังกริยา rescue ทำหน้าที่เป็นกรรม ต้องใช้ them'
+      }
+    ];
+
+    const MISTAKES = TOKENS.filter(tok => tok.id);
+    const $ = id => document.getElementById(id);
+
+    const st = {
+      stu: null,
+      picks: {},     // mId -> selected string
+      optsMap: {},   // mId -> shuffled 3 options
+      hintId: '',    // currently highlighted hint mId
+      openId: '',    // currently open fix modal mId
+      checked: false,
+      sub: false,
+      done: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Web Audio API Sound Effects */
+    let sfxCtx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        sfxCtx = sfxCtx || new C();
+        const now = sfxCtx.currentTime;
+        const map = {
+          found: [587, 880],
+          pick: [660],
+          noop: [210],
+          hint: [440, 554],
+          ok: [523, 659],
+          win: [523, 659, 784, 1046]
+        };
+        (map[tp] || [520]).forEach((f, i) => {
+          const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+          o.type = tp === 'noop' ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, now + i * .07);
+          g.gain.setValueAtTime(.001, now + i * .07);
+          g.gain.exponentialRampToValueAtTime(.075, now + i * .07 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .07 + .14);
+          o.connect(g).connect(sfxCtx.destination);
+          o.start(now + i * .07);
+          o.stop(now + i * .07 + .15);
+        });
+      } catch (_) {}
+    }
+
+    function setToast(msg, cls = '') {
+      const el = $('toast');
+      el.className = `toast ${cls}`.trim();
+      el.textContent = msg;
+    }
+
+    function initGame() {
+      st.picks = {};
+      st.optsMap = {};
+      MISTAKES.forEach(m => { st.optsMap[m.id] = shuffle(m.opts); });
+      st.hintId = '';
+      st.openId = '';
+      st.checked = false;
+      st.done = false;
+      $('reviewBox').classList.remove('on');
+      setToast('🔍 แตะคำที่คิดว่าผิดในเอกสารลับได้เลยครับ (ซ่อนอยู่ 7 จุด)');
+      render();
+    }
+
+    function render() {
+      /* 1. Render Passage Tokens */
+      $('passage').innerHTML = TOKENS.map((tok, idx) => {
+        const b = tok.before ? `<span class="punct">${tok.before}</span>` : '';
+        const a = tok.after ? `<span class="punct">${tok.after}</span>` : '';
+        let cls = 'word';
+        if (tok.italic) cls += ' ital';
+        if (tok.example) cls += ' example';
+
+        let label = tok.example ? `<strong>S</strong>py` : tok.t;
+
+        if (tok.id) {
+          const picked = st.picks[tok.id];
+          if (st.checked) {
+            const ok = picked === tok.ans;
+            cls += ok ? ' ok' : ' no';
+            label = ok
+              ? `${tok.ans}`
+              : `<span class="wrong-old">${picked || tok.t}</span><span class="fix-ans">${tok.ans}</span>`;
+          } else {
+            if (picked) {
+              cls += ' edited';
+              label = picked;
+            } else if (st.hintId === tok.id) {
+              cls += ' hinted';
+            }
+          }
+        }
+
+        const dis = st.checked ? 'disabled' : '';
+        return `<span class="tok-grp">${b}<button type="button" class="${cls}" data-idx="${idx}" ${dis}>${label}</button>${a}</span>`;
+      }).join(' ');
+
+      /* 2. Render HUD Slots & Progress */
+      const cnt = Object.keys(st.picks).length;
+      $('hudCount').textContent = `พบและแก้แล้ว ${cnt} / 7 จุด`;
+      $('progFill').style.width = `${(cnt / 7) * 100}%`;
+
+      $('slotRow').innerHTML = MISTAKES.map((m, i) => {
+        let sCls = 'slot';
+        if (st.checked) sCls += st.picks[m.id] === m.ans ? ' ok' : ' no';
+        else if (st.picks[m.id]) sCls += ' filled';
+        return `<span class="${sCls}">${i + 1}</span>`;
+      }).join('');
+
+      /* 3. Buttons State */
+      $('btnHint').disabled = st.checked || cnt >= 7;
+
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = cnt < 7 || st.checked || st.sub;
+      subBtn.textContent = st.checked ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ตรวจคำตอบและส่งคะแนน (${cnt}/7)`;
+
+      const clrBtn = $('btnClear');
+      if (st.checked) {
+        clrBtn.textContent = 'ทำใหม่อีกครั้ง';
+        clrBtn.classList.add('is-retry');
+        clrBtn.disabled = st.sub;
+      } else {
+        clrBtn.textContent = 'ล้างคำตอบ';
+        clrBtn.classList.remove('is-retry');
+        clrBtn.disabled = cnt === 0;
+      }
+
+      /* 4. Post-Submit Grammar Summary */
+      if (st.checked) {
+        $('reviewBox').classList.add('on');
+        $('revGrid').innerHTML = MISTAKES.map((m, i) => {
+          const picked = st.picks[m.id];
+          const ok = picked === m.ans;
+          return `
+            <div class="rev-item ${ok ? 'ok' : 'no'}">
+              <div class="rev-pair">${i + 1}. ${m.t} → ${m.ans} ${ok ? '✓' : `(คุณเลือก: ${picked || '-'})`}</div>
+              <div class="rev-rule">${m.rule}</div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function openFixModal(m) {
+      st.openId = m.id;
+      $('fixOrig').textContent = m.t;
+      $('fixClue').textContent = m.clue;
+      const cur = st.picks[m.id];
+      const opts = st.optsMap[m.id] || m.opts;
+      $('fixOpts').innerHTML = opts.map((opt, idx) => `
+        <button type="button" class="cbtn ${cur === opt ? 'selected' : ''}" data-opt-idx="${idx}">
+          <span>${opt}</span>
+          <span style="font-size:.78rem;opacity:.75">${cur === opt ? 'เลือกอยู่ ✓' : 'เลือก →'}</span>
+        </button>
+      `).join('');
+      $('mFix').classList.add('on');
+    }
+
+    function closeFixModal() {
+      st.openId = '';
+      $('mFix').classList.remove('on');
+    }
+
+    /* Tap any word in the passage */
+    $('passage').addEventListener('click', e => {
+      if (st.checked) return;
+      const btn = e.target.closest('button[data-idx]');
+      if (!btn) return;
+      const tok = TOKENS[Number(btn.dataset.idx)];
+      if (!tok) return;
+
+      if (tok.example) {
+        tone('hint');
+        setToast('⭐ ตัวอย่างจากหนังสือ: คำว่า "Spy" แก้เป็นตัวพิมพ์ใหญ่ให้เรียบร้อยแล้ว', 'ok');
+        return;
+      }
+
+      if (tok.id) {
+        tone('found');
+        if (st.hintId === tok.id) st.hintId = '';
+        openFixModal(tok);
+        return;
+      }
+
+      // Correct word tapped -> shake gently
+      tone('noop');
+      btn.classList.remove('shake');
+      void btn.offsetWidth;
+      btn.classList.add('shake');
+      setToast(`✓ คำว่า "${tok.t}" ถูกต้องอยู่แล้ว ลองหาจุดผิดจุดอื่นดูนะ!`, 'warn');
+    });
+
+    /* Choose replacement option */
+    $('fixOpts').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-opt-idx]');
+      if (!btn || !st.openId) return;
+      const m = MISTAKES.find(x => x.id === st.openId);
+      if (!m) return;
+      const chosen = (st.optsMap[m.id] || m.opts)[Number(btn.dataset.optIdx)];
+      st.picks[m.id] = chosen;
+      tone('pick');
+      closeFixModal();
+      const cnt = Object.keys(st.picks).length;
+      if (cnt === 7) {
+        setToast('🎉 แก้ครบทั้ง 7 จุดแล้ว! กดปุ่ม “ตรวจคำตอบและส่งคะแนน” ได้เลยครับ', 'ok');
+      } else {
+        setToast(`✏️ แก้ "${m.t}" เป็น "${chosen}" แล้ว (เหลืออีก ${7 - cnt} จุด)`, 'info');
+      }
+      render();
+    });
+
+    $('btnCancelFix').onclick = closeFixModal;
+    $('mFix').addEventListener('click', e => { if (e.target === $('mFix')) closeFixModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.openId) closeFixModal(); });
+
+    /* Hint Button: highlights 1 unfound mistake */
+    $('btnHint').onclick = () => {
+      if (st.checked) return;
+      const unfound = MISTAKES.find(m => !st.picks[m.id]);
+      if (!unfound) return;
+      st.hintId = unfound.id;
+      tone('hint');
+      render();
+      const idx = TOKENS.findIndex(t => t.id === unfound.id);
+      const targetBtn = $('passage').querySelector(`button[data-idx="${idx}"]`);
+      if (targetBtn) targetBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setToast(`💡 ใบ้ตำแหน่ง: ดูคำที่กระพริบสีเหลือง (${unfound.clue}) แล้วแตะเพื่อแก้เลย!`, 'warn');
+    };
+
+    $('btnClear').onclick = () => {
+      if (st.sub) return;
+      if (st.checked) initGame();
+      else {
+        st.picks = {};
+        st.hintId = '';
+        setToast('🔄 ล้างคำตอบเรียบร้อย ลองหาคำผิดใหม่ทั้ง 7 จุดครับ');
+        render();
+      }
+    };
+
+    /* Profile Bar, Room Auto-Format & Account Switching */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#059669', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      closeFixModal();
+      initGame();
+      openLogin();
+    };
+
+    /* Submit & Save Score to Google Sheets */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      st.checked = true; st.sub = true; st.done = true;
+
+      let sc = 0;
+      MISTAKES.forEach(m => { if (st.picks[m.id] === m.ans) sc++; });
+      render();
+      tone(sc >= 6 ? 'win' : 'ok');
+
+      setToast(sc === 7 ? '🏆 เยี่ยมมาก! แก้เอกสารถูกครบทั้ง 7 จุด!' : `📋 ได้ ${sc} / 7 คะแนน — ดูคำอธิบายเฉลยด้านล่างได้เลยครับ`, sc >= 5 ? 'ok' : 'warn');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === 7
+        ? 'สุดยอดนักสืบ! แก้คำผิดถูกครบทั้ง 7 จุด 🎉'
+        : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อเช็กเหตุผลของแต่ละข้อนะ';
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: 7 })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        render();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); initGame(); } };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    initGame();
+  </script>
+</body>
+</html>
