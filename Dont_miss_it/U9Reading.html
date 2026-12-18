@@ -353,14 +353,13 @@
       line-height: 1.45;
     }
 
-    /* Evidence Spans A–E (distinct from question numbers 1–5) */
+    /* Evidence Spans A–E (Read-only display; highlights automatically when picked on Q3/Q5) */
     .ev {
-      cursor: pointer;
-      border-bottom: 2.5px solid var(--brass);
-      background: rgba(245, 158, 11, .11);
+      border-bottom: 2px dashed rgba(217, 119, 6, .55);
+      background: transparent;
       border-radius: 5px;
       padding: 1px 4px;
-      transition: background .16s ease, box-shadow .16s ease, border-color .16s ease;
+      transition: background .2s ease, box-shadow .2s ease, border-color .2s ease;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
     }
@@ -369,51 +368,42 @@
       padding: 8px 10px;
       border-radius: 9px;
       text-align: left;
+      background: rgba(245, 158, 11, .07);
     }
     .ev-lead { white-space: nowrap; }
-    .ev:hover { background: rgba(245, 158, 11, .24); }
-    .ev.ev-used {
-      background: rgba(15, 118, 110, .12);
-      border-bottom-color: var(--teal);
+
+    /* Highlighted when student selects A–E on Q3 or Q5 */
+    .ev.ev-picked {
+      background: #FEF08A;
+      border-bottom: 2.5px solid var(--brass-d);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, .35);
     }
-    .ev.ev-active-pick {
-      background: rgba(245, 158, 11, .34);
-      border-bottom-color: var(--brass-d);
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, .36);
-      animation: glowPulse 1.5s ease-in-out infinite;
+    .ev.ev-picked.ev-flash {
+      animation: evPop .55s ease;
     }
-    .ev.ev-ok { background: #DCFCE7; border-bottom-color: var(--ok); }
-    .ev.ev-no { background: #FEE2E2; border-bottom-color: var(--err); }
-    @keyframes glowPulse {
-      0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, .28); }
-      50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, .52); }
+    .ev.ev-ok { background: #DCFCE7; border-bottom: 2.5px solid var(--ok); box-shadow: none; }
+    .ev.ev-no { background: #FEE2E2; border-bottom: 2.5px solid var(--err); box-shadow: none; }
+
+    @keyframes evPop {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, .75); }
+      60% { box-shadow: 0 0 0 7px rgba(245, 158, 11, .28); }
+      100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, .35); }
     }
 
-    /* Linked underline for Q3's extra phrase ("Newt Scamander") */
+    /* Linked phrase ("Newt Scamander") synced with D / Q3 */
     .ev-link {
-      cursor: pointer;
       border-radius: 4px;
-      padding: 1px 2px;
-      margin-right: 3px;
-      transition: background .16s ease, border-color .16s ease;
+      padding: 1px 3px;
+      margin-right: 2px;
       border-bottom: 2px solid transparent;
+      transition: background .2s ease, border-color .2s ease;
     }
-    .ev-link.ev-link-used {
-      background: rgba(15, 118, 110, .12);
-      border-bottom-color: var(--teal);
+    .ev-link.ev-link-picked {
+      background: #FEF08A;
+      border-bottom: 2.5px solid var(--brass-d);
     }
-    .ev-link.ev-link-active {
-      background: rgba(245, 158, 11, .34);
-      border-bottom-color: var(--brass-d);
-    }
-    .ev-link.ev-link-ok {
-      background: #DCFCE7;
-      border-bottom: 2.5px solid var(--ok);
-    }
-    .ev-link.ev-link-no {
-      background: #FEE2E2;
-      border-bottom: 2.5px solid var(--err);
-    }
+    .ev-link.ev-link-ok { background: #DCFCE7; border-bottom: 2.5px solid var(--ok); }
+    .ev-link.ev-link-no { background: #FEE2E2; border-bottom: 2.5px solid var(--err); }
 
     .ev-num {
       display: inline-block;
@@ -434,8 +424,7 @@
       position: relative;
       top: -1px;
     }
-    .ev.ev-used .ev-num { background: var(--teal); color: #FFF; border-color: var(--teal-d); }
-    .ev.ev-active-pick .ev-num { background: var(--brass-d); color: #FDE68A; border-color: var(--brass-m); }
+    .ev.ev-picked .ev-num { background: var(--teal); color: #FFF; border-color: var(--teal-d); }
     .ev.ev-ok .ev-num { background: var(--ok); color: #FFF; border-color: #166534; }
     .ev.ev-no .ev-num { background: var(--err); color: #FFF; border-color: #991B1B; }
 
@@ -447,8 +436,8 @@
       padding: 1px 7px;
       margin-left: 5px;
       border-radius: 99px;
-      background: #0F172A;
-      color: var(--brass-l);
+      background: var(--teal-d);
+      color: #FFF;
       vertical-align: middle;
       line-height: 1.4;
     }
@@ -496,17 +485,10 @@
       border: 2px solid #DDD0B5;
       border-radius: 14px;
       padding: 10px 12px;
-      transition: border-color .15s ease, box-shadow .15s ease;
+      transition: border-color .15s ease;
     }
-    .q-card.is-match { cursor: pointer; }
-    .q-card.is-match:hover { border-color: var(--brass); }
-    .q-card.is-match.active {
-      border-color: var(--brass-m);
-      background: #FFFBEB;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, .24);
-    }
-    .q-card.ok { border-color: var(--ok); background: var(--ok-bg); cursor: default; }
-    .q-card.no { border-color: var(--err); background: var(--err-bg); cursor: default; }
+    .q-card.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .q-card.no { border-color: var(--err); background: var(--err-bg); }
 
     .q-head {
       display: flex;
@@ -604,7 +586,7 @@
     }
     .nbtn:hover:not(:disabled) { border-color: var(--brass); transform: translateY(-1px); }
     .nbtn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
-    .nbtn.used-other { opacity: .4; background: #EFE7D6; border-color: #C9B998; box-shadow: none; }
+    .nbtn.used-other { opacity: .42; background: #EFE7D6; border-color: #C9B998; box-shadow: none; }
     .nbtn.picked {
       background: var(--teal);
       border-color: var(--teal-d);
@@ -713,7 +695,7 @@
         <span class="pill">M.1 · Unit 9C · Don't miss it!</span>
         <span class="pill">📖 Reading &amp; Listening · Hybrid A–E</span>
         <h1>Film Review Reading</h1>
-        <p>ข้อ 1, 2, 4 เลือก 4 ตัวเลือก · ข้อ 3 และ 5 จับคู่จุด <strong>A–E</strong> ที่ขีดเส้นใต้ในบทอ่าน</p>
+        <p>ข้อ 1, 2, 4 เลือก 4 ตัวเลือก · ข้อ 3 และ 5 กดปุ่ม <strong>A–E</strong> ด้านขวาเพื่อเลือกประโยคในบทอ่าน</p>
       </div>
       <!-- Antique Brass Magic Suitcase Emblem -->
       <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -756,7 +738,7 @@
     </section>
 
     <div class="layout">
-      <!-- LEFT: Vertical 2:3 Poster + Parchment Review Text with A–E Evidence -->
+      <!-- LEFT: Vertical 2:3 Poster + Parchment Review Text (Read-only, auto-highlights on Q3/Q5 pick) -->
       <section class="review-shell" id="readingCard">
         <div class="review-inner-frame">
           <div class="poster-wrap">
@@ -777,7 +759,7 @@
 
             <div class="review-meta">
               <span class="now-showing">Now Showing · 1926</span>
-              <div class="ev" data-ev="A" role="button" tabindex="0">
+              <div class="ev" data-ev="A">
                 <div class="rv-head-row">
                   <span class="ev-num">A</span>
                   <span class="rv-byline">by Adam Walker</span>
@@ -786,7 +768,7 @@
                 <span class="rv-title"><em>Fantastic Beasts and Where to Find Them</em></span>
               </div>
               <div class="scan-tip">
-                💡 สำหรับ <strong>ข้อ 3 และ 5</strong> แตะกรอบคำถามด้านขวา แล้วกดปุ่ม <strong>A–E</strong> <em>หรือ</em> แตะข้อความขีดเส้นใต้ในบทอ่านเพื่อจับคู่ได้เลยครับ
+                💡 สำหรับ <strong>ข้อ 3 และ 5</strong> กดปุ่ม <strong>A–E</strong> ในแบบฝึกหัดด้านขวา ประโยคที่ตรงกับอักษรนั้นในบทอ่านจะไฮไลต์ให้เห็นทันที
               </div>
             </div>
           </div>
@@ -794,11 +776,11 @@
           <p class="rv-body">
             The year is 1926, and
             <span class="ev-link" data-ev-link="D">Newt Scamander</span>
-            <span class="ev" data-ev="B" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">B</span>(Eddie</span> Redmayne)<span class="ev-qtag" data-qtag="B" hidden></span></span>
+            <span class="ev" data-ev="B"><span class="ev-lead"><span class="ev-num">B</span>(Eddie</span> Redmayne)<span class="ev-qtag" data-qtag="B" hidden></span></span>
             has just finished a worldwide trip to find and record amazing
-            <span class="ev" data-ev="C" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">C</span>magical</span> creatures.<span class="ev-qtag" data-qtag="C" hidden></span></span>
-            <span class="ev" data-ev="D" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">D</span>Arriving</span> in New York for a quick stopover, he might have come and gone without anything happening, were it not for a No-Maj (American for Muggle) named Jacob, a lost magical case, and the escape of some of Newt's fantastic beasts, which could mean trouble for both the wizarding and No-Maj worlds.<span class="ev-qtag" data-qtag="D" hidden></span></span>
-            <span class="ev" data-ev="E" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">E</span>The</span> special effects are great and the film is very exciting. It's a great film for the whole family.<span class="ev-qtag" data-qtag="E" hidden></span></span>
+            <span class="ev" data-ev="C"><span class="ev-lead"><span class="ev-num">C</span>magical</span> creatures.<span class="ev-qtag" data-qtag="C" hidden></span></span>
+            <span class="ev" data-ev="D"><span class="ev-lead"><span class="ev-num">D</span>Arriving</span> in New York for a quick stopover, he might have come and gone without anything happening, were it not for a No-Maj (American for Muggle) named Jacob, a lost magical case, and the escape of some of Newt's fantastic beasts, which could mean trouble for both the wizarding and No-Maj worlds.<span class="ev-qtag" data-qtag="D" hidden></span></span>
+            <span class="ev" data-ev="E"><span class="ev-lead"><span class="ev-num">E</span>The</span> special effects are great and the film is very exciting. It's a great film for the whole family.<span class="ev-qtag" data-qtag="E" hidden></span></span>
             Don't miss it!
           </p>
         </div>
@@ -870,7 +852,7 @@
       "Arriving in New York for a quick stopover, he might have come and gone without anything happening, were it not for a No-Maj (American for Muggle) named Jacob, a lost magical case, and the escape of some of Newt's fantastic beasts, which could mean trouble for both the wizarding and No-Maj worlds. " +
       "The special effects are great and the film is very exciting. It's a great film for the whole family. Don't miss it!";
 
-    /* Fixed textbook order 1–5 (Evidence A–E never collides with question numbers 1–5) */
+    /* Fixed textbook order 1–5 (Q1, Q2, Q4 = MCQ | Q3, Q5 = Match A–E) */
     const BASE_QUESTIONS = [
       {
         id: 'q1', num: 1, type: 'mcq', ev: 'A',
@@ -915,9 +897,9 @@
 
     const st = {
       stu: null,
-      mcqOptions: {}, // qId -> shuffled 4 options (questions stay fixed 1–5)
-      activeMatch: 'q3',
-      picks: {},      // mcq: option string | match: evidence letter A–E
+      mcqOptions: {},
+      picks: {},       // mcq: option string | match: evidence letter A–E
+      lastPickedEv: '',
       checked: false,
       sub: false,
       done: false
@@ -1207,6 +1189,7 @@
 
     /* ============================================================
        HYBRID QUIZ ENGINE (Q1, Q2, Q4 = MCQ | Q3, Q5 = Match A–E)
+       Selection happens ONLY in the right exercise panel.
        ============================================================ */
     const isCorrect = q => (q.type === 'mcq' ? st.picks[q.id] === q.ans : st.picks[q.id] === q.ev);
 
@@ -1215,8 +1198,8 @@
       BASE_QUESTIONS.forEach(q => {
         if (q.type === 'mcq') st.mcqOptions[q.id] = shuffle(q.options);
       });
-      st.activeMatch = 'q3';
       st.picks = {};
+      st.lastPickedEv = '';
       st.checked = false;
       st.done = false;
       render();
@@ -1227,18 +1210,16 @@
 
       if (st.picks[qId] === evLetter) {
         delete st.picks[qId];
-        st.activeMatch = qId;
+        st.lastPickedEv = '';
         tone('tap');
         render();
         return;
       }
-      // Keep 1-to-1 matching only between match questions (Q3 & Q5)
+      // Keep 1-to-1 matching between Q3 and Q5
       MATCH_IDS.forEach(id => { if (st.picks[id] === evLetter) delete st.picks[id]; });
       st.picks[qId] = evLetter;
+      st.lastPickedEv = evLetter;
       tone('tap');
-
-      const otherUnanswered = MATCH_IDS.find(id => id !== qId && !st.picks[id]);
-      st.activeMatch = otherUnanswered || qId;
       render();
     }
 
@@ -1247,24 +1228,24 @@
       const opt = (st.mcqOptions[qId] || [])[optIdx];
       if (!opt) return;
       st.picks[qId] = opt;
+      st.lastPickedEv = '';
       tone('tap');
       render();
     }
 
     function render() {
-      // Map evidence letter A–E -> assigned match question (only Q3/Q5 before submit)
+      // Map evidence letter A–E -> assigned match question (Q3/Q5)
       const matchOwner = {};
       MATCH_IDS.forEach(id => {
         const picked = st.picks[id];
         if (picked) matchOwner[picked] = BASE_QUESTIONS.find(q => q.id === id);
       });
-      const activeMatchPick = st.picks[st.activeMatch];
 
-      /* 1. Update Reading Passage Underlines A–E */
+      /* 1. Highlight Passage Sentences A–E based on Q3/Q5 selections (or final answers) */
       document.querySelectorAll('.ev[data-ev]').forEach(el => {
         const evLt = el.dataset.ev;
         const qtag = el.querySelector('[data-qtag]');
-        el.classList.remove('ev-used', 'ev-active-pick', 'ev-ok', 'ev-no');
+        el.classList.remove('ev-picked', 'ev-flash', 'ev-ok', 'ev-no');
 
         if (st.checked) {
           const trueQ = BASE_QUESTIONS.find(q => q.ev === evLt);
@@ -1272,22 +1253,26 @@
           el.classList.add(ok ? 'ev-ok' : 'ev-no');
           if (qtag && trueQ) { qtag.hidden = false; qtag.textContent = `ข้อ ${trueQ.num}`; }
         } else if (matchOwner[evLt]) {
-          el.classList.add(activeMatchPick === evLt ? 'ev-active-pick' : 'ev-used');
+          el.classList.add('ev-picked');
+          if (st.lastPickedEv === evLt) {
+            void el.offsetWidth;
+            el.classList.add('ev-flash');
+          }
           if (qtag) { qtag.hidden = false; qtag.textContent = `ข้อ ${matchOwner[evLt].num}`; }
         } else {
           if (qtag) qtag.hidden = true;
         }
       });
 
-      /* 1b. Update Linked Phrase Underline ("Newt Scamander" synced with D / Q3) */
+      /* 1b. Linked Phrase ("Newt Scamander") synced with D */
       document.querySelectorAll('.ev-link[data-ev-link]').forEach(el => {
         const evLt = el.dataset.evLink;
-        el.classList.remove('ev-link-used', 'ev-link-active', 'ev-link-ok', 'ev-link-no');
+        el.classList.remove('ev-link-picked', 'ev-link-ok', 'ev-link-no');
         if (st.checked) {
           const trueQ = BASE_QUESTIONS.find(q => q.ev === evLt);
           if (trueQ) el.classList.add(isCorrect(trueQ) ? 'ev-link-ok' : 'ev-link-no');
         } else if (matchOwner[evLt]) {
-          el.classList.add(activeMatchPick === evLt ? 'ev-link-active' : 'ev-link-used');
+          el.classList.add('ev-link-picked');
         }
       });
 
@@ -1297,9 +1282,8 @@
         const ok = st.checked && isCorrect(q);
         const no = st.checked && !isCorrect(q);
         const isMatch = q.type === 'match';
-        const isActive = isMatch && !st.checked && st.activeMatch === q.id;
-        const cls = `q-card ${isMatch ? 'is-match' : ''} ${isActive ? 'active' : ''} ${ok ? 'ok' : ''} ${no ? 'no' : ''}`;
-        const modeTxt = isMatch ? 'จับคู่ A–E' : 'เลือก 1 ข้อ';
+        const cls = `q-card ${isMatch ? 'is-match' : ''} ${ok ? 'ok' : ''} ${no ? 'no' : ''}`;
+        const modeTxt = isMatch ? 'เลือกจุด A–E' : 'เลือก 1 ข้อ';
 
         let bodyHtml = '';
         if (q.type === 'mcq') {
@@ -1316,7 +1300,7 @@
               return `<button type="button" class="${bCls}" data-qid="${q.id}" data-oidx="${idx}" ${st.checked ? 'disabled' : ''}>${opt}</button>`;
             }).join('') + `</div>`;
         } else {
-          bodyHtml = `<div class="num-row" role="group" aria-label="Match evidence A to E">` +
+          bodyHtml = `<div class="num-row" role="group" aria-label="Choose passage letter A to E">` +
             LETTERS.map(lt => {
               const usedOther = matchOwner[lt] && matchOwner[lt].id !== q.id;
               let bCls = 'nbtn';
@@ -1342,7 +1326,7 @@
         }
 
         return `
-          <article class="${cls}" ${isMatch ? `data-match-card="${q.id}"` : ''}>
+          <article class="${cls}">
             <div class="q-head">
               <span class="q-badge">${q.num}</span>
               <div class="q-text">
@@ -1377,6 +1361,7 @@
       }
     }
 
+    /* Exercise Panel Clicks ONLY (Reading passage is strictly non-clickable) */
     $('qList').addEventListener('click', e => {
       if (st.checked) return;
       const optBtn = e.target.closest('[data-oidx]');
@@ -1387,32 +1372,13 @@
       const ltBtn = e.target.closest('[data-letter]');
       if (ltBtn) {
         assignMatch(ltBtn.dataset.qid, ltBtn.dataset.letter);
-        return;
       }
-      const matchCard = e.target.closest('[data-match-card]');
-      if (matchCard) {
-        st.activeMatch = matchCard.dataset.matchCard;
-        render();
-      }
-    });
-
-    $('readingCard').addEventListener('click', e => {
-      const evEl = e.target.closest('[data-ev], [data-ev-link]');
-      if (!evEl || st.checked) return;
-      assignMatch(st.activeMatch, evEl.dataset.ev || evEl.dataset.evLink);
-    });
-    $('readingCard').addEventListener('keydown', e => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const evEl = e.target.closest('.ev[data-ev]');
-      if (!evEl || st.checked) return;
-      e.preventDefault();
-      assignMatch(st.activeMatch, evEl.dataset.ev);
     });
 
     $('btnClear').onclick = () => {
       if (st.sub) return;
       if (st.checked) initGame();
-      else { st.picks = {}; st.activeMatch = 'q3'; render(); }
+      else { st.picks = {}; st.lastPickedEv = ''; render(); }
     };
 
     /* Profile Bar, Room Auto-Format & Account Switching */
