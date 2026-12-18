@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vocabulary: Types of Films — M.1 Unit 9C</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #12090B;
+      --card: #1C1215;
+      --bd: #3A2228;
+      --velvet: #7F1D1D;
+      --crimson: #991B1B;
+      --gold: #D97706;
+      --gold-l: #FDE68A;
+      --cream: #FFFBEB;
+      --text: #FBF7F5;
+      --mut: #9B888D;
+      --ok: #15803D;
+      --ok-bg: #14532D;
+      --ok-bd: #4ADE80;
+      --err: #DC2626;
+      --err-bg: #7F1D1D;
+      --err-bd: #F87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, #3B0E12 0%, transparent 45%),
+        radial-gradient(circle at 88% 10%, #28102B 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: #0B0507; color: #FFF; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 2.5px solid var(--gold); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--gold-l); }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--crimson); border-color: var(--crimson); }
+
+    /* Shell & Hero */
+    .shell { max-width: 1120px; margin: 16px auto 44px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #2B080C 0%, #1A0507 65%, #0B0203 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px rgba(0,0,0,.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1.5px solid #52181C;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4.5px;
+      background: linear-gradient(90deg, var(--gold), #FFF, var(--crimson), var(--gold));
+    }
+    .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.12); padding: 3px 11px; border-radius: 99px; color: var(--gold-l); margin-right: 6px; margin-bottom: 4px; }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.4rem, 4vw, 2.1rem); line-height: 1.2; }
+    .hero p { font-size: .92rem; color: #E5D5D8; margin-top: 3px; }
+    .hero-ico { width: 64px; height: 64px; flex-shrink: 0; }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Left Poster Section */
+    .p-card {
+      background: var(--card);
+      border: 1.5px solid var(--bd);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.35);
+    }
+    .poster-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0,0,0,.5);
+    }
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .poster-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--gold-l);
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.15rem;
+      text-align: center;
+      padding: 16px;
+    }
+    .poster-box.no-img img { display: none; }
+    .poster-box.no-img .poster-fallback { display: flex; }
+
+    .poster-lbl {
+      margin-top: 10px;
+      background: #251316;
+      border: 1px dashed #5A2E35;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      color: #D9C3C6;
+      text-align: center;
+    }
+
+    /* Right Quiz Section */
+    .quiz-card {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+    }
+
+    /* Word Bank (Top) */
+    .bank-box {
+      background: #221215;
+      border: 1.5px solid #45242A;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .bank-head {
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--gold-l);
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: .02em;
+    }
+    .bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .wchip {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: .94rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 99px;
+      border: 1.5px solid #63242A;
+      background: #2D1418;
+      color: #FFF;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1A080A;
+      transition: .12s ease;
+      user-select: none;
+    }
+    .wchip:hover:not(:disabled) { border-color: var(--gold); background: #471920; }
+    .wchip.is-sel {
+      background: var(--gold);
+      border-color: #FBBF24;
+      color: #12090B;
+      box-shadow: 0 3px 0 #92400E, 0 0 0 4px rgba(217, 119, 6, .35);
+      transform: translateY(-1px);
+    }
+    .wchip.is-used {
+      opacity: 0.32;
+      background: #1C0F11;
+      border-color: #351C20;
+      color: #725D61;
+      box-shadow: none;
+    }
+    .wchip.is-used.is-sel {
+      opacity: 1;
+      background: var(--gold);
+      border-color: #FBBF24;
+      color: #12090B;
+    }
+    .wchip:disabled { cursor: default; }
+
+    /* Progress & Items */
+    .prog-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--gold-l);
+      margin-bottom: 12px;
+    }
+    .track { flex: 1; height: 8px; background: #281518; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #FBBF24, var(--crimson)); transition: width .22s ease; }
+
+    .items-list { display: flex; flex-direction: column; gap: 8px; }
+    .item-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      background: #231518;
+      border: 1.5px solid #412429;
+      border-radius: 14px;
+      padding: 8px 10px;
+      transition: .14s ease;
+      position: relative;
+    }
+    .item-row.active-slot {
+      border-color: var(--gold);
+      background: #2E191D;
+      box-shadow: inset 0 0 0 1px rgba(217, 119, 6, .3);
+    }
+    .item-row.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .item-row.no { background: var(--err-bg); border-color: var(--err-bd); }
+
+    .num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #3B1C21;
+      color: var(--gold-l);
+      font-family: 'Fredoka', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .item-row.ok .num { background: var(--ok); color: #FFF; }
+    .item-row.no .num { background: var(--err); color: #FFF; }
+
+    /* Audio Controls per Clip */
+    .audio-unit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-play {
+      background: var(--crimson);
+      color: #FFF;
+      border: none;
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      font-size: .95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 #5B1012;
+      flex-shrink: 0;
+      transition: .12s;
+    }
+    .btn-play:active { transform: translateY(2px); box-shadow: none; }
+    .btn-play.playing { background: var(--gold); box-shadow: 0 3px 0 #92400E; }
+
+    .wave-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+    .clip-title { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: .84rem; font-weight: 600; color: #E5D5D8; display: flex; align-items: center; gap: 6px; }
+    .item-row.active-slot .clip-title { color: var(--gold-l); }
+    .wave-line { height: 3px; background: #3D2226; border-radius: 2px; position: relative; overflow: hidden; }
+    .wave-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: var(--gold); }
+
+    /* Slot Target */
+    .slot {
+      min-width: 122px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px dashed #6E3B44;
+      background: #180B0D;
+      color: #9B888D;
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0 10px;
+      transition: .14s;
+    }
+    .slot:hover:not(:disabled) { border-color: var(--gold); }
+    .slot.filled {
+      border-style: solid;
+      border-color: var(--gold);
+      background: #2E1812;
+      color: var(--gold-l);
+      box-shadow: 0 2px 0 #5E2F00;
+    }
+    .item-row.ok .slot { border-color: var(--ok); background: #064E3B; color: #86EFAC; box-shadow: none; }
+    .item-row.no .slot { border-color: var(--err); background: #450A0A; color: #FCA5A5; box-shadow: none; }
+    .slot:disabled { cursor: default; }
+
+    .fb-text {
+      display: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      grid-column: 2 / 4;
+      margin-top: 3px;
+    }
+    .item-row.ok .fb-text { display: block; color: #4ADE80; }
+    .item-row.no .fb-text { display: block; color: #FCA5A5; }
+
+    /* Actions */
+    .act-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--bd);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bclear {
+      background: #2D181C;
+      color: #E5D5D8;
+      border: 1.5px solid #5A2E35;
+      border-radius: 99px;
+      padding: 10px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bclear.is-retry { background: var(--crimson); border-color: var(--crimson); color: #FFF; }
+    .bclear:disabled { opacity: .45; cursor: not-allowed; }
+    .bsub {
+      flex: 1;
+      background: var(--gold);
+      color: #12090B;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #92400E;
+      transition: .12s;
+    }
+    .bsub:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #92400E; }
+    .bsub:disabled { background: #332023; color: #725B5F; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(10,5,6,.82); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #1C1215; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; border: 1.5px solid var(--bd); box-shadow: 0 24px 50px rgba(0,0,0,.6); color: #FFF; }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--gold); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.5rem; color: #FFF; margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: #D9C3C6; margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; color: var(--gold-l); }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #412429; background: #261619; color: #FFF; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--gold); outline: none; }
+    .ferr { color: #F87171; font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--crimson); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 106px; height: 106px; border-radius: 50%; margin: 10px auto 12px; background: #0B0507; color: var(--gold-l); border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #231416; color: #FFF; margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: #4ADE80; }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--gold); color: #12090B; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #332023 !important; color: #725B5F !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #2D181C; color: #E5D5D8; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .wchip { padding: 7px 13px; font-size: .86rem; }
+      .slot { min-width: 95px; height: 35px; font-size: .8rem; }
+      .bsub { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9C · Don't miss it!</span>
+        <span class="pill">🎬 Vocabulary · Types of Films</span>
+        <h1>Types of Films</h1>
+        <p>Listen to the music and look at the poster. Which type of film is it? · 8 Points</p>
+      </div>
+      <!-- Cinema Projector & Film Reel SVG -->
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="21" cy="20" r="11" fill="#7F1D1D" stroke="#D97706" stroke-width="2.5"/>
+        <circle cx="21" cy="20" r="4" fill="#D97706"/>
+        <circle cx="43" cy="20" r="11" fill="#7F1D1D" stroke="#D97706" stroke-width="2.5"/>
+        <circle cx="43" cy="20" r="4" fill="#D97706"/>
+        <rect x="14" y="32" width="36" height="20" rx="4" fill="#251316" stroke="#D97706" stroke-width="2"/>
+        <polygon points="50,38 58,34 58,50 50,46" fill="#D97706"/>
+        <path d="M18 52 L12 61 M46 52 L52 61" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <div class="layout">
+      <!-- LEFT: Collage Poster -->
+      <section class="p-card">
+        <div id="posterBox" class="poster-box">
+          <img src="film_collage.jpg" alt="Types of films poster collage" onerror="this.parentElement.classList.add('no-img')" />
+          <div class="poster-fallback">
+            <span>🎬 Types of Films</span>
+            <span style="font-family:Prompt,sans-serif;font-size:.82rem;color:var(--gold-l)">ไม่พบไฟล์ film_collage.jpg</span>
+          </div>
+        </div>
+        <div class="poster-lbl">
+          🎞️ <strong>8 Film Genres:</strong> horror • action • fantasy • romance • adventure • science fiction • comedy • animated
+        </div>
+      </section>
+
+      <!-- RIGHT: Audio & Genre Matching Grid -->
+      <section class="quiz-card">
+        <div class="bank-box">
+          <div class="bank-head" id="bankHint">แตะเลือกประเภทหนัง แล้วแตะช่องด้านล่าง (แตะช่องเพื่อเอาคำออกได้)</div>
+          <div id="wordBank" class="bank" role="group" aria-label="Film genres word bank"></div>
+        </div>
+
+        <div class="prog-row">
+          <span id="progTxt">ตอบแล้ว 0 / 8 ข้อ</span>
+          <div class="track"><div id="progFill" class="fill"></div></div>
+        </div>
+
+        <div id="itemsList" class="items-list"></div>
+
+        <div class="act-bar">
+          <button type="button" id="btnClear" class="bclear">ล้างคำตอบ</button>
+          <button type="button" id="btnSubmit" class="bsub" disabled>ตรวจคำตอบและส่งคะแนน (0/8)</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Audio Player Elements Pool -->
+  <audio id="audioEl" preload="auto"></audio>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9C · Types of Films</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to start listening and save your score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Practice →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Don't miss it! · Types of Films</div>
+      <h2 id="scoreTitle">Well Done!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:var(--gold-l)">out of 8</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Don't miss it type of film";
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    const GENRES = [
+      'horror', 'action', 'fantasy', 'romance',
+      'adventure', 'science fiction', 'comedy', 'animated'
+    ];
+
+    /* 8 items matching the 8 audio clips & genres */
+    const ITEMS = [
+      { id: 1, label: 'Clip 1', file: 'horror.mp3',          fallback: 'horror.mp3',          ans: 'horror',          th: 'หนังระทึกขวัญ / สยองขวัญ 👻' },
+      { id: 2, label: 'Clip 2', file: 'action.mp3',          fallback: 'action.mp3',          ans: 'action',          th: 'ภาพ
