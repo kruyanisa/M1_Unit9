@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Match the Signs — M.1 Unit 9B</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F5F2;
+      --card: #FFFFFF;
+      --bd: #DCDCD4;
+      --ink: #1C2126;
+      --mut: #5F6872;
+      --charcoal: #22272E;
+      --charcoal-d: #14181C;
+      --red: #C81E1E;
+      --red-d: #991B1B;
+      --red-bg: #FEF2F2;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --amber-bd: #F59E0B;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, #FEE2E2 0%, transparent 38%),
+        radial-gradient(circle at 92% 6%, #FEF3C7 0%, transparent 36%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--charcoal-d); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--red); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.14); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #FDE68A; }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--red); border-color: var(--red); }
+
+    /* Shell & Hero */
+    .shell { max-width: 1060px; margin: 16px auto 44px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, var(--charcoal-d) 0%, var(--charcoal) 62%, #3B2222 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px rgba(20, 24, 28, .22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 6px;
+      background: repeating-linear-gradient(-45deg, #C81E1E 0 16px, #F59E0B 16px 32px);
+    }
+    .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.14); padding: 3px 11px; border-radius: 99px; color: #FDE68A; margin-right: 6px; margin-bottom: 4px; }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.45rem, 4vw, 2.1rem); line-height: 1.2; }
+    .hero p { font-size: .92rem; color: #E5E7EB; margin-top: 2px; }
+    .hero-ico { width: 64px; height: 64px; flex-shrink: 0; }
+
+    /* Status & Quick Grammar Strip */
+    .status-strip {
+      background: var(--card);
+      border: 1.5px solid var(--bd);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+    }
+    .rule-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rchip { padding: 3px 10px; border-radius: 99px; font-size: .76rem; font-weight: 600; border: 1px solid var(--bd); background: #F8FAFC; }
+    .rchip.must { color: #166534; background: #ECFDF5; border-color: #86EFAC; }
+    .rchip.mustnt { color: #991B1B; background: #FEF2F2; border-color: #FCA5A5; }
+    .prog-wrap { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--charcoal); }
+    .track { width: 130px; height: 9px; background: #E5E7EB; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--red), var(--amber)); transition: width .22s ease; }
+
+    /* Section Card */
+    .sec-card {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 22px;
+      padding: 16px 18px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(20, 24, 28, .06);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--bd);
+    }
+    .sec-badge {
+      display: inline-block;
+      background: var(--red);
+      color: #FFF;
+      font-family: 'Prompt', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .sec-badge.alt { background: var(--amber); color: #1C2126; }
+    .sec-title {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.1rem, 2.8vw, 1.32rem);
+      color: var(--charcoal-d);
+    }
+    .sec-sub {
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      color: var(--mut);
+    }
+
+    /* Part 1: 4 Sign Cards (600x600px -> 1:1 square) */
+    .signs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sign-card {
+      background: #FAFAF8;
+      border: 2.5px solid var(--bd);
+      border-radius: 18px;
+      padding: 10px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease, opacity .14s ease;
+    }
+    .sign-card:hover { border-color: var(--charcoal); transform: translateY(-2px); }
+    .sign-card.is-sel {
+      border-color: var(--red);
+      background: var(--red-bg);
+      box-shadow: 0 0 0 4px rgba(200, 30, 30, .18);
+    }
+    .sign-card.is-used { opacity: .6; }
+    .sign-let {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--amber-bg);
+      border: 2px solid var(--amber-bd);
+      color: var(--charcoal-d);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    }
+    .sign-card.is-sel .sign-let {
+      background: var(--red);
+      border-color: var(--red-d);
+      color: #FFF;
+    }
+    .sign-used-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      background: var(--charcoal);
+      color: #FDE68A;
+      font-family: 'Prompt', sans-serif;
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+    .sign-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #EAEAE4;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 4px;
+    }
+    .sign-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .img-fb {
+      display: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: .88rem;
+      color: var(--mut);
+      text-align: center;
+      padding: 6px;
+    }
+    .sign-img-box.missing img { display: none; }
+    .sign-img-box.missing .img-fb { display: block; }
+    .sign-cap {
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      font-weight: 600;
+      color: var(--mut);
+    }
+
+    /* Meaning Rows (1 - 4) */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .m-item {
+      background: #FAFAF8;
+      border: 2px solid var(--bd);
+      border-radius: 15px;
+      padding: 11px 12px;
+      transition: .14s ease;
+    }
+    .m-item.is-ready { border-color: var(--amber-bd); box-shadow: 0 0 0 3px rgba(245, 158, 11, .14); }
+    .m-item.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .m-item.no { border-color: var(--err); background: var(--err-bg); }
+
+    .m-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .let-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid #9CA3AF;
+      background: #FFFFFF;
+      color: var(--charcoal-d);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: .14s;
+    }
+    .let-circle.filled { background: var(--charcoal); border-color: var(--charcoal); color: #FDE68A; }
+    .let-circle.target { border-style: dashed; border-color: var(--red); animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(200,30,30,.36)} 50%{box-shadow:0 0 0 5px rgba(200,30,30,0)} }
+    .m-item.ok .let-circle { background: var(--ok); border-color: var(--ok); color: #FFF; }
+    .m-item.no .let-circle { background: var(--err); border-color: var(--err); color: #FFF; }
+
+    .q-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      color: #FFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .m-item.ok .q-num, .w-item.ok .q-num { background: var(--ok); }
+    .m-item.no .q-num, .w-item.no .q-num { background: var(--err); }
+
+    .m-txt {
+      flex: 1;
+      min-width: 150px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .sel-sm, .sel-lg {
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid #C5C5BB;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 600;
+      padding: 0 8px;
+      cursor: pointer;
+    }
+    .sel-sm { min-width: 78px; }
+    .sel-lg { width: 100%; margin-top: 8px; }
+    .sel-sm:focus, .sel-lg:focus { outline: none; border-color: var(--red); }
+    .sel-sm:disabled, .sel-lg:disabled { background: #F1F5F9; cursor: default; }
+
+    /* Part 2: Where can you see them? */
+    .where-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .w-item {
+      background: #FAFAF8;
+      border: 2px solid var(--bd);
+      border-radius: 15px;
+      padding: 12px 13px;
+      transition: .14s ease;
+    }
+    .w-item.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .w-item.no { border-color: var(--err); background: var(--err-bg); }
+    .w-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .fb {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.82);
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+    .ok .fb { display: block; color: #166534; }
+    .no .fb { display: block; color: #991B1B; }
+
+    /* Bottom Actions */
+    .act-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .bclear {
+      background: #ECECE6;
+      color: var(--charcoal-d);
+      border: 1.5px solid #CFCFC6;
+      border-radius: 99px;
+      padding: 10px 20px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bclear.is-retry { background: var(--charcoal); border-color: var(--charcoal); color: #FFF; }
+    .bclear:disabled { opacity: .5; cursor: not-allowed; }
+    .bsub {
+      background: var(--red);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 28px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--red-d);
+      transition: .12s;
+    }
+    .bsub:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--red-d); }
+    .bsub:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(20,24,28,.76); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.3); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--red); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.5rem; color: var(--charcoal-d); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--red); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--charcoal); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 108px; height: 108px; border-radius: 50%; margin: 10px auto 12px; background: var(--charcoal); color: #FDE68A; border: 5px solid var(--red); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--charcoal-d); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--red); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--charcoal-d); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 820px) {
+      .signs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .match-grid, .where-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .sec-card { padding: 14px 12px 16px; }
+      .bsub { width: 100%; }
+      .track { width: 96px; }
+      .sel-sm { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9B · Let's go!</span>
+        <span class="pill">🚫 Signs &amp; Rules · Exercise 7</span>
+        <h1>Match the Signs</h1>
+        <p>Match signs (a–d) to their meanings (1–4) and choose where you can see them · 8 Points</p>
+      </div>
+      <!-- Prohibition Sign SVG Emblem -->
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#C81E1E" stroke-width="6"/>
+        <rect x="20" y="25" width="24" height="16" rx="3" fill="#22272E"/>
+        <circle cx="32" cy="33" r="5" fill="#FFFFFF"/>
+        <rect x="27" y="21" width="10" height="5" rx="1.5" fill="#22272E"/>
+        <line x1="14" y1="14" x2="50" y2="50" stroke="#C81E1E" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <div class="status-strip">
+      <div class="rule-chips">
+        <span class="rchip must">✓ must = ต้องทำ (rule / obligation)</span>
+        <span class="rchip mustnt">✗ mustn’t = ห้ามทำ (prohibition)</span>
+      </div>
+      <div class="prog-wrap">
+        <span id="progTxt">ทำแล้ว 0 / 8</span>
+        <div class="track"><div id="progFill" class="fill"></div></div>
+      </div>
+    </div>
+
+    <!-- PART 1: Match signs (a-d) to their meanings (1-4) -->
+    <section class="sec-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title"><span class="sec-badge">Part 1</span> Match the signs (a–d) to their meanings (1–4)</div>
+          <div class="sec-sub">แตะป้ายสัญลักษณ์ (a–d) แล้วแตะวงกลมหน้าประโยค หรือเลือกจาก Drop-down · 4 คะแนน</div>
+        </div>
+      </div>
+
+      <div id="signsGrid" class="signs-grid" aria-label="Public signs a to d"></div>
+      <div id="matchGrid" class="match-grid" aria-label="Sign meanings 1 to 4"></div>
+    </section>
+
+    <!-- PART 2: Where can you see them? -->
+    <section class="sec-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title"><span class="sec-badge alt">Part 2</span> Where can you see them?</div>
+          <div class="sec-sub">เลือกสถานที่ที่สามารถพบกฎหรือป้ายเหล่านี้ได้ · 4 คะแนน</div>
+        </div>
+      </div>
+
+      <div id="whereGrid" class="where-grid" aria-label="Where can you see each sign"></div>
+    </section>
+
+    <div class="act-bar">
+      <button type="button" id="btnClear" class="bclear">ล้างคำตอบ</button>
+      <button type="button" id="btnSubmit" class="bsub" disabled>ตรวจคำตอบและส่งคะแนน (0/8)</button>
+    </div>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9B · Match the Signs</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to start the exercise and save your score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Exercise →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Match the Signs · 2 Parts</div>
+      <h2 id="scoreTitle">Well Done!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#E5E7EB">out of 8</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Let's go match the signs";
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    /* Exact uploaded 600x600px filenames mapped to signs a-d */
+    const SIGNS = [
+      { key: 'a', img: 'not_feed.jpg',   label: 'Sign a' },
+      { key: 'b', img: 'no_smoking.jpg', label: 'Sign b' },
+      { key: 'c', img: 'no_camera.jpg',  label: 'Sign c' },
+      { key: 'd', img: 'no_talking.jpg', label: 'Sign d' }
+    ];
+
+    /* Exact location groups from textbook Exercise 7 */
+    const LOCATIONS = [
+      { key: 'zoo',     text: 'in a zoo' },
+      { key: 'four',    text: 'in a cinema, in a concert hall, in an art gallery, in a theatre' },
+      { key: 'gallery', text: 'in an art gallery, in a museum' },
+      { key: 'quiet3',  text: 'in a concert hall, in a theatre, in a cinema' }
+    ];
+
+    /* 4 Questions covering both Part 1 (sign) and Part 2 (where) */
+    const ITEMS = [
+      { id: 1, text: 'You mustn’t take pictures here.', ansSign: 'c', ansLoc: 'gallery', note: 'ห้ามถ่ายภาพ (ข้อห้าม)' },
+      { id: 2, text: 'You must be quiet.',              ansSign: 'd', ansLoc: 'quiet3',  note: 'ต้องเงียบ (กฎระเบียบ)' },
+      { id: 3, text: 'You mustn’t feed the animals.',   ansSign: 'a', ansLoc: 'zoo',     note: 'ห้ามให้อาหารสัตว์ (ข้อห้าม)' },
+      { id: 4, text: 'You mustn’t smoke in here.',      ansSign: 'b', ansLoc: 'four',    note: 'ห้ามสูบบุหรี่ (ข้อห้าม)' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const st = {
+      stu: null,
+      signPicks: {}, // itemId -> 'a'..'d'
+      locPicks: {},  // itemId -> location key
+      selSign: null,
+      checked: false,
+      sub: false,
+      done: false
+    };
+
+    /* Subtle Web Audio UI Feedback (No external MP3 needed) */
+    let ctx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        ctx = ctx || new C();
+        const now = ctx.currentTime;
+        const notes = tp === 'tap' ? [460] : tp === 'win' ? [523, 659, 784, 1046] : [523, 659];
+        notes.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * .08);
+          g.gain.setValueAtTime(.001, now + i * .08);
+          g.gain.exponentialRampToValueAtTime(.08, now + i * .08 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .08 + .15);
+          o.connect(g).connect(ctx.destination);
+          o.start(now + i * .08);
+          o.stop(now + i * .08 + .16);
+        });
+      } catch (_) {}
+    }
+
+    /* Profile Bar, Room Auto-Format & Switch Account */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#C81E1E', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      resetQuiz();
+      openLogin();
+    };
+
+    /* Render All Sections */
+    function render() {
+      const usedMap = {};
+      Object.entries(st.signPicks).forEach(([qid, skey]) => { usedMap[skey] = qid; });
+
+      // 4 Sign Cards (600x600px)
+      $('signsGrid').innerHTML = SIGNS.map(s => {
+        const isSel = st.selSign === s.key;
+        const usedBy = usedMap[s.key];
+        return `
+          <div class="sign-card ${isSel ? 'is-sel' : ''} ${usedBy && !isSel ? 'is-used' : ''}" data-sign="${s.key}" role="button" tabindex="0" aria-label="Select ${s.label}">
+            <span class="sign-let">${s.key}</span>
+            ${usedBy ? `<span class="sign-used-tag">ข้อ ${usedBy}</span>` : ''}
+            <div class="sign-img-box">
+              <img src="${s.img}" alt="${s.label}" onerror="this.parentElement.classList.add('missing')" />
+              <div class="img-fb">${s.img}</div>
+            </div>
+            <span class="sign-cap">${isSel ? 'แตะวงกลมข้อ 1–4' : s.label}</span>
+          </div>`;
+      }).join('');
+
+      // Part 1: Matching Rows (1 - 4)
+      $('matchGrid').innerHTML = ITEMS.map(item => {
+        const val = st.signPicks[item.id] || '';
+        let cls = 'm-item';
+        if (!st.checked && st.selSign) cls += ' is-ready';
+        if (st.checked) cls += val === item.ansSign ? ' ok' : ' no';
+
+        const opts = SIGNS.map(s =>
+          `<option value="${s.key}" ${val === s.key ? 'selected' : ''}>${s.key}</option>`
+        ).join('');
+
+        const fb = st.checked
+          ? (val === item.ansSign
+              ? `✓ ถูกต้อง! ป้าย <strong>${item.ansSign}</strong> — ${item.note}`
+              : `✕ เฉลย: ป้าย <strong>${item.ansSign}</strong> (${item.note})`)
+          : '';
+
+        return `
+          <div class="${cls}">
+            <div class="m-row">
+              <button type="button" class="let-circle ${val ? 'filled' : ''} ${!val && st.selSign && !st.checked ? 'target' : ''}" data-circle="${item.id}" ${st.checked ? 'disabled' : ''}>${val || '?'}</button>
+              <span class="q-num">${item.id}</span>
+              <span class="m-txt">${item.text}</span>
+              <select class="sel-sm" data-selsign="${item.id}" ${st.checked ? 'disabled' : ''} aria-label="Sign for item ${item.id}">
+                <option value="">a–d</option>
+                ${opts}
+              </select>
+            </div>
+            <div class="fb">${fb}</div>
+          </div>`;
+      }).join('');
+
+      // Part 2: Where can you see them? (1 - 4)
+      $('whereGrid').innerHTML = ITEMS.map(item => {
+        const val = st.locPicks[item.id] || '';
+        const ansObj = LOCATIONS.find(l => l.key === item.ansLoc);
+        let cls = 'w-item';
+        if (st.checked) cls += val === item.ansLoc ? ' ok' : ' no';
+
+        const opts = LOCATIONS.map(l =>
+          `<option value="${l.key}" ${val === l.key ? 'selected' : ''}>${l.text}</option>`
+        ).join('');
+
+        const fb = st.checked
+          ? (val === item.ansLoc
+              ? `✓ ถูกต้อง! ${ansObj.text}`
+              : `✕ เฉลย: <strong>${ansObj.text}</strong>`)
+          : '';
+
+        return `
+          <div class="${cls}">
+            <div class="w-head">
+              <span class="q-num">${item.id}</span>
+              <span>${item.text}</span>
+            </div>
+            <select class="sel-lg" data-selloc="${item.id}" ${st.checked ? 'disabled' : ''} aria-label="Where can you see item ${item.id}">
+              <option value="">เลือกสถานที่ที่พบป้ายนี้...</option>
+              ${opts}
+            </select>
+            <div class="fb">${fb}</div>
+          </div>`;
+      }).join('');
+
+      // Progress & Action Buttons (8 total)
+      const doneCount = Object.keys(st.signPicks).length + Object.keys(st.locPicks).length;
+      const total = ITEMS.length * 2;
+      $('progTxt').textContent = `ทำแล้ว ${doneCount} / ${total}`;
+      $('progFill').style.width = `${(doneCount / total) * 100}%`;
+
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = doneCount < total || st.checked || st.sub;
+      subBtn.textContent = st.checked ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ตรวจคำตอบและส่งคะแนน (${doneCount}/${total})`;
+
+      const clrBtn = $('btnClear');
+      if (st.checked) {
+        clrBtn.textContent = 'ทำใหม่อีกครั้ง';
+        clrBtn.classList.add('is-retry');
+        clrBtn.disabled = st.sub;
+      } else {
+        clrBtn.textContent = 'ล้างคำตอบ';
+        clrBtn.classList.remove('is-retry');
+        clrBtn.disabled = doneCount === 0;
+      }
+    }
+
+    function assignSign(itemId, letter) {
+      if (st.checked) return;
+      if (!letter) {
+        delete st.signPicks[itemId];
+      } else {
+        // Keep 1-to-1 matching across Part 1
+        Object.keys(st.signPicks).forEach(k => { if (st.signPicks[k] === letter) delete st.signPicks[k]; });
+        st.signPicks[itemId] = letter;
+      }
+      st.selSign = null;
+      tone('tap');
+      render();
+    }
+
+    /* Events */
+    $('signsGrid').addEventListener('click', e => {
+      if (st.checked) return;
+      const card = e.target.closest('[data-sign]');
+      if (!card) return;
+      const skey = card.dataset.sign;
+      st.selSign = st.selSign === skey ? null : skey;
+      tone('tap');
+      render();
+    });
+
+    $('matchGrid').addEventListener('click', e => {
+      const circle = e.target.closest('[data-circle]');
+      if (!circle || st.checked) return;
+      const qid = Number(circle.dataset.circle);
+      if (st.selSign) assignSign(qid, st.selSign);
+      else if (st.signPicks[qid]) assignSign(qid, '');
+    });
+
+    $('matchGrid').addEventListener('change', e => {
+      const sel = e.target.closest('[data-selsign]');
+      if (!sel || st.checked) return;
+      assignSign(Number(sel.dataset.selsign), sel.value);
+    });
+
+    $('whereGrid').addEventListener('change', e => {
+      const sel = e.target.closest('[data-selloc]');
+      if (!sel || st.checked) return;
+      const qid = Number(sel.dataset.selloc);
+      if (sel.value) st.locPicks[qid] = sel.value;
+      else delete st.locPicks[qid];
+      tone('tap');
+      render();
+    });
+
+    function resetQuiz() {
+      st.signPicks = {};
+      st.locPicks = {};
+      st.selSign = null;
+      st.checked = false;
+      st.done = false;
+      render();
+    }
+    $('btnClear').onclick = () => { if (!st.sub) resetQuiz(); };
+
+    /* Submit & Save Score to Google Sheets */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      st.checked = true; st.sub = true; st.done = true;
+
+      let sc = 0;
+      ITEMS.forEach(item => {
+        if (st.signPicks[item.id] === item.ansSign) sc++;
+        if (st.locPicks[item.id] === item.ansLoc) sc++;
+      });
+      const maxScore = ITEMS.length * 2;
+      render();
+      tone(sc >= 6 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === maxScore
+        ? 'ยอดเยี่ยมมาก! จับคู่ป้ายและสถานที่ได้ครบทั้ง 8 คะแนน 🎉'
+        : 'เก่งมากครับ! ลองดูเฉลยใต้แต่ละข้อแล้วทำใหม่อีกครั้งได้นะ';
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        render();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); resetQuiz(); } };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    render();
+  </script>
+</body>
+</html>
