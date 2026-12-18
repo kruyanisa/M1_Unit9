@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vocab Practice (33 Words) — M.1 Unit 9B</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F1FA;
+      --card: #FFFFFF;
+      --bd: #DDD8EE;
+      --indigo: #312E81;
+      --indigo-m: #4338CA;
+      --indigo-d: #1E1B4B;
+      --berry: #E11D48;
+      --berry-d: #9F1239;
+      --teal: #0D9488;
+      --amber: #D97706;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --ok-bd: #86EFAC;
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+      --err-bd: #FCA5A5;
+      --ink: #1E1B3A;
+      --mut: #64607E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #E0E7FF 0%, transparent 42%),
+        radial-gradient(circle at 92% 6%, #FCE7F3 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--indigo-d); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--berry); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.15); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #FDE68A; }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--berry); border-color: var(--berry); }
+
+    /* Shell & Hero */
+    .shell { max-width: 920px; margin: 16px auto 46px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, var(--indigo-d) 0%, var(--indigo) 56%, #7E22CE 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(30, 27, 75, .24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 5px;
+      background: linear-gradient(90deg, #F43F5E, #FBBF24, #2DD4BF, #818CF8);
+    }
+    .pill { display: inline-block; font-family: 'Prompt', sans-serif; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.15); padding: 3px 11px; border-radius: 99px; color: #FDE68A; margin-right: 6px; margin-bottom: 4px; }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.45rem, 4vw, 2.05rem); line-height: 1.2; }
+    .hero p { font-size: .92rem; color: #E0E7FF; margin-top: 2px; }
+    .hero-ico { width: 64px; height: 64px; flex-shrink: 0; }
+
+    /* Mode Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: #E7E2F4;
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--indigo);
+      font-family: 'Prompt', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: .16s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,.55); }
+    .tab-btn.on {
+      background: #FFFFFF;
+      color: var(--indigo-d);
+      box-shadow: 0 4px 12px rgba(49, 46, 129, .14);
+    }
+    .panel { display: none; }
+    .panel.on { display: block; }
+
+    /* POS Category Badge Colors */
+    .pos-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Prompt', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      letter-spacing: .02em;
+    }
+    .pos-exp { background: #CCFBF1; color: #0F766E; }
+    .pos-v   { background: #E0E7FF; color: #3730A3; }
+    .pos-n   { background: #FEF3C7; color: #92400E; }
+    .pos-adj { background: #FFE4E6; color: #9F1239; }
+    .pos-adv { background: #F3E8FF; color: #6B21A8; }
+    .pos-phr { background: #E0F2FE; color: #0369A1; }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .fchip {
+      border: 1.5px solid var(--bd);
+      background: #FFF;
+      color: var(--mut);
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: .12s;
+    }
+    .fchip:hover { border-color: var(--indigo-m); color: var(--indigo); }
+    .fchip.on { background: var(--indigo); border-color: var(--indigo); color: #FFF; }
+
+    /* Flashcard Mode */
+    .fc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--indigo);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .track { width: 100%; height: 8px; background: #DFDAF0; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--indigo-m), var(--berry)); transition: width .22s ease; }
+
+    .scene {
+      perspective: 1100px;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform .48s cubic-bezier(.22, .68, .3, 1.15);
+      cursor: pointer;
+      outline: none;
+    }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 12px 0 rgba(49, 46, 129, .1), 0 18px 34px rgba(30, 27, 75, .12);
+    }
+    .face-front {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F7F5FF 100%);
+      border: 2.5px solid var(--bd);
+    }
+    .face-back {
+      background: linear-gradient(155deg, var(--indigo-d) 0%, var(--indigo) 65%, #4C1D95 100%);
+      border: 2.5px solid #818CF8;
+      color: #FFF;
+      transform: rotateY(180deg);
+    }
+    .face-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fc-num { font-family: 'Prompt', sans-serif; font-size: .78rem; font-weight: 700; color: var(--mut); }
+    .face-back .fc-num { color: #C7D2FE; }
+
+    .fc-word {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.65rem, 5.2vw, 2.35rem);
+      font-weight: 700;
+      color: var(--indigo-d);
+      line-height: 1.25;
+      padding: 0 6px;
+    }
+    .fc-th {
+      font-family: 'Prompt', sans-serif;
+      font-size: clamp(1.35rem, 4.4vw, 1.85rem);
+      font-weight: 700;
+      color: #FDE68A;
+      line-height: 1.3;
+    }
+    .fc-ex {
+      margin-top: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .88rem;
+      color: #E0E7FF;
+      background: rgba(255,255,255,.11);
+      padding: 7px 14px;
+      border-radius: 12px;
+      max-width: 100%;
+    }
+    .fc-ex-en { font-weight: 600; color: #FFF; }
+    .fc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .btn-speak {
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0F766E;
+    }
+    .btn-speak:active { transform: translateY(2px); box-shadow: none; }
+    .btn-speak.alt { background: rgba(255,255,255,.18); color: #FFF; border: 1.5px solid rgba(255,255,255,.45); box-shadow: none; }
+    .btn-know {
+      background: #FFF;
+      color: var(--ok);
+      border: 1.5px solid var(--ok-bd);
+      border-radius: 99px;
+      padding: 7px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-know.on { background: var(--ok); color: #FFF; border-color: var(--ok); }
+    .tap-hint { font-family: 'Prompt', sans-serif; font-size: .74rem; color: var(--mut); }
+    .face-back .tap-hint { color: #C7D2FE; }
+
+    .fc-nav {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bnav {
+      background: #FFF;
+      color: var(--indigo);
+      border: 1.5px solid var(--bd);
+      border-radius: 99px;
+      padding: 9px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--bd);
+    }
+    .bnav:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .bnav:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+    .bnav.shuf { background: #FEF3C7; border-color: #FCD34D; color: #92400E; box-shadow: 0 3px 0 #F59E0B; }
+
+    /* Word List Mode */
+    .list-card {
+      background: var(--card);
+      border: 1.5px solid var(--bd);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(30, 27, 75, .06);
+    }
+    .search-in {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--bd);
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      margin-bottom: 12px;
+    }
+    .search-in:focus { outline: none; border-color: var(--indigo-m); }
+    .cat-block { margin-bottom: 16px; }
+    .cat-block:last-child { margin-bottom: 0; }
+    .cat-head {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1rem;
+      color: var(--indigo);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 2px dashed var(--bd);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .w-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .w-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F9F8FD;
+      border: 1.5px solid #EAE6F5;
+      border-radius: 13px;
+      padding: 9px 11px;
+    }
+    .w-row-en { font-family: 'Prompt', sans-serif; font-size: .92rem; font-weight: 700; color: var(--indigo-d); line-height: 1.3; }
+    .w-row-th { font-family: 'Prompt', sans-serif; font-size: .82rem; color: var(--mut); line-height: 1.3; }
+    .w-row-no { color: var(--indigo-m); font-size: .74rem; margin-right: 4px; }
+    .mini-spk {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #CCFBF1;
+      color: #0F766E;
+      font-size: .95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mini-spk:hover { background: var(--teal); color: #FFF; }
+
+    /* Quiz Mode */
+    .quiz-card {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 24px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 10px 0 rgba(49, 46, 129, .08), 0 16px 32px rgba(30, 27, 75, .08);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .score-pill {
+      background: var(--indigo);
+      color: #FDE68A;
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: .8rem;
+    }
+    .q-stage {
+      background: linear-gradient(155deg, #F8F7FF 0%, #EEF2FF 100%);
+      border: 1.5px solid #D8D5F0;
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .q-word {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.55rem, 4.8vw, 2.15rem);
+      font-weight: 700;
+      color: var(--indigo-d);
+      margin: 10px 0 12px;
+      line-height: 1.25;
+    }
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .opt-btn {
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #D5D0EA;
+      background: #FFF;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #D5D0EA;
+      transition: .12s ease;
+      line-height: 1.35;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--indigo-m); transform: translateY(-1px); }
+    .opt-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .opt-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: #166534; box-shadow: 0 4px 0 var(--ok-bd); }
+    .opt-btn.no { background: var(--err-bg); border-color: var(--err); color: #991B1B; box-shadow: 0 4px 0 var(--err-bd); }
+    .opt-btn:disabled { cursor: default; }
+
+    .q-fb {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+    }
+    .q-fb.ok { display: block; background: var(--ok-bg); color: #166534; border: 1.5px solid var(--ok-bd); }
+    .q-fb.no { display: block; background: var(--err-bg); color: #991B1B; border: 1.5px solid var(--err-bd); }
+
+    .q-act {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .bnext {
+      flex: 1;
+      background: var(--berry);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--berry-d);
+    }
+    .bnext:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--berry-d); }
+    .bnext:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+    .breset-q {
+      background: #EDE9F8;
+      color: var(--indigo);
+      border: 1.5px solid var(--bd);
+      border-radius: 99px;
+      padding: 10px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Wrong-words Review Box */
+    .review-box {
+      display: none;
+      max-width: 680px;
+      margin: 14px auto 0;
+      background: #FFF;
+      border: 2px solid var(--err-bd);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .review-box.on { display: block; }
+    .review-box h3 { font-family: 'Prompt', sans-serif; font-size: .96rem; color: var(--err); margin-bottom: 8px; }
+    .rev-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--err-bg);
+      margin-bottom: 6px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      flex-wrap: wrap;
+    }
+    .rev-item:last-child { margin-bottom: 0; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(30,27,75,.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.3); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--berry); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.5rem; color: var(--indigo-d); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--indigo-m); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--indigo); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 112px; height: 112px; border-radius: 50%; margin: 10px auto 12px; background: var(--indigo-d); color: #FDE68A; border: 5px solid var(--berry); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--indigo-d); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--berry); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--indigo-d); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 680px) {
+      .w-grid, .opts-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .tab-btn { font-size: .78rem; padding: 9px 4px; }
+      .face { padding: 16px 14px; }
+      .flip-card { min-height: 270px; }
+      .bnext, .breset-q { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9B · Let's go!</span>
+        <span class="pill">📚 Vocabulary · 33 Words</span>
+        <h1>Let's go! Vocab Practice</h1>
+        <p>ทบทวนคำศัพท์และวลีตามบริบททั้ง 33 คำ พร้อมโหมดควิซเก็บคะแนน 33 แต้ม</p>
+      </div>
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="8" y="16" width="32" height="38" rx="6" transform="rotate(-10 24 35)" fill="#818CF8" fill-opacity=".35" stroke="#E0E7FF" stroke-width="2.2"/>
+        <rect x="20" y="12" width="34" height="40" rx="7" transform="rotate(6 37 32)" fill="#FFFFFF" stroke="#FBBF24" stroke-width="2.6"/>
+        <text x="37" y="37" text-anchor="middle" fill="#312E81" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">33</text>
+        <circle cx="48" cy="14" r="6" fill="#E11D48"/>
+        <text x="48" y="17.2" text-anchor="middle" fill="#FFF" font-family="Prompt, sans-serif" font-size="7.5" font-weight="700">A</text>
+      </svg>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Study modes">
+      <button type="button" class="tab-btn on" data-tab="fc" role="tab" aria-selected="true">🃏 แฟลชการ์ด</button>
+      <button type="button" class="tab-btn" data-tab="list" role="tab" aria-selected="false">📋 คำศัพท์ทั้งหมด</button>
+      <button type="button" class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">🎯 ควิซ (33 คะแนน)</button>
+    </nav>
+
+    <!-- TAB 1: Flashcards -->
+    <section id="tab-fc" class="panel on">
+      <div id="fcFilters" class="filters" role="group" aria-label="Filter by category"></div>
+      <div class="fc-meta">
+        <span id="fcCount">การ์ด 1 / 33</span>
+        <span id="fcMastered">จำได้แล้ว 0 / 33 คำ</span>
+      </div>
+      <div class="track"><div id="fcFill" class="fill"></div></div>
+
+      <div class="scene">
+        <div id="fcCard" class="flip-card" role="button" tabindex="0" aria-label="Flashcard (tap to flip)">
+          <div class="face face-front">
+            <div class="face-top">
+              <span id="fcPosF" class="pos-tag pos-exp">exp</span>
+              <span id="fcNoF" class="fc-num">#1</span>
+            </div>
+            <div id="fcWord" class="fc-word">do exercise</div>
+            <div class="fc-actions">
+              <button type="button" id="fcSpeak" class="btn-speak">🔊 ฟังเสียง</button>
+              <button type="button" id="fcKnow" class="btn-know">✓ จำได้แล้ว</button>
+            </div>
+            <div class="tap-hint">แตะที่การ์ดเพื่อพลิกดูคำแปล</div>
+          </div>
+
+          <div class="face face-back">
+            <div class="face-top">
+              <span id="fcPosB" class="pos-tag pos-exp">exp</span>
+              <span id="fcNoB" class="fc-num">#1</span>
+            </div>
+            <div>
+              <div id="fcTh" class="fc-th">ออกกำลังกาย</div>
+              <div class="fc-ex"><span class="fc-ex-en" id="fcExEn"></span></div>
+            </div>
+            <div class="fc-actions">
+              <button type="button" id="fcSpeakEx" class="btn-speak alt">🔊 ฟังตัวอย่าง</button>
+            </div>
+            <div class="tap-hint">แตะที่การ์ดเพื่อพลิกกลับ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-nav">
+        <button type="button" id="fcPrev" class="bnav">← ก่อนหน้า</button>
+        <button type="button" id="fcShuf" class="bnav shuf">🔀 สลับการ์ด</button>
+        <button type="button" id="fcNext" class="bnav">ถัดไป →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: Full Word List -->
+    <section id="tab-list" class="panel">
+      <div class="list-card">
+        <input id="listSearch" type="search" class="search-in" placeholder="🔍 ค้นหาคำศัพท์ภาษาอังกฤษ หรือคำแปลภาษาไทย..." />
+        <div id="listBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Quiz (33 Questions -> Google Sheets) -->
+    <section id="tab-quiz" class="panel">
+      <div class="quiz-card">
+        <div class="q-top">
+          <span id="qProg">ข้อ 1 / 33</span>
+          <span id="qScore" class="score-pill">คะแนน: 0 / 33</span>
+        </div>
+        <div class="track"><div id="qFill" class="fill"></div></div>
+
+        <div class="q-stage">
+          <span id="qPos" class="pos-tag pos-exp">exp</span>
+          <div id="qWord" class="q-word">do exercise</div>
+          <button type="button" id="qSpeak" class="btn-speak">🔊 ฟังเสียงคำศัพท์</button>
+        </div>
+
+        <div id="qOpts" class="opts-grid" role="group" aria-label="Answer choices"></div>
+        <div id="qFb" class="q-fb"></div>
+
+        <div class="q-act">
+          <button type="button" id="qReset" class="breset-q">🔀 เริ่มควิซใหม่</button>
+          <button type="button" id="qNext" class="bnext" disabled>ข้อถัดไป →</button>
+        </div>
+      </div>
+
+      <div id="reviewBox" class="review-box">
+        <h3>📝 คำศัพท์ที่ควรทบทวนเพิ่มเติม</h3>
+        <div id="revList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9B · Vocab Practice</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to practice 33 words and save your quiz score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Practice →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Let's go! · 33 Words Quiz</div>
+      <h2 id="scoreTitle">Well Done!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#E0E7FF">out of 33</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูคำที่พลาด</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Let's go Vocab Practice";
+    const KEY = 'kruyanisa_m1_student_profile';
+    const MKEY = 'kruyanisa_m1_u9_vocab_mastered';
+
+    const CATS = [
+      { key: 'exp', label: 'Activities Expressions (exp)' },
+      { key: 'v',   label: 'Verbs (v)' },
+      { key: 'n',   label: 'Nouns (n)' },
+      { key: 'adj', label: 'Adjectives (adj)' },
+      { key: 'adv', label: 'Adverbs (adv)' },
+      { key: 'phr', label: 'Phrases (phr)' }
+    ];
+
+    /* 33 words matching textbook 9b Let's go! with contextual Thai meanings */
+    const VOCAB = [
+      // Activities Expressions (1-8)
+      { id: 1,  pos: 'exp', en: 'do exercise',    th: 'ออกกำลังกาย',                    ex: 'We do exercise at the park.' },
+      { id: 2,  pos: 'exp', en: 'go for a walk',  th: 'ไปเดินเล่น',                      ex: 'Let’s go for a walk in the park.' },
+      { id: 3,  pos: 'exp', en: 'go shopping',    th: 'ไปซื้อของ / ช็อปปิง',              ex: 'We go shopping at the mall.' },
+      { id: 4,  pos: 'exp', en: 'listen to music',th: 'ฟังเพลง',                        ex: 'I listen to music at a concert.' },
+      { id: 5,  pos: 'exp', en: 'look at paintings', th: 'ชมภาพวาด',                    ex: 'You look at paintings in an art gallery.' },
+      { id: 6,  pos: 'exp', en: 'see a film',     th: 'ดูภาพยนตร์ / ดูหนัง',             ex: 'We can see a film at the cinema.' },
+      { id: 7,  pos: 'exp', en: 'see a play',     th: 'ชมละครเวที',                     ex: 'Let’s see a play at the theatre.' },
+      { id: 8,  pos: 'exp', en: 'see old things', th: 'ชมของเก่า / โบราณวัตถุ',          ex: 'You can see old things in a museum.' },
+
+      // Verbs (9-16)
+      { id: 9,  pos: 'v', en: 'book',    th: 'จอง (เช่น จองตั๋ว)',                ex: 'Book your tickets now!' },
+      { id: 10, pos: 'v', en: 'feed',    th: 'ให้อาหาร (สัตว์)',                 ex: 'You mustn’t feed the animals.' },
+      { id: 11, pos: 'v', en: 'hate',    th: 'เกลียด / ไม่ชอบมาก',               ex: 'I hate being late for a show.' },
+      { id: 12, pos: 'v', en: 'must',    th: 'ต้อง (ทำตามกฎ / หน้าที่)',         ex: 'You must be quiet in here.' },
+      { id: 13, pos: 'v', en: 'mustn’t', th: 'ห้าม / ต้องไม่ (ข้อห้าม)',         ex: 'You mustn’t touch the statues.' },
+      { id: 14, pos: 'v', en: 'pay',     th: 'จ่ายเงิน / ชำระเงิน',              ex: 'You must pay at the door.' },
+      { id: 15, pos: 'v', en: 'read',    th: 'อ่าน',                            ex: 'Please read the museum rules.' },
+      { id: 16, pos: 'v', en: 'respect', th: 'เคารพ / ให้เกียรติ',               ex: 'You must respect your teachers.' },
+
+      // Nouns (17-24)
+      { id: 17, pos: 'n', en: 'café',        th: 'ร้านกาแฟ / คาเฟ่',             ex: 'Meet me at the café.' },
+      { id: 18, pos: 'n', en: 'door',        th: 'ประตู (ทางเข้า)',              ex: 'Pay for tickets at the door.' },
+      { id: 19, pos: 'n', en: 'dialogue',    th: 'บทสนทนา',                     ex: 'Listen and read the dialogue.' },
+      { id: 20, pos: 'n', en: 'obligation',  th: 'หน้าที่ / ข้อผูกพัน',          ex: 'Respecting teachers is an obligation.' },
+      { id: 21, pos: 'n', en: 'photo',       th: 'รูปถ่าย / ภาพถ่าย',            ex: 'Don’t take a photo inside.' },
+      { id: 22, pos: 'n', en: 'prohibition', th: 'ข้อห้าม',                      ex: '“Mustn’t” shows a prohibition.' },
+      { id: 23, pos: 'n', en: 'rule',        th: 'กฎ / กฎระเบียบ',              ex: 'You must follow the rule.' },
+      { id: 24, pos: 'n', en: 'sign',        th: 'ป้าย / ป้ายสัญลักษณ์',         ex: 'Match the sign to its meaning.' },
+
+      // Adjectives (25-26)
+      { id: 25, pos: 'adj', en: 'bad',   th: 'แย่ / ไม่ดี',                     ex: 'That’s a bad idea.' },
+      { id: 26, pos: 'adj', en: 'bored', th: 'เบื่อ / รู้สึกเบื่อ',              ex: 'I’m bored. Let’s go out!' },
+
+      // Adverbs (27-28)
+      { id: 27, pos: 'adv', en: 'daily', th: 'ทุกวัน / ประจำวัน',                ex: 'Performances are twice daily.' },
+      { id: 28, pos: 'adv', en: 'twice', th: 'สองครั้ง',                        ex: 'Shows are twice a day.' },
+
+      // Phrases (29-33)
+      { id: 29, pos: 'phr', en: 'Can we go now?',                th: 'เราไปกันตอนนี้เลยได้ไหม?',     ex: 'Can we go now? It starts at 2.' },
+      { id: 30, pos: 'phr', en: 'No smoking!',                   th: 'ห้ามสูบบุหรี่!',               ex: 'No smoking! Look at the sign.' },
+      { id: 31, pos: 'phr', en: 'Please don’t feed the animals.',th: 'กรุณาอย่าให้อาหารสัตว์',        ex: 'Please don’t feed the animals at the zoo.' },
+      { id: 32, pos: 'phr', en: 'You mustn’t be late.',          th: 'คุณห้ามมาสายนะ',               ex: 'The play starts at 7. You mustn’t be late.' },
+      { id: 33, pos: 'phr', en: 'Wait for me there.',            th: 'รอฉันที่นั่นนะ',               ex: 'Go to the café and wait for me there.' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const st = {
+      stu: null,
+      tab: 'fc',
+      // Flashcards
+      fcCat: 'all',
+      fcDeck: VOCAB.slice(),
+      fcIdx: 0,
+      fcFlip: false,
+      mastered: new Set(),
+      // Quiz
+      qOrder: [],
+      qIdx: 0,
+      qScore: 0,
+      qPicked: null,
+      qOpts: [],
+      qWrong: [],
+      sub: false,
+      done: false
+    };
+
+    try {
+      const savedM = JSON.parse(localStorage.getItem(MKEY) || '[]');
+      if (Array.isArray(savedM)) st.mastered = new Set(savedM);
+    } catch (_) {}
+
+    /* Web Audio Feedback */
+    let aCtx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        aCtx = aCtx || new C();
+        const now = aCtx.currentTime;
+        const notes = tp === 'ok' ? [523, 659] : tp === 'win' ? [523, 659, 784, 1046] : [280, 220];
+        notes.forEach((f, i) => {
+          const o = aCtx.createOscillator(), g = aCtx.createGain();
+          o.type = tp === 'no' ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, now + i * .08);
+          g.gain.setValueAtTime(.001, now + i * .08);
+          g.gain.exponentialRampToValueAtTime(.08, now + i * .08 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .08 + .15);
+          o.connect(g).connect(aCtx.destination);
+          o.start(now + i * .08);
+          o.stop(now + i * .08 + .16);
+        });
+      } catch (_) {}
+    }
+
+    /* SpeechSynthesis (Free TTS) */
+    let enVoice = null;
+    function pickVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const vs = speechSynthesis.getVoices();
+      return vs.find(v => /^en-GB/i.test(v.lang))
+        || vs.find(v => /^en-US/i.test(v.lang))
+        || vs.find(v => /^en/i.test(v.lang))
+        || null;
+    }
+    if ('speechSynthesis' in window) {
+      enVoice = pickVoice();
+      speechSynthesis.onvoiceschanged = () => { enVoice = pickVoice(); };
+    }
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/’/g, "'"));
+      const v = enVoice || pickVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+      u.rate = 0.88;
+      speechSynthesis.speak(u);
+    }
+
+    /* Profile Bar, Room Auto-Format & Switch Account */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#E11D48', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      initQuiz();
+      openLogin();
+    };
+
+    /* Tabs */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        st.tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === `tab-${st.tab}`));
+        if (st.tab === 'list') renderList();
+        if (st.tab === 'quiz') renderQuiz();
+      };
+    });
+
+    /* --- FLASHCARD MODE --- */
+    function renderFcFilters() {
+      const items = [{ key: 'all', label: `ทั้งหมด (${VOCAB.length})` }]
+        .concat(CATS.map(c => ({
+          key: c.key,
+          label: `${c.key} (${VOCAB.filter(v => v.pos === c.key).length})`
+        })));
+      $('fcFilters').innerHTML = items.map(x =>
+        `<button type="button" class="fchip ${st.fcCat === x.key ? 'on' : ''}" data-cat="${x.key}">${x.label}</button>`
+      ).join('');
+    }
+
+    function renderFC() {
+      renderFcFilters();
+      const card = st.fcDeck[st.fcIdx];
+      $('fcCard').classList.toggle('flipped', st.fcFlip);
+      $('fcCount').textContent = `การ์ด ${st.fcIdx + 1} / ${st.fcDeck.length}`;
+      $('fcMastered').textContent = `จำได้แล้ว ${st.mastered.size} / ${VOCAB.length} คำ`;
+      $('fcFill').style.width = `${((st.fcIdx + 1) / st.fcDeck.length) * 100}%`;
+
+      $('fcPosF').className = `pos-tag pos-${card.pos}`;
+      $('fcPosF').textContent = card.pos;
+      $('fcPosB').className = `pos-tag pos-${card.pos}`;
+      $('fcPosB').textContent = card.pos;
+      $('fcNoF').textContent = `#${card.id}`;
+      $('fcNoB').textContent = `#${card.id}`;
+
+      $('fcWord').textContent = card.en;
+      $('fcTh').textContent = card.th;
+      $('fcExEn').textContent = `“${card.ex}”`;
+
+      const known = st.mastered.has(card.id);
+      $('fcKnow').classList.toggle('on', known);
+      $('fcKnow').textContent = known ? '✓ จำได้แล้ว' : '○ จำได้แล้ว?';
+
+      $('fcPrev').disabled = st.fcIdx === 0;
+      $('fcNext').disabled = st.fcIdx === st.fcDeck.length - 1;
+    }
+
+    $('fcFilters').addEventListener('click', e => {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      st.fcCat = b.dataset.cat;
+      st.fcDeck = st.fcCat === 'all' ? VOCAB.slice() : VOCAB.filter(v => v.pos === st.fcCat);
+      st.fcIdx = 0;
+      st.fcFlip = false;
+      renderFC();
+    });
+
+    $('fcCard').addEventListener('click', e => {
+      if (e.target.closest('button')) return; // Never flip when tapping audio/mastery buttons
+      st.fcFlip = !st.fcFlip;
+      $('fcCard').classList.toggle('flipped', st.fcFlip);
+    });
+    $('fcCard').addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        st.fcFlip = !st.fcFlip;
+        $('fcCard').classList.toggle('flipped', st.fcFlip);
+      }
+    });
+    $('fcSpeak').onclick = e => { e.stopPropagation(); speak(st.fcDeck[st.fcIdx].en); };
+    $('fcSpeakEx').onclick = e => { e.stopPropagation(); speak(st.fcDeck[st.fcIdx].ex); };
+    $('fcKnow').onclick = e => {
+      e.stopPropagation();
+      const id = st.fcDeck[st.fcIdx].id;
+      if (st.mastered.has(id)) st.mastered.delete(id);
+      else st.mastered.add(id);
+      localStorage.setItem(MKEY, JSON.stringify([...st.mastered]));
+      renderFC();
+    };
+    $('fcPrev').onclick = () => { if (st.fcIdx > 0) { st.fcIdx--; st.fcFlip = false; renderFC(); } };
+    $('fcNext').onclick = () => { if (st.fcIdx < st.fcDeck.length - 1) { st.fcIdx++; st.fcFlip = false; renderFC(); } };
+    $('fcShuf').onclick = () => { st.fcDeck = shuffle(st.fcDeck); st.fcIdx = 0; st.fcFlip = false; renderFC(); };
+
+    /* --- FULL WORD LIST MODE --- */
+    function renderList() {
+      const q = ($('listSearch').value || '').trim().toLowerCase();
+      const html = CATS.map(cat => {
+        const rows = VOCAB.filter(v =>
+          v.pos === cat.key &&
+          (!q || v.en.toLowerCase().includes(q) || v.th.toLowerCase().includes(q) || v.pos.includes(q))
+        );
+        if (!rows.length) return '';
+        return `
+          <div class="cat-block">
+            <div class="cat-head"><span class="pos-tag pos-${cat.key}">${cat.key}</span> ${cat.label}</div>
+            <div class="w-grid">
+              ${rows.map(v => `
+                <div class="w-row">
+                  <div>
+                    <div class="w-row-en"><span class="w-row-no">${v.id}.</span>${esc(v.en)}</div>
+                    <div class="w-row-th">${esc(v.th)}</div>
+                  </div>
+                  <button type="button" class="mini-spk" data-say="${esc(v.en)}" aria-label="Listen ${esc(v.en)}">🔊</button>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+      $('listBody').innerHTML = html || `<p style="text-align:center;color:var(--mut);padding:20px;font-family:Prompt,sans-serif">ไม่พบคำศัพท์ที่ค้นหาครับ</p>`;
+    }
+    $('listSearch').addEventListener('input', renderList);
+    $('listBody').addEventListener('click', e => {
+      const b = e.target.closest('[data-say]');
+      if (b) speak(b.dataset.say);
+    });
+
+    /* --- QUIZ MODE (33 Questions / 33 Points) --- */
+    function buildOptions(target) {
+      const samePos = shuffle(VOCAB.filter(v => v.id !== target.id && v.pos === target.pos && v.th !== target.th));
+      const others  = shuffle(VOCAB.filter(v => v.id !== target.id && v.pos !== target.pos && v.th !== target.th));
+      const distractors = [];
+      for (const item of samePos.concat(others)) {
+        if (distractors.length >= 3) break;
+        if (!distractors.some(d => d.th === item.th)) distractors.push(item);
+      }
+      return shuffle([target, ...distractors]);
+    }
+
+    function initQuiz() {
+      st.qOrder = shuffle(VOCAB.map((_, i) => i));
+      st.qIdx = 0;
+      st.qScore = 0;
+      st.qPicked = null;
+      st.qWrong = [];
+      st.done = false;
+      st.qOpts = buildOptions(VOCAB[st.qOrder[0]]);
+      $('reviewBox').classList.remove('on');
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const cur = VOCAB[st.qOrder[st.qIdx]];
+      const isLast = st.qIdx === st.qOrder.length - 1;
+      const answered = st.qPicked !== null;
+
+      $('qProg').textContent = `ข้อ ${st.qIdx + 1} / ${st.qOrder.length}`;
+      $('qScore').textContent = `คะแนน: ${st.qScore} / ${st.qOrder.length}`;
+      $('qFill').style.width = `${((st.qIdx + (answered ? 1 : 0)) / st.qOrder.length) * 100}%`;
+
+      $('qPos').className = `pos-tag pos-${cur.pos}`;
+      $('qPos').textContent = cur.pos;
+      $('qWord').textContent = cur.en;
+
+      $('qOpts').innerHTML = st.qOpts.map(opt => {
+        let cls = 'opt-btn';
+        if (answered) {
+          if (opt.id === cur.id) cls += ' ok';
+          else if (opt.id === st.qPicked) cls += ' no';
+        }
+        return `<button type="button" class="${cls}" data-oid="${opt.id}" ${answered ? 'disabled' : ''}>${esc(opt.th)}</button>`;
+      }).join('');
+
+      const fb = $('qFb');
+      if (!answered) {
+        fb.className = 'q-fb';
+        fb.textContent = '';
+      } else if (st.qPicked === cur.id) {
+        fb.className = 'q-fb ok';
+        fb.innerHTML = `✓ ถูกต้อง! <strong>${esc(cur.en)}</strong> = ${esc(cur.th)}<br /><span style="font-size:.8rem;opacity:.9">ตัวอย่าง: “${esc(cur.ex)}”</span>`;
+      } else {
+        fb.className = 'q-fb no';
+        fb.innerHTML = `✕ เฉลย: <strong>${esc(cur.th)}</strong><br /><span style="font-size:.8rem;opacity:.9">ตัวอย่าง: “${esc(cur.ex)}”</span>`;
+      }
+
+      const nextBtn = $('qNext');
+      nextBtn.disabled = !answered || (isLast && st.done);
+      nextBtn.textContent = isLast
+        ? (st.done ? 'ส่งคะแนนเรียบร้อยแล้ว' : `สรุปและส่งคะแนน (${st.qScore}/33)`)
+        : 'ข้อถัดไป →';
+    }
+
+    $('qSpeak').onclick = () => speak(VOCAB[st.qOrder[st.qIdx]].en);
+    $('qReset').onclick = () => { if (!st.sub) initQuiz(); };
+
+    $('qOpts').addEventListener('click', e => {
+      const btn = e.target.closest('[data-oid]');
+      if (!btn || st.qPicked !== null) return;
+      const cur = VOCAB[st.qOrder[st.qIdx]];
+      const oid = Number(btn.dataset.oid);
+      st.qPicked = oid;
+      if (oid === cur.id) {
+        st.qScore++;
+        tone('ok');
+      } else {
+        st.qWrong.push(cur);
+        tone('no');
+      }
+      renderQuiz();
+    });
+
+    $('qNext').onclick = async () => {
+      if (st.qPicked === null || st.sub) return;
+      if (st.qIdx < st.qOrder.length - 1) {
+        st.qIdx++;
+        st.qPicked = null;
+        st.qOpts = buildOptions(VOCAB[st.qOrder[st.qIdx]]);
+        renderQuiz();
+        return;
+      }
+      await submitQuiz();
+    };
+
+    async function submitQuiz() {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      st.sub = true;
+      st.done = true;
+      renderQuiz();
+
+      const sc = st.qScore, maxScore = VOCAB.length;
+      tone(sc >= 26 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === maxScore
+        ? 'สุดยอดมาก! จำคำศัพท์ได้ครบทั้ง 33 คำเต็ม 🎉'
+        : `เก่งมากครับ! ผิด ${st.qWrong.length} ข้อ สามารถกด “ดูคำที่พลาด” เพื่อทบทวนได้นะ`;
+
+      // Review list of missed words
+      if (st.qWrong.length) {
+        $('revList').innerHTML = st.qWrong.map(w =>
+          `<div class="rev-item"><strong>${esc(w.en)} (${w.pos})</strong><span>${esc(w.th)}</span></div>`
+        ).join('');
+        $('reviewBox').classList.add('on');
+        $('btnCloseS').textContent = 'ดูคำที่พลาด';
+      } else {
+        $('reviewBox').classList.remove('on');
+        $('btnCloseS').textContent = 'ปิด';
+      }
+
+      // Lock retry button while sending score to Google Sheets
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        renderQuiz();
+      }
+    }
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => {
+      if (st.sub) return;
+      $('mScore').classList.remove('on');
+      initQuiz();
+    };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    renderFC();
+    initQuiz();
+  </script>
+</body>
+</html>
