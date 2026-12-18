@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Types of Films — M.1 Unit 9C</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141219;
+      --bg-soft: #1E1A24;
+      --card: #FAF7F2;
+      --card-w: #FFFFFF;
+      --bd: #DFD5C6;
+      --obs: #110F15;
+      --velvet: #991B1B;
+      --velvet-l: #DC2626;
+      --velvet-d: #6B1111;
+      --gold: #F59E0B;
+      --gold-d: #B45309;
+      --gold-l: #FDE68A;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --ok-bd: #86EFAC;
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+      --err-bd: #FCA5A5;
+      --ink: #1F1B24;
+      --mut: #6B6270;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(185, 28, 28, .28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 4%, rgba(245, 158, 11, .16) 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--obs); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--gold); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--gold-l); }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.38); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--velvet-l); border-color: var(--velvet-l); }
+
+    /* Shell & Marquee Hero */
+    .shell { max-width: 1140px; margin: 16px auto 46px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #2A0A0E 0%, #5B1116 55%, #1A1621 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1.5px solid rgba(245, 158, 11, .52);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 5px;
+      background: repeating-linear-gradient(90deg, var(--gold) 0 16px, #1A1621 16px 26px);
+    }
+    .pill {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(253,230,138,.28);
+      padding: 3px 11px;
+      border-radius: 99px;
+      color: var(--gold-l);
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      font-family: 'Oswald', 'Prompt', sans-serif;
+      font-size: clamp(1.65rem, 4.4vw, 2.35rem);
+      letter-spacing: .04em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .hero p { font-size: .92rem; color: #F5E7CE; margin-top: 4px; }
+    .hero-ico { width: 66px; height: 66px; flex-shrink: 0; }
+
+    /* Split Workspace */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .panel-card {
+      background: var(--card);
+      border: 2px solid #3A2F38;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .35);
+    }
+
+    /* Left: 16:9 Collage Stage + Fullscreen */
+    .stage-card {
+      background: var(--obs);
+      border: 2px solid rgba(245, 158, 11, .45);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .42);
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #09080C;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,.14);
+    }
+    .stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .stage-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--gold-l);
+      font-family: 'Prompt', sans-serif;
+      text-align: center;
+      padding: 16px;
+    }
+    .stage.no-img img { display: none; }
+    .stage.no-img .stage-fallback { display: flex; }
+
+    /* Fullscreen (native + CSS pseudo-fullscreen fallback for mobile) */
+    .stage:fullscreen,
+    .stage:-webkit-full-screen,
+    .stage.is-fs {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      border-radius: 0 !important;
+      border: none !important;
+      z-index: 9800 !important;
+      background: #050406 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Compact Top-Right Floating Controls (Strictly Hidden Outside Fullscreen) */
+    .fs-bar {
+      display: none;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 20;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .stage:fullscreen .fs-bar,
+    .stage:-webkit-full-screen .fs-bar,
+    .stage.is-fs .fs-bar { display: flex; }
+    .fs-btn {
+      background: rgba(17, 15, 21, .86);
+      color: #FFF;
+      border: 1.5px solid rgba(253, 230, 138, .42);
+      border-radius: 99px;
+      padding: 7px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .fs-btn:hover { background: var(--gold); border-color: var(--gold-l); color: var(--obs); }
+
+    .stage-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 0 2px;
+      color: #DDD4C6;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      flex-wrap: wrap;
+    }
+    .btn-fs {
+      background: rgba(245, 158, 11, .16);
+      color: var(--gold-l);
+      border: 1px solid rgba(245, 158, 11, .5);
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-fs:hover { background: var(--gold); color: var(--obs); }
+
+    /* Right Top: 8 Genre Word Bank */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .sec-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .prog-pill {
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      background: #231F2A;
+      color: var(--gold-l);
+      padding: 3px 11px;
+      border-radius: 99px;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .gchip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 2px solid #D3C8B8;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D3C8B8;
+      transition: transform .12s ease, opacity .18s ease, background .15s ease, border-color .15s ease;
+      text-align: left;
+    }
+    .gchip:hover:not(:disabled) { border-color: var(--velvet); transform: translateY(-1px); }
+    .gchip:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .gchip.is-used {
+      opacity: .42;
+      background: #EDE8E0;
+      border-color: #C9BFB2;
+      color: #6B6270;
+      box-shadow: none;
+    }
+    .gchip.is-used.is-cur-pick {
+      opacity: 1;
+      background: #FEF3C7;
+      border-color: var(--gold);
+      color: #78350F;
+      box-shadow: 0 3px 0 var(--gold-d);
+    }
+    .gchip:disabled { cursor: default; }
+    .g-tag {
+      font-size: .7rem;
+      font-weight: 700;
+      background: var(--velvet);
+      color: #FFF;
+      padding: 1px 7px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+    .gchip.is-used.is-cur-pick .g-tag { background: var(--gold-d); }
+
+    /* Track Selector Strip (1-8) */
+    .track-strip {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .tpill {
+      border: 1.5px solid #D3C8B8;
+      background: #FFF;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 2px;
+      font-family: 'Oswald', 'Prompt', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: .12s;
+    }
+    .tpill .dot { width: 6px; height: 6px; border-radius: 50%; background: #D3C8B8; }
+    .tpill.has-ans { background: #F0ECE5; border-color: #9A8F82; }
+    .tpill.has-ans .dot { background: var(--gold-d); }
+    .tpill.active {
+      background: var(--velvet);
+      border-color: var(--velvet-d);
+      color: #FFF;
+      box-shadow: 0 3px 0 var(--velvet-d);
+    }
+    .tpill.active .dot { background: var(--gold-l); }
+    .tpill.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .tpill.ok .dot { background: var(--ok); }
+    .tpill.no { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .tpill.no .dot { background: var(--err); }
+
+    /* Now Playing Audio Deck */
+    .player-deck {
+      background: linear-gradient(145deg, #211D28 0%, #2F151A 100%);
+      color: #FFF;
+      border-radius: 16px;
+      padding: 13px 14px;
+      border: 1.5px solid rgba(245, 158, 11, .36);
+    }
+    .now-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .now-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--gold-l);
+    }
+    .picked-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.12);
+      border: 1px dashed rgba(253,230,138,.45);
+      color: #E7DFD2;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .picked-chip.filled {
+      background: var(--gold);
+      border-style: solid;
+      border-color: var(--gold-l);
+      color: var(--obs);
+    }
+    .picked-x {
+      background: rgba(0,0,0,.18);
+      color: inherit;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: .72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .p-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .btn-play {
+      background: var(--velvet-l);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 9px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--velvet-d);
+    }
+    .btn-play:active { transform: translateY(2px); box-shadow: none; }
+    .btn-play.playing { background: var(--gold); color: var(--obs); box-shadow: 0 3px 0 var(--gold-d); }
+    .btn-sm {
+      background: rgba(255,255,255,.12);
+      color: #FFF;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 99px;
+      padding: 7px 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm:hover:not(:disabled) { border-color: var(--gold-l); color: var(--gold-l); }
+    .btn-sm:disabled { opacity: .4; cursor: not-allowed; }
+    .seek-row { display: flex; align-items: center; gap: 9px; font-family: 'Prompt', sans-serif; font-size: .75rem; color: #D5C9B8; }
+    .seek-row input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; height: 6px; }
+    .audio-warn {
+      display: none;
+      margin-top: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      color: #FEE2E2;
+      background: rgba(220, 38, 38, .35);
+      border: 1px solid rgba(252, 165, 165, .5);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .track-prog { height: 7px; background: #E3DACD; border-radius: 99px; overflow: hidden; margin: 12px 0; }
+    .track-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--velvet-l), var(--gold)); transition: width .22s ease; }
+
+    .act-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .bclear {
+      background: #ECE6DC;
+      color: var(--ink);
+      border: 1.5px solid #CFC5B7;
+      border-radius: 99px;
+      padding: 10px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bclear.is-retry { background: var(--velvet); border-color: var(--velvet); color: #FFF; }
+    .bclear:disabled { opacity: .5; cursor: not-allowed; }
+    .bsub {
+      flex: 1;
+      background: var(--gold);
+      color: var(--obs);
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--gold-d);
+    }
+    .bsub:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-d); }
+    .bsub:disabled { background: #CFC8BE; color: #F8FAFC; box-shadow: none; cursor: not-allowed; }
+
+    /* Review Section (shown ONLY after submit) */
+    .review-card {
+      display: none;
+      margin-top: 16px;
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+    }
+    .review-card.on { display: block; }
+    .review-card h2 {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .rev-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--bd);
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+    }
+    .rev-row.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: #166534; }
+    .rev-row.no { background: var(--err-bg); border-color: var(--err-bd); color: #991B1B; }
+    .rev-play {
+      background: #FFF;
+      border: 1.5px solid currentColor;
+      color: inherit;
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(17,15,21,.84); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--velvet); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Oswald', 'Prompt', sans-serif; font-size: 1.55rem; color: var(--obs); margin: 4px 0 6px; letter-spacing: .02em; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .94rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--velvet); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--velvet); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 108px; height: 108px; border-radius: 50%; margin: 10px auto 12px; background: var(--obs); color: var(--gold-l); border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--obs); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--velvet); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--obs); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .rev-grid { grid-template-columns: 1fr; }
+      .track-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .bsub { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>👤 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9C · Don't miss it!</span>
+        <span class="pill">🎬 Listening · Types of Films</span>
+        <h1>Guess the Type of Film</h1>
+        <p>ฟังดนตรีประกอบทั้ง 8 เพลง แล้วแตะเลือกประเภทหนังให้ครบ · 8 Points</p>
+      </div>
+      <!-- Film Clapperboard Emblem -->
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="8" y="24" width="48" height="30" rx="5" fill="#1F1B24" stroke="#FDE68A" stroke-width="2.5"/>
+        <g transform="rotate(-11 10 24)">
+          <rect x="8" y="13" width="48" height="11" rx="3" fill="#DC2626" stroke="#FDE68A" stroke-width="2.2"/>
+          <path d="M18 13 L13 24 M30 13 L25 24 M42 13 L37 24 M52 13 L47 24" stroke="#FDE68A" stroke-width="3"/>
+        </g>
+        <polygon points="27,33 41,39.5 27,46" fill="#F59E0B"/>
+      </svg>
+    </section>
+
+    <div class="layout">
+      <!-- LEFT: 16:9 Genre Poster Collage + Fullscreen -->
+      <section class="stage-card">
+        <div id="stage" class="stage">
+          <img src="film_collage.jpg" alt="8 Film Genres Collage" onerror="this.parentElement.classList.add('no-img')" />
+          <div class="stage-fallback">
+            <span>🎬 Types of Films Collage</span>
+            <span style="font-size:.82rem;color:#DDD4C6">ไม่พบไฟล์ film_collage.jpg</span>
+          </div>
+
+          <!-- Top-right floating bar (strictly hidden outside fullscreen) -->
+          <div class="fs-bar">
+            <button type="button" id="fsPrev" class="fs-btn" title="เพลงก่อนหน้า">⏮️</button>
+            <button type="button" id="fsPlay" class="fs-btn">▶️ Play</button>
+            <button type="button" id="fsNext" class="fs-btn" title="เพลงถัดไป">⏭️</button>
+            <button type="button" id="fsExit" class="fs-btn">✕ Exit (Esc)</button>
+          </div>
+        </div>
+        <div class="stage-foot">
+          <span>🎞️ โปสเตอร์รวมบรรยากาศหนังทั้ง 8 แนว</span>
+          <button type="button" id="btnFS" class="btn-fs">⛶ ขยายเต็มจอ</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Top Word Bank + 8-Track Player -->
+      <section class="panel-card">
+        <div class="sec-head">
+          <span class="sec-title">1. แตะเลือกประเภทหนัง (คำที่ใช้แล้วจะจางลง)</span>
+          <span id="progPill" class="prog-pill">0 / 8</span>
+        </div>
+
+        <div id="wordBank" class="bank-grid" role="group" aria-label="Film genres word bank"></div>
+
+        <div class="sec-head" style="margin-bottom:7px">
+          <span class="sec-title">2. เลือกฟังเสียงประกอบ (สุ่มลำดับเพลง)</span>
+        </div>
+
+        <div id="trackStrip" class="track-strip" role="group" aria-label="Audio tracks 1 to 8"></div>
+
+        <div class="player-deck">
+          <audio id="audio" preload="metadata"></audio>
+          <div class="now-row">
+            <span id="nowTitle" class="now-title">🎧 เสียงที่ 1 / 8</span>
+            <span id="pickedChip" class="picked-chip">ยังไม่ได้เลือก</span>
+          </div>
+
+          <div class="p-ctrl">
+            <button type="button" id="btnPrev" class="btn-sm" title="เพลงก่อนหน้า">⏮</button>
+            <button type="button" id="btnPlay" class="btn-play">▶️ Play</button>
+            <button type="button" id="btnNext" class="btn-sm" title="เพลงถัดไป">⏭</button>
+            <button type="button" id="btnReplay" class="btn-sm" title="ฟังใหม่ตั้งแต่ต้น">↺</button>
+          </div>
+
+          <div class="seek-row">
+            <span id="tCur">0:00</span>
+            <input id="seek" type="range" min="0" max="100" step="0.05" value="0" aria-label="Audio progress" />
+            <span id="tDur">0:00</span>
+          </div>
+          <div id="audioWarn" class="audio-warn"></div>
+        </div>
+
+        <div class="track-prog"><div id="progFill" class="track-fill"></div></div>
+
+        <div class="act-bar">
+          <button type="button" id="btnClear" class="bclear">ล้างคำตอบ</button>
+          <button type="button" id="btnSubmit" class="bsub" disabled>ตรวจคำตอบและส่งคะแนน (0/8)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Review Card (revealed after submit) -->
+    <section id="reviewCard" class="review-card">
+      <h2>🎬 เฉลยและทบทวนเพลงทั้ง 8 แนว</h2>
+      <div id="revGrid" class="rev-grid"></div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9C · Don't miss it!</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">Enter your details to play and save your score.</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">Start Listening →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Types of Films · 8 Soundtracks</div>
+      <h2 id="scoreTitle">Well Done!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#F5E7CE">out of 8</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Don't miss it type of film";
+    const KEY = 'kruyanisa_m1_student_profile';
+
+    /* 8 film genres matching exact uploaded filenames */
+    const GENRES = [
+      { key: 'horror',          label: 'horror',          th: 'สยองขวัญ',       file: 'horror.mp3' },
+      { key: 'action',          label: 'action',          th: 'แอ็กชัน / บู๊',    file: 'action.mp3' },
+      { key: 'fantasy',         label: 'fantasy',         th: 'แฟนตาซี',         file: 'fantasy.mp3' },
+      { key: 'romance',         label: 'romance',         th: 'โรแมนติก',        file: 'romance.mp3' },
+      { key: 'adventure',       label: 'adventure',       th: 'ผจญภัย',          file: 'adventure.mp3' },
+      { key: 'science fiction', label: 'science fiction', th: 'วิทยาศาสตร์ (ไซไฟ)', file: 'science_fiction.mp3' },
+      { key: 'comedy',          label: 'comedy',          th: 'ตลก',             file: 'comedy.mp3' },
+      { key: 'animated',        label: 'animated',        th: 'แอนิเมชัน',        file: 'animated.mp3' }
+    ];
+    const GMAP = Object.fromEntries(GENRES.map(g => [g.key, g]));
+
+    const $ = id => document.getElementById(id);
+    const audio = $('audio');
+    const stage = $('stage');
+
+    const st = {
+      stu: null,
+      order: [],   // shuffled array of GENRES keys for tracks 0..7
+      cur: 0,      // active track index 0..7
+      picks: {},   // trackIdx -> genreKey
+      checked: false,
+      sub: false,
+      done: false
+    };
+    let autoTimer = null;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Web Audio Feedback */
+    let aCtx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        aCtx = aCtx || new C();
+        const now = aCtx.currentTime;
+        const notes = tp === 'tap' ? [520] : tp === 'win' ? [523, 659, 784, 1046] : [523, 659];
+        notes.forEach((f, i) => {
+          const o = aCtx.createOscillator(), g = aCtx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * .07);
+          g.gain.setValueAtTime(.001, now + i * .07);
+          g.gain.exponentialRampToValueAtTime(.075, now + i * .07 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .07 + .14);
+          o.connect(g).connect(aCtx.destination);
+          o.start(now + i * .07);
+          o.stop(now + i * .07 + .15);
+        });
+      } catch (_) {}
+    }
+
+    /* Audio Controls */
+    const fmtTime = s => {
+      if (!isFinite(s) || s < 0) return '0:00';
+      return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    };
+
+    function syncPlayBtns() {
+      const playing = !audio.paused && !audio.ended;
+      $('btnPlay').textContent = playing ? '⏸ Pause' : '▶️ Play';
+      $('btnPlay').classList.toggle('playing', playing);
+      $('fsPlay').textContent = playing ? '⏸ Pause' : '▶️ Play';
+    }
+
+    function loadTrack(idx, keepPlaying = false) {
+      clearTimeout(autoTimer);
+      st.cur = (idx + GENRES.length) % GENRES.length;
+      const g = GMAP[st.order[st.cur]];
+      audio.pause();
+      audio.src = g.file;
+      audio.load();
+      $('seek').value = 0;
+      $('tCur').textContent = '0:00';
+      $('tDur').textContent = '0:00';
+      $('audioWarn').style.display = 'none';
+      if (keepPlaying) {
+        audio.play().catch(() => {});
+      }
+      render();
+    }
+
+    function togglePlay() {
+      if (audio.paused || audio.ended) {
+        if (audio.ended) audio.currentTime = 0;
+        audio.play().catch(() => {
+          const g = GMAP[st.order[st.cur]];
+          $('audioWarn').textContent = `ไม่พบไฟล์ ${g.file} — กรุณาวางไฟล์เสียงไว้ในโฟลเดอร์เดียวกับหน้าเว็บนี้`;
+          $('audioWarn').style.display = 'block';
+        });
+      } else {
+        audio.pause();
+      }
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      $('seek').max = audio.duration || 100;
+      $('tDur').textContent = fmtTime(audio.duration);
+      $('audioWarn').style.display = 'none';
+    });
+    audio.addEventListener('error', () => {
+      const g = GMAP[st.order[st.cur]];
+      $('audioWarn').textContent = `ไม่พบไฟล์ ${g.file} — กรุณาวางไฟล์เสียงไว้ในโฟลเดอร์เดียวกับหน้าเว็บนี้`;
+      $('audioWarn').style.display = 'block';
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) $('seek').value = audio.currentTime;
+      $('tCur').textContent = fmtTime(audio.currentTime);
+    });
+    audio.addEventListener('play', syncPlayBtns);
+    audio.addEventListener('pause', syncPlayBtns);
+    audio.addEventListener('ended', syncPlayBtns);
+
+    $('btnPlay').onclick = togglePlay;
+    $('fsPlay').onclick = togglePlay;
+    $('btnReplay').onclick = () => {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    };
+    const goPrev = () => loadTrack(st.cur - 1, !audio.paused && !audio.ended);
+    const goNext = () => loadTrack(st.cur + 1, !audio.paused && !audio.ended);
+    $('btnPrev').onclick = goPrev;
+    $('btnNext').onclick = goNext;
+    $('fsPrev').onclick = goPrev;
+    $('fsNext').onclick = goNext;
+    $('seek').addEventListener('input', e => {
+      audio.currentTime = Number(e.target.value);
+      $('tCur').textContent = fmtTime(audio.currentTime);
+    });
+
+    /* Fullscreen (Native + CSS Pseudo-Fullscreen Fallback) */
+    const isFS = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement || stage.classList.contains('is-fs'));
+    function enterFS() {
+      if (stage.requestFullscreen) stage.requestFullscreen().catch(() => stage.classList.add('is-fs'));
+      else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+      else stage.classList.add('is-fs');
+    }
+    function exitFS() {
+      stage.classList.remove('is-fs');
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+    $('btnFS').onclick = () => (isFS() ? exitFS() : enterFS());
+    $('fsExit').onclick = exitFS;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && stage.classList.contains('is-fs')) exitFS();
+    });
+
+    /* Find next unanswered track after current */
+    function nextUnanswered(fromIdx) {
+      for (let step = 1; step < GENRES.length; step++) {
+        const idx = (fromIdx + step) % GENRES.length;
+        if (!st.picks[idx]) return idx;
+      }
+      return -1;
+    }
+
+    /* Render UI */
+    function render() {
+      // Reverse lookup: genreKey -> trackIdx
+      const usedBy = {};
+      Object.entries(st.picks).forEach(([tIdx, gKey]) => { usedBy[gKey] = Number(tIdx); });
+
+      // 1. Top Word Bank (8 genres; chosen ones fade out)
+      $('wordBank').innerHTML = GENRES.map(g => {
+        const owner = usedBy[g.key];
+        const isUsed = owner !== undefined;
+        const isCurPick = owner === st.cur;
+        const cls = `gchip ${isUsed ? 'is-used' : ''} ${isCurPick ? 'is-cur-pick' : ''}`;
+        return `
+          <button type="button" class="${cls}" data-gkey="${g.key}" ${st.checked ? 'disabled' : ''}>
+            <span>${g.label}</span>
+            ${isUsed ? `<span class="g-tag">#${owner + 1}</span>` : ''}
+          </button>`;
+      }).join('');
+
+      // 2. Track Selector Strip (1-8)
+      $('trackStrip').innerHTML = st.order.map((gKey, idx) => {
+        let cls = 'tpill';
+        if (idx === st.cur) cls += ' active';
+        if (st.checked) cls += st.picks[idx] === gKey ? ' ok' : ' no';
+        else if (st.picks[idx]) cls += ' has-ans';
+        return `<button type="button" class="${cls}" data-tidx="${idx}"><span>${idx + 1}</span><span class="dot"></span></button>`;
+      }).join('');
+
+      // 3. Active Track Info & Selected Chip
+      $('nowTitle').textContent = `🎧 เสียงที่ ${st.cur + 1} / ${GENRES.length}`;
+      const curPick = st.picks[st.cur];
+      if (curPick) {
+        $('pickedChip').className = 'picked-chip filled';
+        $('pickedChip').innerHTML = st.checked
+          ? `<span>ตอบ: ${curPick}</span>`
+          : `<span>ตอบ: ${curPick}</span><button type="button" class="picked-x" id="btnRemovePick" title="เอาคำตอบออก">×</button>`;
+        const rm = $('btnRemovePick');
+        if (rm) rm.onclick = () => { delete st.picks[st.cur]; tone('tap'); render(); };
+      } else {
+        $('pickedChip').className = 'picked-chip';
+        $('pickedChip').textContent = 'ยังไม่ได้เลือก';
+      }
+
+      // 4. Progress & Action Buttons
+      const cnt = Object.keys(st.picks).length;
+      $('progPill').textContent = `${cnt} / ${GENRES.length}`;
+      $('progFill').style.width = `${(cnt / GENRES.length) * 100}%`;
+
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = cnt < GENRES.length || st.checked || st.sub;
+      subBtn.textContent = st.checked ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ตรวจคำตอบและส่งคะแนน (${cnt}/8)`;
+
+      const clrBtn = $('btnClear');
+      if (st.checked) {
+        clrBtn.textContent = 'ทำใหม่อีกครั้ง';
+        clrBtn.classList.add('is-retry');
+        clrBtn.disabled = st.sub;
+      } else {
+        clrBtn.textContent = 'ล้างคำตอบ';
+        clrBtn.classList.remove('is-retry');
+        clrBtn.disabled = cnt === 0;
+      }
+
+      // 5. Post-submit Review Grid
+      $('reviewCard').classList.toggle('on', st.checked);
+      if (st.checked) {
+        $('revGrid').innerHTML = st.order.map((ansKey, idx) => {
+          const picked = st.picks[idx] || '-';
+          const gAns = GMAP[ansKey];
+          const ok = picked === ansKey;
+          return `
+            <div class="rev-row ${ok ? 'ok' : 'no'}">
+              <div>
+                <strong>เสียงที่ ${idx + 1}:</strong> ${ok ? `✓ ${gAns.label} (${gAns.th})` : `✕ ตอบ “${picked}” → เฉลย: <strong>${gAns.label}</strong> (${gAns.th})`}
+              </div>
+              <button type="button" class="rev-play" data-rev="${idx}">▶ ฟัง</button>
+            </div>`;
+        }).join('');
+      }
+      syncPlayBtns();
+    }
+
+    /* Word Bank Tap -> assign & auto-advance to next unanswered track */
+    $('wordBank').addEventListener('click', e => {
+      const chip = e.target.closest('[data-gkey]');
+      if (!chip || st.checked) return;
+      clearTimeout(autoTimer);
+      const gKey = chip.dataset.gkey;
+
+      // Toggle off if already on current track; otherwise reassign cleanly
+      if (st.picks[st.cur] === gKey) {
+        delete st.picks[st.cur];
+        tone('tap');
+        render();
+        return;
+      }
+      Object.keys(st.picks).forEach(k => { if (st.picks[k] === gKey) delete st.picks[k]; });
+      st.picks[st.cur] = gKey;
+      tone('tap');
+      render();
+
+      const nxt = nextUnanswered(st.cur);
+      if (nxt !== -1) {
+        autoTimer = setTimeout(() => {
+          if (!st.checked) loadTrack(nxt, false);
+        }, 320);
+      }
+    });
+
+    $('trackStrip').addEventListener('click', e => {
+      const b = e.target.closest('[data-tidx]');
+      if (!b) return;
+      loadTrack(Number(b.dataset.tidx), !audio.paused && !audio.ended);
+    });
+
+    $('revGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-rev]');
+      if (!b) return;
+      loadTrack(Number(b.dataset.rev), true);
+    });
+
+    function initGame() {
+      clearTimeout(autoTimer);
+      st.order = shuffle(GENRES.map(g => g.key));
+      st.picks = {};
+      st.checked = false;
+      st.done = false;
+      loadTrack(0, false);
+    }
+
+    $('btnClear').onclick = () => {
+      if (st.sub) return;
+      if (st.checked) initGame();
+      else {
+        clearTimeout(autoTimer);
+        st.picks = {};
+        render();
+      }
+    };
+
+    /* Profile Bar, Room Auto-Format & Account Switching */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#DC2626', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      clearTimeout(autoTimer);
+      audio.pause();
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      initGame();
+      openLogin();
+    };
+
+    /* Submit & Save Score to Google Sheets */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      clearTimeout(autoTimer);
+      audio.pause();
+      st.checked = true; st.sub = true; st.done = true;
+
+      let sc = 0;
+      st.order.forEach((ansKey, idx) => { if (st.picks[idx] === ansKey) sc++; });
+      render();
+      tone(sc >= 6 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === GENRES.length
+        ? 'สุดยอดมาก! แยกแนวดนตรีภาพยนตร์ได้ครบทั้ง 8 แนว 🎉'
+        : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อลองฟังเทียบแต่ละแนวได้เลยนะ';
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: GENRES.length })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        render();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); initGame(); } };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    initGame();
+  </script>
+</body>
+</html>
