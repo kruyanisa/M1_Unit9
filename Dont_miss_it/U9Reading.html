@@ -679,15 +679,15 @@
       </svg>
     </section>
 
-    <!-- Dual-Track Audio Player: fantasy.mp3 (5s fade-out intro) -> review.mp3 -->
+    <!-- Dual-Track Audio Player: fantasy.mp3 (5s fade-out intro) -> fantastic_beasts.mp3 -->
     <section class="audio-card" aria-label="Audio Player">
       <audio id="audioIntro" src="fantasy.mp3" preload="metadata"></audio>
-      <audio id="audioReview" src="review.mp3" preload="metadata"></audio>
+      <audio id="audioReview" src="fantastic_beasts.mp3" preload="metadata"></audio>
 
       <div class="aud-top">
         <div class="aud-title">
           <span>🎧 Film Review Audio</span>
-          <span id="trackLabel" class="aud-badge intro">Intro · fantasy.mp3 → review.mp3</span>
+          <span id="trackLabel" class="aud-badge intro">Intro · fantasy.mp3 → fantastic_beasts.mp3</span>
         </div>
         <div class="aud-ctrl">
           <button type="button" id="btnPlay" class="btn-play">▶️ Play</button>
@@ -703,7 +703,7 @@
       </div>
 
       <div id="audioWarn" class="aud-warn">
-        <span id="warnText">ไม่พบไฟล์ review.mp3 — กรุณาวางไฟล์เสียงคู่กับหน้าเว็บนี้</span>
+        <span id="warnText">ไม่พบไฟล์ fantastic_beasts.mp3 — กรุณาวางไฟล์เสียงคู่กับหน้าเว็บนี้</span>
         <button type="button" id="btnTtsFallback" class="btn-tts">🔊 ฟังเสียงจำลอง (TTS)</button>
       </div>
     </section>
@@ -808,7 +808,7 @@
 
     /* Dual-track cinematic intro timing (seconds) */
     const FADE_START   = 3.5; // fantasy.mp3 stays 100% from 0–3.5s
-    const REVIEW_START = 4.2; // review.mp3 smoothly enters at 4.2s
+    const REVIEW_START = 4.2; // fantastic_beasts.mp3 smoothly enters at 4.2s
     const INTRO_END    = 5.0; // fantasy.mp3 fades to 0% and stops at 5.0s
 
     const CIRCLED = ['', '①', '②', '③', '④', '⑤'];
@@ -900,7 +900,7 @@
     }
 
     /* ============================================================
-       DUAL-TRACK AUDIO ENGINE (fantasy.mp3 fade-out -> review.mp3)
+       DUAL-TRACK AUDIO ENGINE (fantasy.mp3 fade-out -> fantastic_beasts.mp3)
        ============================================================ */
     let introFailed = false;
     let reviewFailed = false;
@@ -961,7 +961,7 @@
         lbl.textContent = timeline >= FADE_START ? 'Intro Fading…' : 'Intro · fantasy.mp3';
       } else {
         lbl.className = 'aud-badge';
-        lbl.textContent = 'Reading · review.mp3';
+        lbl.textContent = 'Reading · fantastic_beasts.mp3';
       }
     }
 
@@ -1118,7 +1118,7 @@
     $('btnSkipIntro').onclick = () => { seekTo(getReviewOffset()); if (!isPlaying) startPlayback(); };
     $('seek').addEventListener('input', e => seekTo(Number(e.target.value)));
 
-    /* Optional TTS Fallback if review.mp3 hasn't been uploaded yet */
+    /* Optional TTS Fallback if fantastic_beasts.mp3 hasn't been uploaded yet */
     $('btnTtsFallback').onclick = () => {
       if (!('speechSynthesis' in window)) return;
       stopAllAudio();
