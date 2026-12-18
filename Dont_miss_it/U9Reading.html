@@ -127,6 +127,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .aud-badge {
       font-size: .7rem;
@@ -336,7 +337,7 @@
     }
     .fs-btn:hover { background: var(--brass-m); border-color: var(--brass-l); color: var(--obs); }
 
-    .review-meta { flex: 1; min-width: 0; }
+    .review-meta { flex: 1; min-width: 0; text-align: left; }
     .now-showing {
       display: inline-block;
       font-family: 'Prompt', sans-serif;
@@ -361,17 +362,24 @@
       margin-top: 10px;
     }
 
-    /* Evidence Spans ①–⑤ */
+    /* Evidence Spans 1–5 (crisp high-contrast digits & clean wrapping) */
     .ev {
       cursor: pointer;
       border-bottom: 2.5px solid var(--brass);
       background: rgba(245, 158, 11, .11);
       border-radius: 5px;
-      padding: 1px 4px 1px 2px;
+      padding: 1px 4px;
       transition: background .16s ease, box-shadow .16s ease, border-color .16s ease;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
     }
+    .ev[data-ev="1"] {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-align: left;
+    }
+    .ev-lead { white-space: nowrap; }
     .ev:hover { background: rgba(245, 158, 11, .24); }
     .ev.ev-used {
       background: rgba(15, 118, 110, .12);
@@ -397,63 +405,72 @@
     }
 
     .ev-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-block;
+      text-align: center;
       font-family: 'Prompt', sans-serif;
-      font-size: .72rem;
+      font-size: .88rem;
       font-weight: 700;
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
+      line-height: 21px;
       border-radius: 50%;
-      background: var(--brass-m);
-      color: var(--obs);
-      margin-right: 4px;
-      vertical-align: 1px;
-      border: 1.5px solid #FFF;
+      background: var(--obs);
+      color: var(--brass-l);
+      margin-right: 5px;
+      vertical-align: middle;
+      border: 1.5px solid var(--brass-m);
       box-shadow: 0 1px 3px rgba(0,0,0,.22);
+      position: relative;
+      top: -1px;
     }
-    .ev.ev-used .ev-num { background: var(--teal); color: #FFF; }
-    .ev.ev-active-pick .ev-num { background: var(--brass-d); color: #FDE68A; }
-    .ev.ev-ok .ev-num { background: var(--ok); color: #FFF; }
-    .ev.ev-no .ev-num { background: var(--err); color: #FFF; }
+    .ev.ev-used .ev-num { background: var(--teal); color: #FFF; border-color: var(--teal-d); }
+    .ev.ev-active-pick .ev-num { background: var(--brass-d); color: #FDE68A; border-color: var(--brass-m); }
+    .ev.ev-ok .ev-num { background: var(--ok); color: #FFF; border-color: #166534; }
+    .ev.ev-no .ev-num { background: var(--err); color: #FFF; border-color: #991B1B; }
 
     .ev-qtag {
       display: inline-block;
       font-family: 'Prompt', sans-serif;
-      font-size: .66rem;
+      font-size: .68rem;
       font-weight: 700;
-      padding: 0 6px;
-      margin-left: 4px;
+      padding: 1px 7px;
+      margin-left: 5px;
       border-radius: 99px;
       background: #0F172A;
       color: var(--brass-l);
-      vertical-align: 1px;
+      vertical-align: middle;
+      line-height: 1.4;
     }
+    .ev-qtag[hidden] { display: none !important; }
     .ev.ev-ok .ev-qtag { background: var(--ok); color: #FFF; }
     .ev.ev-no .ev-qtag { background: var(--err); color: #FFF; }
 
+    .rv-head-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
     .rv-byline {
       font-family: 'Prompt', sans-serif;
-      font-size: .85rem;
+      font-size: .88rem;
       font-weight: 700;
       color: var(--brass-d);
-      display: block;
-      margin-bottom: 4px;
     }
     .rv-title {
       font-family: 'Cinzel', 'Sarabun', serif;
-      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      font-size: clamp(1.06rem, 2.2vw, 1.3rem);
       font-weight: 700;
       color: var(--obs);
-      line-height: 1.3;
+      line-height: 1.32;
       display: block;
     }
     .rv-body {
       font-family: 'Sarabun', sans-serif;
       font-size: 1.03rem;
       color: #1F2429;
-      line-height: 1.88;
+      line-height: 1.92;
       text-align: left;
     }
 
@@ -543,11 +560,11 @@
     .nbtn {
       border: 2px solid #D1C2A4;
       background: #FFFFFF;
-      color: var(--ink);
+      color: var(--obs);
       border-radius: 11px;
-      padding: 7px 2px;
+      padding: 8px 2px;
       font-family: 'Prompt', sans-serif;
-      font-size: .92rem;
+      font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 3px 0 #D1C2A4;
@@ -641,9 +658,9 @@
     @media (max-width: 580px) {
       .hero { padding: 15px 16px; }
       .hero-ico { display: none; }
-      .poster-wrap { flex-direction: column; align-items: center; text-align: center; }
+      .poster-wrap { flex-direction: column; align-items: center; }
+      .review-meta { width: 100%; }
       .stage { width: min(220px, 72vw); }
-      .scan-tip { text-align: left; }
       .bsub { width: 100%; }
     }
   </style>
@@ -664,9 +681,9 @@
     <section class="hero">
       <div>
         <span class="pill">M.1 · Unit 9C · Don't miss it!</span>
-        <span class="pill">📖 Reading &amp; Listening · Scan ①–⑤</span>
+        <span class="pill">📖 Reading &amp; Listening · Scan 1–5</span>
         <h1>Film Review Reading</h1>
-        <p>อ่านและฟังรีวิวหนัง แล้วจับคู่หมายเลข ①–⑤ ที่ขีดเส้นใต้ให้ตรงกับคำถามทั้ง 5 ข้อ</p>
+        <p>อ่านและฟังรีวิวหนัง แล้วจับคู่หมายเลข 1–5 ที่ขีดเส้นใต้ให้ตรงกับคำถามทั้ง 5 ข้อ</p>
       </div>
       <!-- Antique Brass Magic Suitcase Emblem -->
       <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -709,7 +726,7 @@
     </section>
 
     <div class="layout">
-      <!-- LEFT: Vertical 2:3 Poster + Parchment Review Text with ①-⑤ Evidence -->
+      <!-- LEFT: Vertical 2:3 Poster + Parchment Review Text with 1-5 Evidence -->
       <section class="review-shell" id="readingCard">
         <div class="review-inner-frame">
           <div class="poster-wrap">
@@ -730,24 +747,27 @@
 
             <div class="review-meta">
               <span class="now-showing">Now Showing · 1926</span>
-              <span class="ev" data-ev="1" role="button" tabindex="0">
-                <span class="ev-num">①</span><span class="ev-qtag" data-qtag="1" hidden></span>
-                <span class="rv-byline">by Adam Walker</span>
+              <div class="ev" data-ev="1" role="button" tabindex="0">
+                <div class="rv-head-row">
+                  <span class="ev-num">1</span>
+                  <span class="rv-byline">by Adam Walker</span>
+                  <span class="ev-qtag" data-qtag="1" hidden></span>
+                </div>
                 <span class="rv-title"><em>Fantastic Beasts and Where to Find Them</em></span>
-              </span>
+              </div>
               <div class="scan-tip">
-                💡 แตะเลือกข้อคำถามด้านขวา แล้วกดเลข <strong>①–⑤</strong> <em>หรือ</em> แตะตรงข้อความขีดเส้นใต้ในบทอ่านเพื่อจับคู่ได้เลยครับ
+                💡 แตะเลือกข้อคำถามด้านขวา แล้วกดเลข <strong>1–5</strong> <em>หรือ</em> แตะตรงข้อความขีดเส้นใต้ในบทอ่านเพื่อจับคู่ได้เลยครับ
               </div>
             </div>
           </div>
 
           <p class="rv-body">
             The year is 1926, and
-            <span class="ev" data-ev="2" role="button" tabindex="0"><span class="ev-num">②</span>Newt Scamander (Eddie Redmayne)<span class="ev-qtag" data-qtag="2" hidden></span></span>
+            <span class="ev" data-ev="2" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">2</span>Newt</span> Scamander (Eddie Redmayne)<span class="ev-qtag" data-qtag="2" hidden></span></span>
             has just finished a worldwide trip to
-            <span class="ev" data-ev="3" role="button" tabindex="0"><span class="ev-num">③</span>find and record amazing magical creatures.<span class="ev-qtag" data-qtag="3" hidden></span></span>
-            <span class="ev" data-ev="4" role="button" tabindex="0"><span class="ev-num">④</span>Arriving in New York for a quick stopover, he might have come and gone without anything happening, were it not for a No-Maj (American for Muggle) named Jacob, a lost magical case, and the escape of some of Newt's fantastic beasts, which could mean trouble for both the wizarding and No-Maj worlds.<span class="ev-qtag" data-qtag="4" hidden></span></span>
-            <span class="ev" data-ev="5" role="button" tabindex="0"><span class="ev-num">⑤</span>The special effects are great and the film is very exciting. It's a great film for the whole family.<span class="ev-qtag" data-qtag="5" hidden></span></span>
+            <span class="ev" data-ev="3" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">3</span>find</span> and record amazing magical creatures.<span class="ev-qtag" data-qtag="3" hidden></span></span>
+            <span class="ev" data-ev="4" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">4</span>Arriving</span> in New York for a quick stopover, he might have come and gone without anything happening, were it not for a No-Maj (American for Muggle) named Jacob, a lost magical case, and the escape of some of Newt's fantastic beasts, which could mean trouble for both the wizarding and No-Maj worlds.<span class="ev-qtag" data-qtag="4" hidden></span></span>
+            <span class="ev" data-ev="5" role="button" tabindex="0"><span class="ev-lead"><span class="ev-num">5</span>The</span> special effects are great and the film is very exciting. It's a great film for the whole family.<span class="ev-qtag" data-qtag="5" hidden></span></span>
             Don't miss it!
           </p>
         </div>
@@ -756,7 +776,7 @@
       <!-- RIGHT: 5 Shuffled Scanning Questions -->
       <section class="q-panel">
         <div class="sec-head">
-          <span class="sec-title">จับคู่คำถามกับหมายเลข ①–⑤ ในบทอ่าน</span>
+          <span class="sec-title">จับคู่คำถามกับหมายเลข 1–5 ในบทอ่าน</span>
           <span id="progPill" class="prog-pill">0 / 5</span>
         </div>
         <div class="track"><div id="progFill" class="fill"></div></div>
@@ -811,7 +831,7 @@
     const REVIEW_START = 4.2; // fantastic_beasts.mp3 smoothly enters at 4.2s
     const INTRO_END    = 5.0; // fantasy.mp3 fades to 0% and stops at 5.0s
 
-    const CIRCLED = ['', '①', '②', '③', '④', '⑤'];
+    const NUMS = ['', '1', '2', '3', '4', '5'];
 
     const REVIEW_SCRIPT =
       "Fantastic Beasts and Where to Find Them, by Adam Walker. " +
@@ -906,7 +926,7 @@
     let reviewFailed = false;
     let reviewUnlocked = false;
     let isPlaying = false;
-    let timeline = 0;       // unified seconds (0..totalDur)
+    let timeline = 0;
     let lastTs = 0;
     let rafId = null;
     let introGainNode = null;
@@ -987,7 +1007,6 @@
       if (t <= FADE_START) return 1;
       if (t >= INTRO_END) return 0;
       const ratio = (t - FADE_START) / (INTRO_END - FADE_START);
-      // Smooth exponential-feeling fade curve
       return Math.pow(1 - ratio, 1.8);
     }
 
@@ -997,14 +1016,12 @@
       lastTs = now;
 
       const offset = getReviewOffset();
-      // Advance master timeline (lock to reviewAudio once playing)
       if (!reviewFailed && !reviewAudio.paused && !reviewAudio.ended && timeline >= offset) {
         timeline = offset + reviewAudio.currentTime;
       } else {
         timeline += dt;
       }
 
-      // Intro envelope & stop
       if (!introFailed && timeline < INTRO_END) {
         setIntroVol(computeIntroGain(timeline));
       } else if (!introAudio.paused) {
@@ -1012,7 +1029,6 @@
         introAudio.pause();
       }
 
-      // Start review smoothly at offset (4.2s)
       if (!reviewFailed && timeline >= offset && reviewAudio.paused && !reviewAudio.ended) {
         const target = Math.max(0, timeline - offset);
         if (Math.abs(reviewAudio.currentTime - target) > 0.25) {
@@ -1043,7 +1059,6 @@
       const tot = getTotalDur();
       if (tot > 0 && timeline >= tot - 0.1) timeline = 0;
 
-      // Unlock reviewAudio inside the user click gesture for reliable iOS/mobile playback at 4.2s
       if (!reviewUnlocked && !reviewFailed && timeline < offset) {
         reviewUnlocked = true;
         reviewAudio.muted = true;
@@ -1149,7 +1164,7 @@
     });
 
     /* ============================================================
-       OPTION B: MATCHING QUESTIONS TO EVIDENCE ①–⑤
+       MATCHING QUESTIONS TO EVIDENCE 1–5
        ============================================================ */
     function initGame() {
       st.questions = shuffle(BASE_QUESTIONS);
@@ -1165,20 +1180,17 @@
       const q = st.questions[qIdx];
       if (!q) return;
 
-      // Toggle off if already selected on the same question
       if (st.picks[q.id] === evNum) {
         delete st.picks[q.id];
         tone('tap');
         render();
         return;
       }
-      // Enforce 1-to-1 matching: free evNum from any other question
       Object.keys(st.picks).forEach(k => { if (st.picks[k] === evNum) delete st.picks[k]; });
       st.picks[q.id] = evNum;
       st.activeIdx = qIdx;
       tone('tap');
 
-      // Move active focus gently to the next unanswered question
       const nxt = st.questions.findIndex((item, i) => i > qIdx && !st.picks[item.id]);
       const wrap = st.questions.findIndex(item => !st.picks[item.id]);
       if (nxt !== -1) st.activeIdx = nxt;
@@ -1188,7 +1200,6 @@
     }
 
     function render() {
-      // Build reverse map: evNum -> display label (e.g. "Q1")
       const evOwner = {};
       st.questions.forEach((q, idx) => {
         const picked = st.picks[q.id];
@@ -1197,7 +1208,7 @@
       const activeQ = st.questions[st.activeIdx];
       const activePickedEv = activeQ ? st.picks[activeQ.id] : null;
 
-      // 1. Update Reading Passage Underlines ①–⑤
+      /* 1. Update Reading Passage Underlines 1–5 */
       document.querySelectorAll('.ev[data-ev]').forEach(el => {
         const evNum = Number(el.dataset.ev);
         const owner = evOwner[evNum];
@@ -1218,7 +1229,7 @@
         }
       });
 
-      // 2. Render 5 Question Cards
+      /* 2. Render 5 Question Cards */
       $('qList').innerHTML = st.questions.map((q, idx) => {
         const picked = st.picks[q.id];
         const isActive = !st.checked && idx === st.activeIdx;
@@ -1237,11 +1248,11 @@
             if (picked === num) bCls += ' picked';
             else if (usedElsewhere) bCls += ' used-other';
           }
-          return `<button type="button" class="${bCls}" data-qidx="${idx}" data-num="${num}" ${st.checked ? 'disabled' : ''}>${CIRCLED[num]}</button>`;
+          return `<button type="button" class="${bCls}" data-qidx="${idx}" data-num="${num}" ${st.checked ? 'disabled' : ''}>${NUMS[num]}</button>`;
         }).join('');
 
         const ansBox = st.checked
-          ? `<div class="q-ans">${ok ? `✓ ถูกต้อง (${CIRCLED[q.ev]})` : `✕ ตอบ ${picked ? CIRCLED[picked] : '-'} → เฉลย: <strong>${CIRCLED[q.ev]}</strong>`}<br /><strong>Model Answer:</strong> ${q.ans}</div>`
+          ? `<div class="q-ans">${ok ? `✓ ถูกต้อง (ข้อ ${NUMS[q.ev]})` : `✕ ตอบ ${picked ? NUMS[picked] : '-'} → เฉลย: <strong>ข้อ ${NUMS[q.ev]}</strong>`}<br /><strong>Model Answer:</strong> ${q.ans}</div>`
           : '';
 
         return `
@@ -1258,7 +1269,7 @@
           </article>`;
       }).join('');
 
-      // 3. Progress & Controls
+      /* 3. Progress & Controls */
       const cnt = Object.keys(st.picks).length;
       $('progPill').textContent = `${cnt} / 5`;
       $('progFill').style.width = `${(cnt / 5) * 100}%`;
@@ -1279,7 +1290,6 @@
       }
     }
 
-    /* Click handlers: Question cards & number buttons */
     $('qList').addEventListener('click', e => {
       if (st.checked) return;
       const numBtn = e.target.closest('[data-num]');
@@ -1294,7 +1304,6 @@
       }
     });
 
-    /* Click directly on underlined passage ①–⑤ */
     $('readingCard').addEventListener('click', e => {
       const evEl = e.target.closest('.ev[data-ev]');
       if (!evEl || st.checked) return;
@@ -1373,7 +1382,7 @@
       $('sVal').textContent = sc;
       $('sMsg').textContent = sc === 5
         ? 'สุดยอดมาก! หาหลักฐานในบทอ่านได้ครบทั้ง 5 ข้อ 🎉'
-        : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อดูคำตอบเต็มและจุดอ้างอิง ①–⑤ นะ';
+        : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อดูคำตอบเต็มและจุดอ้างอิง 1–5 นะ';
 
       $('btnTry').disabled = true;
       $('btnTry').classList.add('lock');
