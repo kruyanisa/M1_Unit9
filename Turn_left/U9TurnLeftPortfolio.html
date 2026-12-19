@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Turn Left: Portfolio Roleplay — M.1 Unit 9E</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #E0F2FE;
+      --bg-2: #F0F9FF;
+      --card: #FFFFFF;
+      --card-2: #F8FAFC;
+      --bd: #BAE6FD;
+      --sky: #0284C7;
+      --sky-d: #0369A1;
+      --mint: #0D9488;
+      --mint-d: #0F766E;
+      --amber: #F59E0B;
+      --amber-d: #B45309;
+      --coral: #E11D48;
+      --coral-d: #9F1239;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #B91C1C;
+      --err-bg: #FEF2F2;
+      --ink: #0F172A;
+      --mut: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, .28) 0%, transparent 45%),
+        radial-gradient(circle at 88% 8%, rgba(52, 211, 153, .22) 0%, transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--sky-d); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid #38BDF8; }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.16); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: #FEF08A; }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.45); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--coral); border-color: var(--coral); }
+
+    /* Shell & Hero */
+    .shell { max-width: 960px; margin: 16px auto 48px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 55%, #14B8A6 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, .24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pill {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.45);
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: #FFFFFF;
+      margin-right: 6px;
+      margin-bottom: 5px;
+    }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.42rem, 4.2vw, 2.02rem); line-height: 1.15; }
+    .hero p { font-family: 'Prompt', sans-serif; font-size: .86rem; color: #E0F2FE; margin-top: 4px; }
+    .hero-ico { width: 62px; height: 62px; flex-shrink: 0; }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, .1);
+    }
+
+    /* Route Stepper */
+    .route-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .rtab {
+      background: var(--bg-2);
+      color: var(--mut);
+      border: 2px solid var(--bd);
+      border-radius: 15px;
+      padding: 10px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .rtab.on { background: #E0F2FE; border-color: var(--sky); color: var(--sky-d); }
+    .rtab.done { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pen-badge {
+      display: none;
+      font-size: .75rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--err-bg);
+      border: 1.5px solid #FCA5A5;
+      color: var(--err);
+    }
+    .pen-badge.on { display: inline-block; }
+    .track { height: 8px; background: #E0F2FE; border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0EA5E9, #10B981); transition: width .22s ease; }
+
+    /* Hold Mic Blinking Warning */
+    .hold-warn {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+      color: #B91C1C;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      animation: slowBlink 2.2s ease-in-out infinite;
+    }
+    @keyframes slowBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .45; }
+    }
+    .mic-warn {
+      display: none;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      color: #92400E;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      margin-bottom: 12px;
+    }
+    .mic-warn.on { display: block; }
+
+    /* Map with Blinking Start & Goal Markers */
+    .map-box {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2.5px solid #7DD3FC;
+      background: #F0F9FF;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+    .map-box img { width: 100%; height: auto; display: block; object-fit: contain; }
+    .marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: clamp(.66rem, 1.7vw, .8rem);
+      font-weight: 700;
+      color: #FFF;
+      border: 2px solid #FFF;
+      box-shadow: 0 4px 12px rgba(0,0,0,.35);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 5;
+    }
+    .marker.start { background: #0284C7; animation: mBlink 1.3s ease-in-out infinite; }
+    .marker.goal { background: #E11D48; animation: mBlink 1.3s ease-in-out infinite .35s; }
+    @keyframes mBlink {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.14); }
+    }
+
+    /* Role Cards (A: Ask / B: Give) */
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .rcard {
+      background: var(--card-2);
+      border: 2px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rcard.passed { border-color: var(--ok); background: var(--ok-bg); }
+    .rcard.listening { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(225, 29, 72, .2); }
+    .r-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .r-tag {
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: var(--sky);
+      color: #FFF;
+    }
+    .rcard.b .r-tag { background: var(--mint); }
+    .rcard.passed .r-tag { background: var(--ok); }
+    .r-stat { font-family: 'Prompt', sans-serif; font-size: .74rem; font-weight: 700; color: var(--mut); }
+    .rcard.passed .r-stat { color: var(--ok); }
+
+    .phrase-box {
+      background: #FFFFFF;
+      border: 1.5px dashed #94A3B8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: .98rem;
+      color: var(--ink);
+    }
+    .phrase-box strong { color: var(--sky-d); }
+    .hint-box {
+      display: none;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #FEF3C7;
+      border-left: 3px solid var(--amber);
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      color: #78350F;
+    }
+    .hint-box.on { display: block; }
+
+    .reply-box {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #F0FDFA;
+      border: 1.5px solid #5EEAD4;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      color: #115E59;
+    }
+    .reply-box.on { display: block; }
+
+    .said-box {
+      display: none;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+    }
+    .said-box.on { display: block; }
+    .said-box.ok { background: #DCFCE7; color: #166534; }
+    .said-box.no { background: var(--err-bg); color: var(--err); }
+    .said-box.live { background: #FFF1F2; color: var(--coral-d); border: 1px dashed #FDA4AF; }
+
+    .r-ctrl { display: flex; flex-wrap: wrap; gap: 7px; }
+    .btn-mic {
+      flex: 1;
+      background: var(--coral);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--coral-d);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+    }
+    .btn-mic.rec { background: #0F172A; color: #FCA5A5; transform: translateY(2px); box-shadow: 0 0 0 3px rgba(225, 29, 72, .45); }
+    .btn-tts {
+      background: var(--sky);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 8px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-hint {
+      background: #FEF3C7;
+      color: var(--amber-d);
+      border: 1.5px solid var(--amber);
+      border-radius: 99px;
+      padding: 7px 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-hint:disabled { opacity: .5; cursor: default; }
+    .btn-fb {
+      display: none;
+      background: var(--mint);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-fb.on { display: inline-block; }
+
+    /* Footer Actions */
+    .act-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .bsec {
+      background: #E2E8F0;
+      color: var(--ink);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 99px;
+      padding: 11px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bnext {
+      flex: 1;
+      background: var(--sky);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--sky-d);
+    }
+    .bsub {
+      flex: 1;
+      background: var(--ok);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #166534;
+    }
+    .bsub:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(15, 23, 42, .78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.32); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--sky); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.46rem; color: var(--ink); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .95rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--sky); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--sky); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 112px; height: 112px; border-radius: 50%; margin: 10px auto 12px; background: #F0F9FF; color: var(--sky-d); border: 4px solid #38BDF8; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; font-weight: 700; line-height: 1; }
+    .sbreak { font-size: .8rem; color: var(--mut); margin-top: 4px; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--ink); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--ok); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--ink); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 720px) { .role-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .bnext, .bsub { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>🧭 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9E · Portfolio</span>
+        <span class="pill">🎤 Random 2 Routes · 8 Points</span>
+        <h1>Directions Roleplay</h1>
+        <p>สุ่ม 2 เส้นทางจาก 6 จุด — ฝึกเป็น <strong>คนถามทาง (A)</strong> ให้ระบบตอบกลับ และ <strong>คนบอกทาง (B)</strong> ตามหมุดกระพริบ</p>
+      </div>
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="26" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="2.4"/>
+        <path d="M22 44 L30 22 L44 30 Z" fill="#FEF08A"/>
+        <circle cx="32" cy="32" r="4" fill="#0284C7"/>
+      </svg>
+    </section>
+
+    <section class="card">
+      <div class="route-bar">
+        <button type="button" id="rt0" class="rtab on">เส้นทางที่ 1: ...</button>
+        <button type="button" id="rt1" class="rtab">เส้นทางที่ 2: ...</button>
+      </div>
+
+      <div class="hud-row">
+        <span id="hudProg">ฝึกพูดผ่าน 0 / 4 รอบ (รอบละ 2 คะแนน · เต็ม 8)</span>
+        <span id="penBadge" class="pen-badge">หักคำใบ้ -0 คะแนน</span>
+      </div>
+      <div class="track"><div id="progFill" class="fill"></div></div>
+
+      <div id="holdWarn" class="hold-warn">⚠️ กดปุ่ม 🎤 ค้างไว้ตลอดตอนพูด พูดจบประโยคแล้วค่อยปล่อยนิ้วนะครับ!</div>
+      <div id="micWarn" class="mic-warn">⚠️ เบราว์เซอร์นี้ไม่รองรับไมค์ตรวจเสียง — กด <strong>🔊 ฟังตัวอย่าง</strong> แล้วกด <strong>✓ พูดตามแล้ว</strong> ได้ครับ</div>
+
+      <!-- Map with Blinking Start & Goal -->
+      <div class="map-box">
+        <img src="Isometric3D.jpg" alt="Town Map with Eldon Road, Alma Street, Bath Street, Berry Street" />
+        <div id="mStart" class="marker start" style="left:11%;top:22%">📍 You are here</div>
+        <div id="mGoal" class="marker goal" style="left:89%;top:22%">🏁 Goal</div>
+      </div>
+
+      <!-- Role A & Role B Cards -->
+      <div class="role-grid">
+        <!-- Role A: Ask Directions -->
+        <article id="cardA" class="rcard">
+          <div>
+            <div class="r-head">
+              <span class="r-tag">A · ถามทาง (ระบบตอบอัตโนมัติ)</span>
+              <span id="statA" class="r-stat">รอพูด</span>
+            </div>
+            <div class="phrase-box" style="margin-top:8px">
+              ถามว่า: <strong id="askPrompt">Excuse me, where's the newsagent's?</strong>
+            </div>
+            <div id="hintA" class="hint-box" style="margin-top:8px"></div>
+            <div id="replyA" class="reply-box" style="margin-top:8px"></div>
+            <div id="saidA" class="said-box" style="margin-top:8px"></div>
+          </div>
+          <div class="r-ctrl">
+            <button type="button" id="ttsA" class="btn-tts">🔊 ตัวอย่าง</button>
+            <button type="button" id="micA" class="btn-mic">🎤 กดค้างถามทาง</button>
+            <button type="button" id="hintAbtn" class="btn-hint">💡 คำใบ้ (-1)</button>
+            <button type="button" id="fbA" class="btn-fb">✓ พูดตามแล้ว</button>
+          </div>
+        </article>
+
+        <!-- Role B: Give Directions -->
+        <article id="cardB" class="rcard b">
+          <div>
+            <div class="r-head">
+              <span class="r-tag">B · บอกทาง (ดูหมุดกระพริบ)</span>
+              <span id="statB" class="r-stat">รอพูด</span>
+            </div>
+            <div class="phrase-box" style="margin-top:8px">
+              ระบบถาม: <strong id="sysAsk">Excuse me, where's the newsagent's?</strong><br/>
+              <span style="font-size:.84rem;color:var(--mut)">คำสำคัญ: <span id="kwB">go down, eldon, next to</span></span>
+            </div>
+            <div id="hintB" class="hint-box" style="margin-top:8px"></div>
+            <div id="saidB" class="said-box" style="margin-top:8px"></div>
+          </div>
+          <div class="r-ctrl">
+            <button type="button" id="ttsB" class="btn-tts">🔊 ฟังคำถาม</button>
+            <button type="button" id="micB" class="btn-mic">🎤 กดค้างบอกทาง</button>
+            <button type="button" id="hintBbtn" class="btn-hint">💡 คำใบ้ (-1)</button>
+            <button type="button" id="fbB" class="btn-fb">✓ พูดตามแล้ว</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="act-bar">
+        <button type="button" id="btnReroll" class="bsec">🎲 สุ่ม 2 เส้นทางใหม่</button>
+        <button type="button" id="btnNextRoute" class="bnext" style="display:none">ไปเส้นทางที่ 2 →</button>
+        <button type="button" id="btnSubmit" class="bsub" disabled>ส่งคะแนนฝึกพูด (0/4)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9E · Portfolio</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">กรอกข้อมูลนักเรียนเพื่อเริ่มฝึกพูดถาม-บอกทางและบันทึกคะแนน</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">เริ่มฝึกพูด →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Unit 9E · Portfolio</div>
+      <h2 id="scoreTitle">Great Navigator!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#475569">out of 8</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sBreak" class="sbreak"></div>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ปิด</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>สุ่มเล่นใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = 'ม.1 Unit 9 Turn left Portfolio';
+    const KEY = 'kruyanisa_m1_student_profile';
+    const PTS_PER_ROUND = 2;
+    const MAX_SCORE = 8; // 2 routes x 2 roles x 2 pts
+
+    /* Bank of 6 Routes (5 from textbook + Cinema) */
+    const ROUTE_BANK = [
+      {
+        id: 'bakery_news', label: 'Bakery → Newsagent’s',
+        start: [11.5, 22], goal: [89.5, 22],
+        ask: "Excuse me, where's the newsagent's?",
+        sysReply: "Go down Eldon Road. It's next to the cinema on your left.",
+        giveHint: "Go down Eldon Road. It's next to the cinema.",
+        kwAsk: ['newsagent', 'where', 'get', 'cinema'],
+        kwGive: ['eldon', 'next', 'cinema', 'left', 'down']
+      },
+      {
+        id: 'bookshop_cafe', label: 'Bookshop → Café',
+        start: [26, 76], goal: [59, 22],
+        ask: "Excuse me, how do I get to the café?",
+        sysReply: "Go up Bath Street, turn right onto Eldon Road. The café is on the corner.",
+        giveHint: "Go up Bath Street, turn right. It's on the corner of Alma Street.",
+        kwAsk: ['cafe', 'coffee', 'where', 'get'],
+        kwGive: ['bath', 'right', 'eldon', 'corner', 'alma']
+      },
+      {
+        id: 'music_chemist', label: 'Music Shop → Chemist’s',
+        start: [46, 76], goal: [84.5, 76],
+        ask: "Could you tell me how to get to the chemist's?",
+        sysReply: "Go past the clothes shop and toy shop. The chemist's is on your right.",
+        giveHint: "Go past the toy shop. It's next to the fast food restaurant.",
+        kwAsk: ['chemist', 'pharmacy', 'where', 'get'],
+        kwGive: ['toy', 'fast', 'food', 'right', 'next']
+      },
+      {
+        id: 'toy_park', label: 'Toy Shop → Park',
+        start: [71.5, 76], goal: [11, 66],
+        ask: "Excuse me, where's the park?",
+        sysReply: "Go down Eldon Road past Bath Street. The park is on your left.",
+        giveHint: "Go down Eldon Road to the left side near the bookshop.",
+        kwAsk: ['park', 'where', 'get'],
+        kwGive: ['eldon', 'left', 'bookshop', 'bath']
+      },
+      {
+        id: 'chemist_market', label: 'Chemist’s → Supermarket',
+        start: [84.5, 76], goal: [30.5, 22],
+        ask: "Excuse me, how do I get to the supermarket?",
+        sysReply: "Go down Eldon Road and cross Alma Street. It's on the corner.",
+        giveHint: "Go down Eldon Road. It's on the corner of Eldon Road and Alma Street.",
+        kwAsk: ['supermarket', 'market', 'where', 'get'],
+        kwGive: ['eldon', 'alma', 'corner', 'cross']
+      },
+      {
+        id: 'bakery_cinema', label: 'Bakery → Cinema',
+        start: [11.5, 22], goal: [74.5, 22],
+        ask: "Excuse me, where's the cinema?",
+        sysReply: "Go down Eldon Road. It's between the café and the newsagent's.",
+        giveHint: "Go down Eldon Road. It's between the café and the newsagent's.",
+        kwAsk: ['cinema', 'movie', 'where', 'get'],
+        kwGive: ['eldon', 'between', 'cafe', 'newsagent']
+      }
+    ];
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    const $ = id => document.getElementById(id);
+
+    const st = {
+      stu: null,
+      routes: [],
+      rIdx: 0,
+      passedA: [false, false],
+      passedB: [false, false],
+      saidA: ['', ''],
+      saidB: ['', ''],
+      replyShown: [false, false],
+      hinted: new Set(),
+      recRole: null,
+      recObj: null,
+      isHolding: false,
+      liveText: '',
+      sub: false,
+      done: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const vs = speechSynthesis.getVoices();
+      const en = vs.find(v => /^en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+      if (en) { u.voice = en; u.lang = en.lang; } else u.lang = 'en-GB';
+      u.rate = 0.92;
+      speechSynthesis.speak(u);
+    }
+
+    function roll2Routes() {
+      st.routes = shuffle(ROUTE_BANK).slice(0, 2);
+      st.rIdx = 0;
+      st.passedA = [false, false];
+      st.passedB = [false, false];
+      st.saidA = ['', ''];
+      st.saidB = ['', ''];
+      st.replyShown = [false, false];
+      st.hinted = new Set();
+      st.done = false;
+      render();
+    }
+
+    function abortRec() {
+      st.isHolding = false;
+      if (st.recObj) { try { st.recObj.onend = null; st.recObj.abort(); } catch (_) {} st.recObj = null; }
+      st.recRole = null;
+      st.liveText = '';
+    }
+    function finishHold() {
+      if (!st.isHolding) return;
+      st.isHolding = false;
+      if (st.recObj) { try { st.recObj.stop(); } catch (_) {} }
+    }
+
+    function matchKeywords(spoken, kws) {
+      const s = (spoken || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
+      let hits = 0;
+      kws.forEach(k => { if (s.includes(k)) hits++; });
+      return hits >= 1;
+    }
+
+    function startHold(role) {
+      if (!SpeechRec || st.isHolding) return;
+      abortRec();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+
+      const rec = new SpeechRec();
+      rec.lang = 'en-US';
+      rec.continuous = true;
+      rec.interimResults = true;
+
+      st.isHolding = true;
+      st.recRole = role;
+      st.liveText = '';
+      render();
+
+      rec.onresult = e => {
+        let full = '';
+        for (let i = 0; i < e.results.length; i++) full += e.results[i][0].transcript + ' ';
+        st.liveText = full.trim();
+        const box = role === 'A' ? $('saidA') : $('saidB');
+        box.className = 'said-box on live';
+        box.innerHTML = `<strong>🎙️ กำลังฟัง:</strong> "${st.liveText || '...'}"`;
+      };
+
+      rec.onend = () => {
+        const spoken = st.liveText.trim();
+        const rt = st.routes[st.rIdx];
+        const ri = st.rIdx;
+        st.isHolding = false;
+        st.recObj = null;
+        st.recRole = null;
+
+        if (spoken) {
+          if (role === 'A') {
+            st.saidA[ri] = spoken;
+            const ok = matchKeywords(spoken, rt.kwAsk);
+            if (ok) {
+              st.passedA[ri] = true;
+              st.replyShown[ri] = true;
+              speak(rt.sysReply);
+            }
+          } else {
+            st.saidB[ri] = spoken;
+            const ok = matchKeywords(spoken, rt.kwGive);
+            if (ok) st.passedB[ri] = true;
+          }
+        } else {
+          if (role === 'A') st.saidA[ri] = 'ไม่ได้ยินเสียง กดไมค์ค้างไว้จนพูดจบนะ';
+          else st.saidB[ri] = 'ไม่ได้ยินเสียง กดไมค์ค้างไว้จนพูดจบนะ';
+        }
+        st.liveText = '';
+        render();
+      };
+
+      st.recObj = rec;
+      try { rec.start(); } catch (_) { abortRec(); render(); }
+    }
+
+    function render() {
+      if (!st.routes.length) return;
+      const ri = st.rIdx;
+      const rt = st.routes[ri];
+
+      $('rt0').textContent = `เส้นทางที่ 1: ${st.routes[0].label} ${st.passedA[0] && st.passedB[0] ? '✓' : ''}`;
+      $('rt1').textContent = `เส้นทางที่ 2: ${st.routes[1].label} ${st.passedA[1] && st.passedB[1] ? '✓' : ''}`;
+      $('rt0').className = `rtab ${ri === 0 ? 'on' : ''} ${st.passedA[0] && st.passedB[0] ? 'done' : ''}`;
+      $('rt1').className = `rtab ${ri === 1 ? 'on' : ''} ${st.passedA[1] && st.passedB[1] ? 'done' : ''}`;
+
+      const doneRounds = st.passedA.filter(Boolean).length + st.passedB.filter(Boolean).length;
+      const pen = st.hinted.size;
+
+      $('hudProg').textContent = `ฝึกพูดผ่าน ${doneRounds} / 4 รอบ (รอบละ 2 คะแนน · เต็ม 8)`;
+      $('progFill').style.width = `${(doneRounds / 4) * 100}%`;
+      $('penBadge').textContent = `หักคำใบ้ -${pen} คะแนน`;
+      $('penBadge').classList.toggle('on', pen > 0);
+      $('holdWarn').style.display = SpeechRec ? 'block' : 'none';
+      $('micWarn').classList.toggle('on', !SpeechRec);
+
+      $('mStart').style.left = `${rt.start[0]}%`;
+      $('mStart').style.top = `${rt.start[1]}%`;
+      $('mGoal').style.left = `${rt.goal[0]}%`;
+      $('mGoal').style.top = `${rt.goal[1]}%`;
+
+      /* Role A */
+      const okA = st.passedA[ri];
+      const recA = st.recRole === 'A';
+      const hA = st.hinted.has(`${ri}_A`);
+      $('cardA').className = `rcard ${okA ? 'passed' : ''} ${recA ? 'listening' : ''}`;
+      $('statA').textContent = recA ? '🎙️ กำลังฟัง...' : okA ? '✓ ผ่าน (+2)' : 'รอพูด';
+      $('askPrompt').textContent = rt.ask;
+      $('hintA').textContent = `💡 ลองพูด: "${rt.ask}"`;
+      $('hintA').classList.toggle('on', hA);
+      $('hintAbtn').disabled = hA;
+      $('replyA').innerHTML = `<strong>🤖 ระบบตอบกลับ:</strong> ${rt.sysReply}`;
+      $('replyA').classList.toggle('on', st.replyShown[ri] || okA);
+      $('saidA').innerHTML = st.saidA[ri] ? `<strong>คุณพูด:</strong> "${st.saidA[ri]}"` : '';
+      $('saidA').className = `said-box ${st.saidA[ri] ? (okA ? 'on ok' : 'on no') : ''}`;
+      $('micA').style.display = SpeechRec ? 'inline-block' : 'none';
+      $('micA').className = `btn-mic ${recA ? 'rec' : ''}`;
+      $('micA').textContent = recA ? '🎙️ ปล่อยเพื่อตรวจ' : '🎤 กดค้างถามทาง';
+      $('fbA').className = `btn-fb ${!SpeechRec && !okA ? 'on' : ''}`;
+
+      /* Role B */
+      const okB = st.passedB[ri];
+      const recB = st.recRole === 'B';
+      const hB = st.hinted.has(`${ri}_B`);
+      $('cardB').className = `rcard b ${okB ? 'passed' : ''} ${recB ? 'listening' : ''}`;
+      $('statB').textContent = recB ? '🎙️ กำลังฟัง...' : okB ? '✓ ผ่าน (+2)' : 'รอพูด';
+      $('sysAsk').textContent = rt.ask;
+      $('kwB').textContent = rt.kwGive.slice(0, 3).join(', ');
+      $('hintB').textContent = `💡 ตัวอย่าง: "${rt.giveHint}"`;
+      $('hintB').classList.toggle('on', hB);
+      $('hintBbtn').disabled = hB;
+      $('saidB').innerHTML = st.saidB[ri] ? `<strong>คุณพูด:</strong> "${st.saidB[ri]}"` : '';
+      $('saidB').className = `said-box ${st.saidB[ri] ? (okB ? 'on ok' : 'on no') : ''}`;
+      $('micB').style.display = SpeechRec ? 'inline-block' : 'none';
+      $('micB').className = `btn-mic ${recB ? 'rec' : ''}`;
+      $('micB').textContent = recB ? '🎙️ ปล่อยเพื่อตรวจ' : '🎤 กดค้างบอกทาง';
+      $('fbB').className = `btn-fb ${!SpeechRec && !okB ? 'on' : ''}`;
+
+      const r1Done = st.passedA[0] && st.passedB[0];
+      $('btnNextRoute').style.display = (ri === 0 && r1Done) ? 'inline-block' : 'none';
+      $('btnSubmit').disabled = doneRounds < 4 || st.sub || st.done;
+      $('btnSubmit').textContent = st.done ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ส่งคะแนนฝึกพูด (${doneRounds}/4)`;
+    }
+
+    /* Events */
+    $('rt0').onclick = () => { abortRec(); st.rIdx = 0; render(); };
+    $('rt1').onclick = () => { abortRec(); st.rIdx = 1; render(); };
+    $('btnNextRoute').onclick = () => { abortRec(); st.rIdx = 1; render(); };
+    $('btnReroll').onclick = () => { if (!st.sub) { abortRec(); roll2Routes(); } };
+
+    $('ttsA').onclick = () => speak(st.routes[st.rIdx].ask);
+    $('ttsB').onclick = () => speak(st.routes[st.rIdx].ask);
+    $('hintAbtn').onclick = () => { st.hinted.add(`${st.rIdx}_A`); render(); };
+    $('hintBbtn').onclick = () => { st.hinted.add(`${st.rIdx}_B`); render(); };
+    $('fbA').onclick = () => { st.passedA[st.rIdx] = true; st.replyShown[st.rIdx] = true; speak(st.routes[st.rIdx].sysReply); render(); };
+    $('fbB').onclick = () => { st.passedB[st.rIdx] = true; render(); };
+
+    $('micA').addEventListener('pointerdown', e => { e.preventDefault(); startHold('A'); });
+    $('micB').addEventListener('pointerdown', e => { e.preventDefault(); startHold('B'); });
+    window.addEventListener('pointerup', finishHold);
+    window.addEventListener('pointercancel', finishHold);
+
+    /* Submit Score */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      abortRec();
+      st.sub = true; st.done = true; render();
+
+      const rounds = st.passedA.filter(Boolean).length + st.passedB.filter(Boolean).length;
+      const raw = rounds * PTS_PER_ROUND;
+      const pen = st.hinted.size;
+      const sc = Math.max(0, raw - pen);
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === MAX_SCORE ? 'สุดยอดมาก! ถาม-บอกทางครบ 2 เส้นทางเต็ม 8 คะแนน 🎉' : 'เก่งมากครับ! ฝึกพูดครบทั้ง 2 เส้นทางแล้ว';
+      $('sBreak').textContent = `ผ่าน ${rounds}/4 รอบ (${raw} คะแนน)${pen ? ` · คำใบ้ -${pen}` : ' · ไม่ใช้คำใบ้'}`;
+      $('btnTry').disabled = true; $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat'; $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url = (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: MAX_SCORE })
+          });
+        } else await new Promise(r => setTimeout(r, 500));
+        $('sStat').className = 'sstat done'; $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย';
+      } finally {
+        st.sub = false; $('btnTry').disabled = false; $('btnTry').classList.remove('lock'); render();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); roll2Routes(); } };
+
+    /* Profile & Account Switching */
+    const fmtRoom = r => { const c = (r || '').trim().replace(/\s+/g, ''); const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i); return m ? `ม.${m[1]}` : c; };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name; $('pfRoom').textContent = st.stu.room; $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id }; localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on'); showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#0284C7', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      abortRec();
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      roll2Routes(); openLogin();
+    };
+
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    roll2Routes();
+  </script>
+</body>
+</html>
