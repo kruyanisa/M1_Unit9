@@ -188,7 +188,7 @@
     .pbtn .th { font-family: 'Prompt', sans-serif; font-size: .74rem; color: var(--mut); }
     .pbtn .ico { font-size: 1rem; flex-shrink: 0; }
 
-    /* Interactive Map Stage (Exact Aspect Ratio Wrap) */
+    /* Interactive Map Stage */
     .map-box {
       position: relative;
       width: 100%;
@@ -762,7 +762,7 @@
       s3Checked: false,
       refOpen: true,
       // Shared Penalty & Submission
-      hinted: new Set(), // unique keys across Stage 2 & Stage 3 (-1 pt each)
+      hinted: new Set(),
       sub: false,
       submitted: false
     };
@@ -1062,7 +1062,16 @@
           </article>`;
       }).join('');
 
-      $('btnS3Clear').disabled = cnt === 0 || st.s3Checked;
+      const cBtn = $('btnS3Clear');
+      if (st.submitted) {
+        cBtn.textContent = '🔄 เริ่มเล่นใหม่ทั้งหมด';
+        cBtn.style.cssText = 'background:#15803D;color:#FFF;border-color:#15803D;';
+        cBtn.disabled = st.sub;
+      } else {
+        cBtn.textContent = 'ล้างคำตอบด่าน 3';
+        cBtn.style.cssText = '';
+        cBtn.disabled = cnt === 0 || st.s3Checked;
+      }
       updateTabsAndBadges();
     }
 
@@ -1091,6 +1100,8 @@
     };
 
     $('btnS3Clear').onclick = () => {
+      if (st.sub) return;
+      if (st.submitted) return resetAll();
       if (st.s3Checked) return;
       st.s3Picks = Array(6).fill('');
       renderStage3();
@@ -1162,6 +1173,7 @@
         $('btnTry').disabled = false;
         $('btnTry').classList.remove('lock');
         updateTabsAndBadges();
+        renderStage3();
       }
     };
 
