@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Don't miss it! Vocab Practice — M.1 Unit 9C</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D111C;
+      --bg-2: #161E31;
+      --dark: #070A12;
+      --card: #FFFDF9;
+      --card-2: #F4EFE6;
+      --bd: #DFD4C0;
+      --teal: #0F766E;
+      --teal-l: #14B8A6;
+      --teal-d: #115E59;
+      --gold: #F59E0B;
+      --gold-l: #FDE68A;
+      --gold-d: #B45309;
+      --coral: #E11D48;
+      --coral-d: #9F1239;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #B91C1C;
+      --err-bg: #FEF2F2;
+      --ink: #1B202C;
+      --mut: #5A6374;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 14% 0%, rgba(20, 184, 166, .2) 0%, transparent 40%),
+        radial-gradient(circle at 86% 6%, rgba(245, 158, 11, .18) 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--dark); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--gold); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--gold-l); }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.38); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--coral); border-color: var(--coral); }
+
+    /* Shell & Hero */
+    .shell { max-width: 980px; margin: 16px auto 48px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #131D33 0%, #1C2E4A 52%, #2F1D28 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(245, 158, 11, .45);
+      box-shadow: 0 14px 34px rgba(0,0,0,.44);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal-l), var(--gold), var(--coral));
+    }
+    .pill {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(253,230,138,.34);
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: var(--gold-l);
+      margin-right: 6px;
+      margin-bottom: 5px;
+    }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.42rem, 4vw, 2.08rem); line-height: 1.16; }
+    .hero p { font-family: 'Prompt', sans-serif; font-size: .86rem; color: #D8E2F0; margin-top: 4px; }
+    .hero-ico { width: 64px; height: 64px; flex-shrink: 0; }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mbtn {
+      background: var(--bg-2);
+      color: #CBD5E1;
+      border: 1.5px solid rgba(255,255,255,.16);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .16s ease;
+    }
+    .mbtn.on {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold-l);
+      box-shadow: 0 4px 0 var(--gold-d);
+    }
+
+    /* STUDY MODE (Flashcards) */
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .fbtn {
+      background: rgba(255,255,255,.1);
+      color: #E2E8F0;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fbtn.on { background: var(--teal); border-color: var(--teal-l); color: #FFF; }
+
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .fcard {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 18px;
+      padding: 14px;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .fcard:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .fcard.flipped { background: #FFFBEB; border-color: var(--gold); }
+    .fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .pos-tag {
+      font-family: 'Prompt', sans-serif;
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+    .pos-tag.v { background: #FCE7F3; color: #BE185D; }
+    .pos-tag.n { background: #DCFCE7; color: #15803D; }
+    .pos-tag.adj { background: #FEF3C7; color: #B45309; }
+    .btn-spk {
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-spk:hover { background: var(--teal-d); }
+    .fc-word {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: 1.32rem;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .fc-th {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--coral-d);
+      margin-bottom: 4px;
+    }
+    .fc-ex {
+      font-family: 'Sarabun', sans-serif;
+      font-size: .86rem;
+      color: var(--mut);
+      line-height: 1.35;
+    }
+    .fc-tap {
+      font-family: 'Prompt', sans-serif;
+      font-size: .72rem;
+      color: #94A3B8;
+      margin-top: 8px;
+    }
+
+    /* QUIZ MODE */
+    .quiz-panel { display: none; }
+    .quiz-panel.on { display: block; }
+    .study-panel.off { display: none; }
+
+    .q-board {
+      background: var(--card);
+      border: 2.5px solid var(--bd);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 16px 36px rgba(0,0,0,.42);
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .hud-title { font-family: 'Prompt', sans-serif; font-size: .92rem; font-weight: 700; color: var(--ink); }
+    .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pen-badge {
+      display: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: var(--err-bg);
+      border: 1.5px solid #FCA5A5;
+      color: var(--err);
+    }
+    .pen-badge.on { display: inline-block; }
+    .btn-hint {
+      background: #FEF3C7;
+      color: var(--gold-d);
+      border: 1.5px solid var(--gold);
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--gold-d);
+    }
+    .btn-hint:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .btn-hint:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+    .track { height: 8px; background: #E7DEC8; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width .22s ease; }
+
+    .q-prompt {
+      background: var(--card-2);
+      border: 1.5px solid var(--bd);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .q-word {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+      color: var(--ink);
+      margin: 6px 0 10px;
+    }
+    .q-hint-box {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #FEF3C7;
+      color: #78350F;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+    }
+    .q-hint-box.on { display: block; }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .obtn {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid #D5C8B0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D5C8B0;
+      transition: .12s ease;
+    }
+    .obtn:hover:not(:disabled) { border-color: var(--teal); transform: translateY(-1px); }
+    .obtn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .obtn.ok { background: var(--ok); border-color: #166534; color: #FFF; box-shadow: none; }
+    .obtn.no { background: var(--err); border-color: #991B1B; color: #FFF; box-shadow: none; }
+    .obtn:disabled { cursor: default; }
+
+    .q-fb {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+      margin-bottom: 12px;
+    }
+    .q-fb.on { display: block; }
+    .q-fb.ok { background: var(--ok-bg); color: var(--ok); border: 1.5px solid #86EFAC; }
+    .q-fb.no { background: var(--err-bg); color: var(--err); border: 1.5px solid #FCA5A5; }
+
+    .q-nav { display: flex; justify-content: flex-end; gap: 10px; }
+    .bnext {
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 24px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--teal-d);
+    }
+    .bnext:disabled { background: #C8C1B4; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(7,10,18,.84); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.46); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--teal); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.48rem; color: var(--ink); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .95rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--teal); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--teal); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 114px; height: 114px; border-radius: 50%; margin: 10px auto 12px; background: var(--dark); color: var(--gold-l); border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-family: 'Fredoka', sans-serif; font-size: 2.15rem; font-weight: 700; line-height: 1; }
+    .sbreak { font-size: .8rem; color: var(--mut); margin-top: 4px; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--ink); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--teal); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--ink); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 820px) { .fc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .fc-grid, .opt-grid { grid-template-columns: 1fr; }
+      .bnext { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>🎬 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9C · Don't miss it!</span>
+        <span class="pill">🍿 19 Words · 38 Points</span>
+        <h1>Vocab Practice: Film Review</h1>
+        <p>ฝึกจำคำศัพท์ 19 คำพร้อมเสียงอ่าน แล้วเข้าโหมดทดสอบเก็บคะแนน (ข้อละ 2 คะแนน · เต็ม 38 คะแนน)</p>
+      </div>
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="24" fill="#161E31" stroke="#F59E0B" stroke-width="3"/>
+        <circle cx="32" cy="32" r="7" fill="#0F766E" stroke="#FDE68A" stroke-width="2"/>
+        <circle cx="32" cy="16" r="4.5" fill="#FDE68A"/>
+        <circle cx="32" cy="48" r="4.5" fill="#FDE68A"/>
+        <circle cx="16" cy="32" r="4.5" fill="#FDE68A"/>
+        <circle cx="48" cy="32" r="4.5" fill="#FDE68A"/>
+      </svg>
+    </section>
+
+    <div class="mode-bar">
+      <button type="button" id="tabStudy" class="mbtn on">🃏 โหมดฝึกจำ (19 คำ)</button>
+      <button type="button" id="tabQuiz" class="mbtn">🎯 ทดสอบเก็บคะแนน (38 คะแนน)</button>
+    </div>
+
+    <!-- MODE 1: STUDY FLASHCARDS -->
+    <section id="studyPanel" class="study-panel">
+      <div id="filterRow" class="filter-row"></div>
+      <div id="fcGrid" class="fc-grid"></div>
+    </section>
+
+    <!-- MODE 2: QUIZ (19 items x 2 pts = 38 maxScore, -1 per unique hint) -->
+    <section id="quizPanel" class="quiz-panel">
+      <div class="q-board">
+        <div class="hud-top">
+          <span id="qProg" class="hud-title">ข้อที่ 1 / 19</span>
+          <div class="hud-right">
+            <span id="penBadge" class="pen-badge">หักคำใบ้ -0 คะแนน</span>
+            <button type="button" id="btnHint" class="btn-hint">💡 คำใบ้ (-1 คะแนน)</button>
+          </div>
+        </div>
+        <div class="track"><div id="qFill" class="fill"></div></div>
+
+        <div class="q-prompt">
+          <span id="qPos" class="pos-tag">Everyday English (phr)</span>
+          <div id="qWord" class="q-word">action film</div>
+          <button type="button" id="btnQSpk" class="btn-spk">🔊 ฟังเสียงอ่าน</button>
+          <div id="qHintBox" class="q-hint-box"></div>
+        </div>
+
+        <div id="optGrid" class="opt-grid"></div>
+        <div id="qFb" class="q-fb"></div>
+
+        <div class="q-nav">
+          <button type="button" id="btnNext" class="bnext" disabled>ข้อถัดไป →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9C · Vocab Practice</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">กรอกข้อมูลนักเรียนเพื่อเริ่มฝึกคำศัพท์และบันทึกคะแนน</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">เริ่มเรียนคำศัพท์ →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Don't miss it! · Vocab Practice</div>
+      <h2 id="scoreTitle">Quiz Complete!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#CBD5E1">out of 38</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sBreak" class="sbreak"></div>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">กลับไปทบทวน</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำแบบทดสอบใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Don't miss it vocab practice";
+    const KEY = 'kruyanisa_m1_student_profile';
+    const PTS_PER_ITEM = 2;
+
+    /* 19 Vocabulary Words tailored to Unit 9C (Film Review) */
+    const VOCAB = [
+      { id: 1,  w: 'action film',     pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์แอ็กชัน / หนังบู๊',       ex: 'Spy Kids 2 is a great action film.' },
+      { id: 2,  w: 'adventure film',  pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์ผจญภัย',                  ex: 'I love watching an exciting adventure film.' },
+      { id: 3,  w: 'animated film',   pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์แอนิเมชัน / การ์ตูน',      ex: 'Frozen is a popular animated film.' },
+      { id: 4,  w: 'comedy',          pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์ตลก',                     ex: 'Let’s watch a funny comedy tonight.' },
+      { id: 5,  w: 'fantasy film',    pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์แฟนตาซี',                 ex: 'Harry Potter is a famous fantasy film.' },
+      { id: 6,  w: 'horror film',     pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์สยองขวัญ',                ex: 'I am too scared to watch a horror film.' },
+      { id: 7,  w: 'romance',         pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์โรแมนติก / หนังรัก',       ex: 'My sister likes to watch a romance.' },
+      { id: 8,  w: 'correct',         pos: 'v',   posLbl: 'Verbs (v)',              th: 'แก้ไขให้ถูกต้อง',                 ex: 'Please correct the mistakes in the review.' },
+      { id: 9,  w: 'miss',            pos: 'v',   posLbl: 'Verbs (v)',              th: 'พลาด (เช่น ห้ามพลาดชม)',          ex: 'It is a great film. Don’t miss it!' },
+      { id: 10, w: 'recommend',       pos: 'v',   posLbl: 'Verbs (v)',              th: 'แนะนำ (ภาพยนตร์)',                ex: 'How does Adam recommend this film?' },
+      { id: 11, w: 'rescue',          pos: 'v',   posLbl: 'Verbs (v)',              th: 'ช่วยเหลือ / กู้ภัย',              ex: 'Carmen and Juni can rescue their parents.' },
+      { id: 12, w: 'kid',             pos: 'n',   posLbl: 'Nouns (n)',              th: 'เด็ก / ลูก',                      ex: 'Their kids are the only ones who can help.' },
+      { id: 13, w: 'mistake',         pos: 'n',   posLbl: 'Nouns (n)',              th: 'ข้อผิดพลาด',                      ex: 'Find and fix every mistake in the text.' },
+      { id: 14, w: 'review',          pos: 'n',   posLbl: 'Nouns (n)',              th: 'บทวิจารณ์ / รีวิวหนัง',           ex: 'Adam Walker wrote a film review.' },
+      { id: 15, w: 'special effects', pos: 'n',   posLbl: 'Nouns (n)',              th: 'เทคนิคพิเศษ (ในภาพยนตร์)',        ex: 'The special effects in this film are great.' },
+      { id: 16, w: 'spy',             pos: 'n',   posLbl: 'Nouns (n)',              th: 'สายลับ',                          ex: 'The mother and father are spies.' },
+      { id: 17, w: 'wizard',          pos: 'n',   posLbl: 'Nouns (n)',              th: 'พ่อมด',                           ex: 'Harry discovers he is a wizard.' },
+      { id: 18, w: 'exciting',        pos: 'adj', posLbl: 'Adjectives (adj)',       th: 'น่าตื่นเต้น',                     ex: 'The action scenes are very exciting.' },
+      { id: 19, w: 'whole',           pos: 'adj', posLbl: 'Adjectives (adj)',       th: 'ทั้งหมด (เช่น ทั้งครอบครัว)',      ex: 'It is a great film for the whole family.' }
+    ];
+    const MAX_SCORE = VOCAB.length * PTS_PER_ITEM; // 38
+
+    const FILTERS = [
+      { k: 'all', lbl: 'ทั้งหมด (19)' },
+      { k: 'phr', lbl: 'Everyday English (7)' },
+      { k: 'v',   lbl: 'Verbs (4)' },
+      { k: 'n',   lbl: 'Nouns (6)' },
+      { k: 'adj', lbl: 'Adjectives (2)' }
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    const st = {
+      stu: null,
+      mode: 'study',
+      filter: 'all',
+      flipped: new Set(),
+      // Quiz state
+      order: [],
+      qIdx: 0,
+      opts: [],
+      answered: false,
+      correctCnt: 0,
+      hinted: new Set(), // unique hinted word IDs (-1 pt each)
+      sub: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Web Audio SFX */
+    let sfxCtx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        sfxCtx = sfxCtx || new C();
+        const now = sfxCtx.currentTime;
+        const map = { ok: [523, 784], no: [260, 200], win: [523, 659, 784, 1046], tap: [540] };
+        (map[tp] || [520]).forEach((f, i) => {
+          const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+          o.type = tp === 'no' ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, now + i * .07);
+          g.gain.setValueAtTime(.001, now + i * .07);
+          g.gain.exponentialRampToValueAtTime(.075, now + i * .07 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .07 + .14);
+          o.connect(g).connect(sfxCtx.destination);
+          o.start(now + i * .07);
+          o.stop(now + i * .07 + .15);
+        });
+      } catch (_) {}
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const vs = speechSynthesis.getVoices();
+      const en = vs.find(v => /^en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+      if (en) { u.voice = en; u.lang = en.lang; } else u.lang = 'en-GB';
+      u.rate = 0.9;
+      speechSynthesis.speak(u);
+    }
+
+    /* STUDY MODE */
+    function renderStudy() {
+      $('filterRow').innerHTML = FILTERS.map(f =>
+        `<button type="button" class="fbtn ${st.filter === f.k ? 'on' : ''}" data-filter="${f.k}">${f.lbl}</button>`
+      ).join('');
+
+      const list = st.filter === 'all' ? VOCAB : VOCAB.filter(v => v.pos === st.filter);
+      $('fcGrid').innerHTML = list.map(v => {
+        const flip = st.flipped.has(v.id);
+        return `
+          <article class="fcard ${flip ? 'flipped' : ''}" data-flip="${v.id}">
+            <div class="fc-top">
+              <span class="pos-tag ${v.pos}">${v.id}. ${v.posLbl}</span>
+              <button type="button" class="btn-spk" data-spk="${v.w}">🔊 ฟัง</button>
+            </div>
+            <div>
+              <div class="fc-word">${v.w}</div>
+              ${flip
+                ? `<div class="fc-th">${v.th}</div><div class="fc-ex">${v.ex}</div>`
+                : `<div class="fc-tap">แตะการ์ดเพื่อดูคำแปลและตัวอย่างประโยค</div>`
+              }
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    $('filterRow').addEventListener('click', e => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      st.filter = btn.dataset.filter;
+      renderStudy();
+    });
+
+    $('fcGrid').addEventListener('click', e => {
+      const spk = e.target.closest('[data-spk]');
+      if (spk) { e.stopPropagation(); speak(spk.dataset.spk); return; }
+      const card = e.target.closest('[data-flip]');
+      if (!card) return;
+      const id = Number(card.dataset.flip);
+      if (st.flipped.has(id)) st.flipped.delete(id);
+      else st.flipped.add(id);
+      tone('tap');
+      renderStudy();
+    });
+
+    /* QUIZ MODE */
+    function startQuiz() {
+      st.order = shuffle(VOCAB);
+      st.qIdx = 0;
+      st.correctCnt = 0;
+      st.hinted = new Set();
+      st.answered = false;
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const cur = st.order[st.qIdx];
+      st.answered = false;
+      const distractors = shuffle(VOCAB.filter(v => v.id !== cur.id)).slice(0, 3).map(v => v.th);
+      st.opts = shuffle([cur.th, ...distractors]);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const cur = st.order[st.qIdx];
+      const pen = st.hinted.size;
+      const isHinted = st.hinted.has(cur.id);
+
+      $('qProg').textContent = `ข้อที่ ${st.qIdx + 1} / ${VOCAB.length}`;
+      $('qFill').style.width = `${((st.qIdx + (st.answered ? 1 : 0)) / VOCAB.length) * 100}%`;
+      $('penBadge').textContent = `หักคำใบ้ -${pen} คะแนน`;
+      $('penBadge').classList.toggle('on', pen > 0);
+      $('btnHint').disabled = st.answered || isHinted;
+
+      $('qPos').className = `pos-tag ${cur.pos}`;
+      $('qPos').textContent = cur.posLbl;
+      $('qWord').textContent = cur.w;
+
+      const hb = $('qHintBox');
+      if (isHinted) {
+        hb.textContent = `💡 ตัวอย่างประโยค: "${cur.ex}"`;
+        hb.classList.add('on');
+      } else {
+        hb.classList.remove('on');
+      }
+
+      $('optGrid').innerHTML = st.opts.map((opt, idx) =>
+        `<button type="button" class="obtn" data-oidx="${idx}" ${st.answered ? 'disabled' : ''}>${opt}</button>`
+      ).join('');
+
+      if (!st.answered) {
+        $('qFb').className = 'q-fb';
+        $('btnNext').disabled = true;
+      }
+      $('btnNext').textContent = st.qIdx === VOCAB.length - 1 ? 'ดูสรุปคะแนนและส่ง →' : 'ข้อถัดไป →';
+    }
+
+    $('btnQSpk').onclick = () => {
+      const cur = st.order[st.qIdx];
+      if (cur) speak(cur.w);
+    };
+
+    $('btnHint').onclick = () => {
+      const cur = st.order[st.qIdx];
+      if (!cur || st.answered || st.hinted.has(cur.id)) return;
+      st.hinted.add(cur.id);
+      tone('tap');
+      renderQuiz();
+    };
+
+    $('optGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-oidx]');
+      if (!btn || st.answered) return;
+      const cur = st.order[st.qIdx];
+      const chosen = st.opts[Number(btn.dataset.oidx)];
+      const ok = chosen === cur.th;
+      st.answered = true;
+      if (ok) st.correctCnt++;
+      tone(ok ? 'ok' : 'no');
+
+      $('optGrid').querySelectorAll('.obtn').forEach((b, i) => {
+        b.disabled = true;
+        if (st.opts[i] === cur.th) b.classList.add('ok');
+        else if (st.opts[i] === chosen) b.classList.add('no');
+      });
+
+      const fb = $('qFb');
+      fb.className = `q-fb on ${ok ? 'ok' : 'no'}`;
+      fb.innerHTML = ok
+        ? `✓ ถูกต้อง! (+2 คะแนน) — <em>${cur.ex}</em>`
+        : `✕ คำตอบที่ถูกคือ <strong>${cur.th}</strong> — <em>${cur.ex}</em>`;
+
+      $('qFill').style.width = `${((st.qIdx + 1) / VOCAB.length) * 100}%`;
+      $('btnHint').disabled = true;
+      $('btnNext').disabled = false;
+    });
+
+    $('btnNext').onclick = () => {
+      if (!st.answered) return;
+      if (st.qIdx < VOCAB.length - 1) {
+        st.qIdx++;
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    };
+
+    async function finishQuiz() {
+      if (st.sub) return;
+      if (!st.stu) return openLogin();
+      st.sub = true;
+
+      const raw = st.correctCnt * PTS_PER_ITEM;
+      const pen = st.hinted.size;
+      const sc = Math.max(0, raw - pen);
+      tone(sc >= 30 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === MAX_SCORE
+        ? 'สุดยอดมาก! เต็ม 38 คะแนนโดยไม่ใช้คำใบ้เลย 🎉'
+        : 'เก่งมากครับ! ฝึกทบทวนคำศัพท์บ่อยๆ จะจำได้แม่นขึ้นนะ';
+      $('sBreak').textContent = `ตอบถูก ${st.correctCnt}/${VOCAB.length} ข้อ (${raw} คะแนน)${pen ? ` · ใช้คำใบ้ ${pen} ข้อ (-${pen} คะแนน)` : ' · ไม่ใช้คำใบ้'}`;
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: MAX_SCORE })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+      }
+    }
+
+    /* Mode Switch */
+    function setMode(m) {
+      st.mode = m;
+      $('tabStudy').classList.toggle('on', m === 'study');
+      $('tabQuiz').classList.toggle('on', m === 'quiz');
+      $('studyPanel').classList.toggle('off', m !== 'study');
+      $('quizPanel').classList.toggle('on', m === 'quiz');
+      if (m === 'quiz' && !st.order.length) startQuiz();
+    }
+    $('tabStudy').onclick = () => setMode('study');
+    $('tabQuiz').onclick = () => setMode('quiz');
+
+    /* Profile Bar, Room Auto-Format & Account Switching */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#0F766E', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.order = [];
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      setMode('study');
+      openLogin();
+    };
+
+    $('btnCloseS').onclick = () => { $('mScore').classList.remove('on'); setMode('study'); };
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); startQuiz(); } };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    renderStudy();
+  </script>
+</body>
+</html>
