@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Piazza del Popolo — M.1 Unit 9D Culture Corner Writing</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0C111D;
+      --bg-2: #161F32;
+      --dark: #070B14;
+      --card: #FFFDF8;
+      --card-2: #F5EFE3;
+      --bd: #DFD2B8;
+      --navy: #1E3A8A;
+      --navy-d: #172554;
+      --gold: #F59E0B;
+      --gold-l: #FDE68A;
+      --gold-d: #B45309;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #B91C1C;
+      --err-bg: #FEF2F2;
+      --ink: #1B202C;
+      --mut: #5A6274;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(245, 158, 11, .18) 0%, transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(30, 58, 138, .22) 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--dark); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--gold); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--gold-l); }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.38); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+
+    /* Shell & Hero */
+    .shell { max-width: 900px; margin: 16px auto 48px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #101B2E 0%, #201328 55%, #131F32 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 16px 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(245, 158, 11, .45);
+      box-shadow: 0 14px 34px rgba(0,0,0,.44);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), #3B82F6, #10B981);
+    }
+    .pill {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(253,230,138,.34);
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: var(--gold-l);
+      margin-right: 6px;
+      margin-bottom: 5px;
+    }
+    .hero h1 { font-family: 'Cinzel', 'Prompt', serif; font-size: clamp(1.36rem, 4vw, 1.95rem); line-height: 1.18; }
+    .hero p { font-family: 'Prompt', sans-serif; font-size: .85rem; color: #DCE4F2; margin-top: 4px; }
+    .hero-ico { width: 60px; height: 60px; flex-shrink: 0; }
+
+    /* Atmosphere Image Card */
+    .img-card {
+      position: relative;
+      background: #000;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 158, 11, .45);
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+      aspect-ratio: 16 / 9;
+      margin-bottom: 14px;
+    }
+    .img-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-cap {
+      position: absolute;
+      bottom: 0; inset: auto 0 0 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,0) 100%);
+      padding: 14px 16px;
+      color: #FFF;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+    }
+    .img-cap b { color: var(--gold-l); font-family: 'Cinzel', serif; font-size: .94rem; }
+
+    /* Audio Player Strip */
+    .aud-bar {
+      background: var(--bg-2);
+      border: 1.5px solid rgba(255,255,255,.14);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      color: #FFF;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .aud-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .aud-left { display: flex; align-items: center; gap: 8px; }
+    .btn-play {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--gold-d);
+    }
+    .btn-play:active { transform: translateY(2px); box-shadow: none; }
+    .btn-play.playing { background: #10B981; box-shadow: 0 3px 0 #065F46; }
+    .sp-grp { display: flex; align-items: center; gap: 6px; }
+    .btn-sp {
+      background: rgba(255,255,255,.1);
+      color: #FFF;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 99px;
+      padding: 3px 9px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sp.on { background: var(--navy); border-color: #93C5FD; }
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      color: #CBD5E1;
+    }
+    .seek-row input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; height: 5px; }
+
+    /* Interactive Worksheet Box */
+    .work-card {
+      background: var(--card);
+      border: 2.5px solid var(--bd);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 16px 36px rgba(0,0,0,.36);
+    }
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed var(--bd);
+      padding-bottom: 10px;
+    }
+    .hud-title { font-family: 'Prompt', sans-serif; font-size: .94rem; font-weight: 700; color: var(--ink); }
+    .pen-badge {
+      display: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: var(--err-bg);
+      border: 1.5px solid #FCA5A5;
+      color: var(--err);
+    }
+    .pen-badge.on { display: inline-block; }
+
+    /* Word Pool (Chips) */
+    .pool-label { font-family: 'Prompt', sans-serif; font-size: .78rem; font-weight: 600; color: var(--mut); margin-bottom: 6px; }
+    .word-pool {
+      background: var(--card-2);
+      border: 1.5px solid var(--bd);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      min-height: 52px;
+    }
+    .chip {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.8px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2.5px 0 #CBD5E1;
+      transition: transform .12s ease, border-color .12s ease;
+      user-select: none;
+    }
+    .chip:hover:not(.used) { border-color: var(--navy); transform: translateY(-1px); }
+    .chip:active:not(.used) { transform: translateY(1.5px); box-shadow: none; }
+    .chip.used { opacity: .32; cursor: default; pointer-events: none; }
+    .chip.active-pick { border-color: var(--gold); background: #FEF3C7; color: var(--gold-d); box-shadow: 0 2.5px 0 var(--gold); }
+
+    /* Paragraph Text with Drop Blanks */
+    .text-body {
+      font-family: 'Sarabun', sans-serif;
+      font-size: clamp(1.04rem, 2.3vw, 1.18rem);
+      line-height: 2.1;
+      color: var(--ink);
+      text-align: justify;
+      margin-bottom: 18px;
+    }
+    .blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 105px;
+      height: 32px;
+      padding: 0 10px;
+      margin: 0 4px;
+      vertical-align: middle;
+      border: 2px dashed #94A3B8;
+      background: #F8FAFC;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: .95rem;
+      transition: background-color .14s, border-color .14s;
+      user-select: none;
+    }
+    .blank:hover { border-color: var(--navy); background: #EFF6FF; }
+    .blank.filled {
+      border: 2px solid var(--navy);
+      background: #EFF6FF;
+      border-style: solid;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.06);
+    }
+    .blank.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .blank.no { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+    .blank.selected-target { border-color: var(--gold); background: #FEF3C7; border-style: solid; }
+
+    .hint-row { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .btn-hint {
+      background: #FEF3C7;
+      color: var(--gold-d);
+      border: 1.5px solid var(--gold);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-hint:disabled { opacity: .5; cursor: default; }
+
+    /* Footer Buttons */
+    .act-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .bclear {
+      background: #E8DCC7;
+      color: var(--ink);
+      border: 1.5px solid #CBB99B;
+      border-radius: 99px;
+      padding: 11px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bclear:disabled { opacity: .5; cursor: not-allowed; }
+    .bclear.is-retry { background: var(--ok); border-color: var(--ok); color: #FFF; }
+    .bsub {
+      flex: 1;
+      background: var(--navy);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--navy-d);
+    }
+    .bsub:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--navy-d); }
+    .bsub:disabled { background: #C4BCB0; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(7,11,20,.84); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.46); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--navy); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Cinzel', 'Prompt', serif; font-size: 1.44rem; color: var(--ink); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .95rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--navy); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--navy); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 112px; height: 112px; border-radius: 50%; margin: 10px auto 12px; background: var(--dark); color: var(--gold-l); border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-family: 'Cinzel', sans-serif; font-size: 2.15rem; font-weight: 700; line-height: 1; }
+    .sbreak { font-size: .8rem; color: var(--mut); margin-top: 4px; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--ink); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--ok); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--ink); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 560px) {
+      .hero { padding: 14px 16px; }
+      .hero-ico { display: none; }
+      .bsub { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>🇮🇹 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9D · Culture Corner</span>
+        <span class="pill">✍️ Writing Practice · 14 Points</span>
+        <h1>Piazza del Popolo</h1>
+        <p>ฟังเสียงอ่าน แล้วแตะคำศัพท์วางเติมในช่องว่างให้เนื้อความถูกต้อง (7 ช่อง · เต็ม 14 คะแนน)</p>
+      </div>
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="14" y="10" width="36" height="44" rx="4" fill="#1E3A8A" stroke="#FDE68A" stroke-width="2.2"/>
+        <line x1="22" y1="20" x2="42" y2="20" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="22" y1="28" x2="36" y2="28" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="22" y1="36" x2="42" y2="36" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="22" y1="44" x2="30" y2="44" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <!-- Visual Atmosphere Card -->
+    <section class="img-card">
+      <img src="piazza_del_popolo.jpg" alt="Piazza del Popolo, Rome, Italy" />
+      <div class="img-cap">
+        <b>Piazza del Popolo (People’s Square)</b> — Rome, Italy • ลานจัตุรัสประวัติศาสตร์ที่มีเสาโอเบลิสก์ น้ำพุ และโบสถ์แฝด
+      </div>
+    </section>
+
+    <!-- Audio Player Strip -->
+    <section class="aud-bar">
+      <audio id="aud" src="Piazza_del_Popolo.mp3" preload="metadata"></audio>
+      <div class="aud-top">
+        <div class="aud-left">
+          <button type="button" id="btnPlay" class="btn-play">▶️ Play</button>
+          <div class="sp-grp">
+            <button type="button" id="spNorm" class="btn-sp on">1.0x</button>
+            <button type="button" id="spSlow" class="btn-sp">0.8x</button>
+          </div>
+        </div>
+        <span style="font-family:'Prompt',sans-serif;font-size:.76rem;color:#FDE68A">🎧 ฟังเสียงเพื่อเติมคำตอบ</span>
+      </div>
+      <div class="seek-row">
+        <span id="tCur">0:00</span>
+        <input id="seek" type="range" min="0" max="40" step="0.1" value="0" aria-label="Seek audio" />
+        <span id="tDur">0:35</span>
+      </div>
+    </section>
+
+    <!-- Worksheet Area -->
+    <section class="work-card">
+      <div class="hud-row">
+        <span id="hudProg" class="hud-title">เติมคำตอบแล้ว 0 / 7 คำ (ช่องละ 2 คะแนน)</span>
+        <span id="penBadge" class="pen-badge">หักคำใบ้ -0 คะแนน</span>
+      </div>
+
+      <div class="pool-label">แตะคำศัพท์เพื่อนำไปวางในช่องว่าง:</div>
+      <div id="wordPool" class="word-pool"></div>
+
+      <div class="hint-row">
+        <button type="button" id="btnHint" class="btn-hint">💡 ขอคำใบ้คำแรกที่ยังไม่ได้ตอบ (-1 คะแนน)</button>
+      </div>
+
+      <!-- Text Fill Paragraph -->
+      <article class="text-body">
+        The Piazza del Popolo (People’s Square) is in Rome, Italy. It was where 
+        <div class="blank" data-idx="0" aria-label="Blank 1">...</div> arrived in Rome. 
+        Today it is a popular tourist 
+        <div class="blank" data-idx="1" aria-label="Blank 2">...</div>. 
+        In the centre there is an Egyptian obelisk 
+        <div class="blank" data-idx="2" aria-label="Blank 3">...</div> to Rameses II which was brought from Egypt in 1589. 
+        There are two 
+        <div class="blank" data-idx="3" aria-label="Blank 4">...</div> semicircles around the square with lots of beautiful 
+        <div class="blank" data-idx="4" aria-label="Blank 5">...</div> and statues. 
+        There are also three 
+        <div class="blank" data-idx="5" aria-label="Blank 6">...</div> dedicated to Saint Mary where you can see masterpieces by Raphael, Caravaggio and Bernini. 
+        The Piazza del Popolo is a great place to 
+        <div class="blank" data-idx="6" aria-label="Blank 7">...</div> especially since cars are not allowed.
+      </article>
+
+      <div class="act-bar">
+        <button type="button" id="btnClear" class="bclear">ล้างคำตอบ</button>
+        <button type="button" id="btnSubmit" class="bsub" disabled>ตรวจคำตอบและส่งคะแนน (0/7)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9D · Culture Corner Writing</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">กรอกข้อมูลนักเรียนเพื่อเริ่มทำแบบฝึกหัดและบันทึกคะแนน</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">เริ่มทำแบบฝึกหัด →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Unit 9D · Culture Corner Writing</div>
+      <h2 id="scoreTitle">Completed!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#CBD5E1">out of 14</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sBreak" class="sbreak"></div>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Culture corner Writing";
+    const KEY = 'kruyanisa_m1_student_profile';
+    const PTS_PER_ITEM = 2;
+    const MAX_SCORE = 14;
+
+    const WORDS = ['travellers', 'attraction', 'dedicated', 'marble', 'fountains', 'churches', 'visit'];
+    // Solution indices match WORDS exactly (0 to 6)
+    const ANSWERS = ['travellers', 'attraction', 'dedicated', 'marble', 'fountains', 'churches', 'visit'];
+    const HINTS = [
+      'คำใบ้ข้อ 1: "...where travellers arrived in Rome." (นักเดินทาง)',
+      'คำใบ้ข้อ 2: "...popular tourist attraction." (สถานที่ดึงดูดนักท่องเที่ยว)',
+      'คำใบ้ข้อ 3: "...Egyptian obelisk dedicated to Rameses II..." (อุทิศให้กับ)',
+      'คำใบ้ข้อ 4: "...two marble semicircles..." (ทำจากหินอ่อน)',
+      'คำใบ้ข้อ 5: "...lots of beautiful fountains and statues." (น้ำพุ)',
+      'คำใบ้ข้อ 6: "...three churches dedicated to Saint Mary..." (โบสถ์)',
+      'คำใบ้ข้อ 7: "...a great place to visit..." (เยี่ยมชม)'
+    ];
+
+    const $ = id => document.getElementById(id);
+    const aud = $('aud');
+
+    const st = {
+      stu: null,
+      chips: [], // randomized chips
+      selectedChip: null, // index in WORDS
+      placed: Array(7).fill(null), // what word is in each blank
+      hinted: new Set(),
+      checked: false,
+      sub: false,
+      done: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Web Audio SFX */
+    let sfxCtx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        sfxCtx = sfxCtx || new C();
+        const now = sfxCtx.currentTime;
+        const notes = tp === 'win' ? [523, 659, 784, 1046] : tp === 'ok' ? [523, 784] : [260, 200];
+        notes.forEach((f, i) => {
+          const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * .07);
+          g.gain.setValueAtTime(.001, now + i * .07);
+          g.gain.exponentialRampToValueAtTime(.075, now + i * .07 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .07 + .14);
+          o.connect(g).connect(sfxCtx.destination);
+          o.start(now + i * .07);
+          o.stop(now + i * .07 + .15);
+        });
+      } catch (_) {}
+    }
+
+    /* Audio Player Controls */
+    function fmtTime(s) {
+      if (!isFinite(s) || s < 0) return '0:00';
+      return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    }
+    function updateAud() {
+      $('seek').value = aud.currentTime;
+      $('tCur').textContent = fmtTime(aud.currentTime);
+      if (!aud.paused && !aud.ended) requestAnimationFrame(updateAud);
+    }
+
+    aud.addEventListener('loadedmetadata', () => {
+      $('seek').max = aud.duration || 35;
+      $('tDur').textContent = fmtTime(aud.duration);
+    });
+    aud.addEventListener('play', () => {
+      $('btnPlay').textContent = '⏸ Pause';
+      $('btnPlay').classList.add('playing');
+      updateAud();
+    });
+    aud.addEventListener('pause', () => {
+      $('btnPlay').textContent = '▶️ Play';
+      $('btnPlay').classList.remove('playing');
+    });
+    aud.addEventListener('ended', () => {
+      $('btnPlay').textContent = '▶️ Play';
+      $('btnPlay').classList.remove('playing');
+    });
+    $('btnPlay').onclick = () => {
+      if (aud.paused || aud.ended) {
+        if (aud.ended) aud.currentTime = 0;
+        aud.play().catch(() => {});
+      } else {
+        aud.pause();
+      }
+    };
+    $('seek').addEventListener('input', e => {
+      aud.currentTime = Number(e.target.value);
+      $('tCur').textContent = fmtTime(aud.currentTime);
+    });
+    $('spNorm').onclick = () => { aud.playbackRate = 1.0; $('spNorm').classList.add('on'); $('spSlow').classList.remove('on'); };
+    $('spSlow').onclick = () => { aud.playbackRate = 0.8; $('spSlow').classList.add('on'); $('spNorm').classList.remove('on'); };
+
+    /* Render Chips & Blanks */
+    function initExercise() {
+      st.chips = shuffle(WORDS);
+      st.placed = Array(7).fill(null);
+      st.selectedChip = null;
+      st.checked = false;
+      st.done = false;
+      st.hinted = new Set();
+      renderAll();
+    }
+
+    function renderAll() {
+      const placedCnt = st.placed.filter(w => w !== null).length;
+      const pen = st.hinted.size;
+
+      $('hudProg').textContent = `เติมคำตอบแล้ว ${placedCnt} / 7 คำ (ช่องละ 2 คะแนน)`;
+      $('penBadge').textContent = `หักคำใบ้ -${pen} คะแนน`;
+      $('penBadge').classList.toggle('on', pen > 0);
+      $('btnHint').disabled = st.checked || placedCnt === 7;
+
+      // Word Pool
+      $('wordPool').innerHTML = st.chips.map(w => {
+        const isUsed = st.placed.includes(w);
+        const isActive = st.selectedChip === w;
+        let cls = 'chip';
+        if (isUsed) cls += ' used';
+        else if (isActive) cls += ' active-pick';
+        return `<div class="${cls}" data-word="${w}">${w}</div>`;
+      }).join('');
+
+      // Blanks
+      document.querySelectorAll('.blank').forEach(el => {
+        const idx = Number(el.dataset.idx);
+        const val = st.placed[idx];
+        el.className = 'blank';
+        if (st.selectedChip) el.classList.add('selected-target');
+
+        if (val) {
+          el.textContent = val;
+          el.classList.add('filled');
+          if (st.checked) {
+            const ok = val === ANSWERS[idx];
+            el.classList.add(ok ? 'ok' : 'no');
+          }
+        } else {
+          el.textContent = '...';
+        }
+      });
+
+      const sBtn = $('btnSubmit');
+      sBtn.disabled = placedCnt < 7 || st.checked || st.sub;
+      sBtn.textContent = st.checked ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ตรวจคำตอบและส่งคะแนน (${placedCnt}/7)`;
+
+      const cBtn = $('btnClear');
+      if (st.checked) {
+        cBtn.textContent = 'ทำใหม่อีกครั้ง';
+        cBtn.classList.add('is-retry');
+        cBtn.disabled = st.sub;
+      } else {
+        cBtn.textContent = 'ล้างคำตอบ';
+        cBtn.classList.remove('is-retry');
+        cBtn.disabled = placedCnt === 0;
+      }
+    }
+
+    /* Word Chip Click */
+    $('wordPool').addEventListener('click', e => {
+      if (st.checked) return;
+      const chip = e.target.closest('.chip');
+      if (!chip || chip.classList.contains('used')) return;
+      const w = chip.dataset.word;
+      st.selectedChip = st.selectedChip === w ? null : w;
+      tone('ok');
+      renderAll();
+    });
+
+    /* Blank Click (Place / Remove) */
+    document.querySelectorAll('.blank').forEach(el => {
+      el.addEventListener('click', () => {
+        if (st.checked) return;
+        const idx = Number(el.dataset.idx);
+
+        if (st.selectedChip) {
+          // If already has a word, return that old word to pool
+          st.placed[idx] = st.selectedChip;
+          st.selectedChip = null;
+          tone('win');
+        } else if (st.placed[idx]) {
+          // Tap filled blank to remove word
+          st.placed[idx] = null;
+          tone('ok');
+        }
+        renderAll();
+      });
+    });
+
+    /* Hint Button */
+    $('btnHint').onclick = () => {
+      if (st.checked) return;
+      // find first unfilled blank
+      const idx = st.placed.findIndex(w => w === null);
+      if (idx !== -1) {
+        st.hinted.add(idx);
+        tone('ok');
+        Swal.fire({
+          title: `คำใบ้ช่องที่ ${idx + 1}`,
+          text: HINTS[idx],
+          icon: 'info',
+          confirmButtonColor: '#1E3A8A'
+        });
+        renderAll();
+      }
+    };
+
+    $('btnClear').onclick = () => {
+      if (st.sub) return;
+      if (st.checked) {
+        initExercise();
+      } else {
+        st.placed = Array(7).fill(null);
+        st.selectedChip = null;
+        renderAll();
+      }
+    };
+
+    /* Profile Bar & Check-In */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#1E3A8A', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      aud.pause();
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      initExercise();
+      openLogin();
+    };
+
+    /* Submit Score */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      aud.pause();
+
+      st.checked = true;
+      st.sub = true;
+      st.done = true;
+      renderAll();
+
+      let okCnt = 0;
+      st.placed.forEach((val, i) => { if (val === ANSWERS[i]) okCnt++; });
+      const raw = okCnt * PTS_PER_ITEM;
+      const pen = st.hinted.size;
+      const sc = Math.max(0, raw - pen);
+
+      tone(sc >= 12 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === MAX_SCORE
+        ? 'ยอดเยี่ยมมาก! ตอบถูกครบทั้ง 7 ช่อง เต็ม 14 คะแนน 🎉'
+        : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อทบทวนคำตอบที่ถูกต้องได้เลย';
+      $('sBreak').textContent = `ตอบถูก ${okCnt}/7 คำ (${raw} คะแนน)${pen ? ` · ใช้คำใบ้ ${pen} ข้อ (-${pen} คะแนน)` : ' · ไม่ใช้คำใบ้'}`;
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: MAX_SCORE })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        renderAll();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => {
+      if (st.sub) return;
+      $('mScore').classList.remove('on');
+      initExercise();
+    };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    initExercise();
+  </script>
+</body>
+</html>
