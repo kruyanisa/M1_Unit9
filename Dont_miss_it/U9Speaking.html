@@ -183,6 +183,25 @@
     .track { height: 7px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
     .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #10B981); transition: width .22s ease; }
 
+    /* Slow Blinking Red Warning for Hold-to-Speak */
+    .hold-warn {
+      margin-top: 11px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      background: rgba(220, 38, 38, .18);
+      border: 1.5px solid rgba(248, 113, 113, .65);
+      color: #FCA5A5;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 700;
+      text-align: center;
+      animation: slowBlink 2.2s ease-in-out infinite;
+    }
+    @keyframes slowBlink {
+      0%, 100% { opacity: 1; color: #FF4D4F; border-color: rgba(255, 77, 79, .85); }
+      50% { opacity: .45; color: #FCA5A5; border-color: rgba(252, 165, 165, .35); }
+    }
+
     .mic-warn {
       display: none;
       margin-top: 10px;
@@ -309,20 +328,29 @@
     }
     .btn-tts:active { transform: translateY(2px); box-shadow: none; }
 
+    /* Hold-to-Speak Button (no text selection / no mobile scroll hijack) */
     .btn-mic {
       background: var(--crimson);
       color: #FFF;
       border: none;
       border-radius: 99px;
-      padding: 7px 16px;
+      padding: 8px 18px;
       font-family: 'Prompt', sans-serif;
       font-size: .82rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 3px 0 var(--crimson-d);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
     }
-    .btn-mic:active { transform: translateY(2px); box-shadow: none; }
-    .btn-mic.rec { background: #18181B; box-shadow: 0 3px 0 #000; }
+    .btn-mic.rec {
+      background: #18181B;
+      color: #FCA5A5;
+      transform: translateY(2px);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, .45);
+    }
 
     .btn-hint {
       background: #FEF3C7;
@@ -365,6 +393,7 @@
     .said-box.on { display: block; }
     .said-box.ok { background: #DCFCE7; color: #166534; }
     .said-box.no { background: var(--err-bg); color: var(--err); }
+    .said-box.live { background: #FFF1F2; color: var(--crimson-d); border: 1px dashed #FDA4AF; }
 
     /* Bottom Action Bar */
     .foot-card {
@@ -457,9 +486,8 @@
         <span class="pill">M.1 · Unit 9C · Don't miss it!</span>
         <span class="pill">🎤 Speaking Studio · 10 Points</span>
         <h1>Movie Pitch Studio</h1>
-        <p>เลือกหนังโปรด ฟังเสียงตัวอย่าง แล้วกดไมค์ฝึกพูดให้ครบ <strong>5 ประโยค</strong> (ประโยคละ 2 คะแนน · เต็ม 10 คะแนน)</p>
+        <p>เลือกหนังโปรด ฟังเสียงตัวอย่าง แล้วกดไมค์ค้างไว้ฝึกพูดให้ครบ <strong>5 ประโยค</strong> (ประโยคละ 2 คะแนน · เต็ม 10 คะแนน)</p>
       </div>
-      <!-- Cinema Clapperboard & Studio Mic SVG -->
       <svg class="hero-ico" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="8" y="24" width="40" height="32" rx="6" fill="#2A1536" stroke="#F59E0B" stroke-width="2.5"/>
         <path d="M8 24 L48 16 L46 25 L8 29 Z" fill="#E11D48" stroke="#FDE68A" stroke-width="1.8"/>
@@ -487,6 +515,11 @@
         <span id="penBadge" class="pen-badge">หักคำใบ้ -0 คะแนน</span>
       </div>
       <div class="track"><div id="progFill" class="fill"></div></div>
+
+      <!-- Slow Blinking Red Warning -->
+      <div id="holdWarn" class="hold-warn">
+        ⚠️ วิธีใช้ไมค์: กดปุ่ม 🎤 ค้างไว้ตลอดตอนพูด พูดจบประโยคแล้วค่อยปล่อยนิ้วนะครับ!
+      </div>
 
       <div id="micWarn" class="mic-warn">
         ⚠️ เบราว์เซอร์นี้ไม่รองรับการตรวจเสียงผ่านไมค์ — คุณยังกด <strong>🔊 ฟังเสียง</strong> เพื่อฝึกพูดตาม และกดปุ่ม <strong>✓ พูดตามแล้ว</strong> เพื่อส่งคะแนนได้ครับ
@@ -646,9 +679,11 @@
       passed: [false, false, false, false, false],
       said: ['', '', '', '', ''],
       pct: [0, 0, 0, 0, 0],
-      hinted: new Set(), // unique hinted sentence indices (-1 pt each)
+      hinted: new Set(),
       recIdx: -1,
       recObj: null,
+      isHolding: false,
+      liveText: '',
       sub: false,
       done: false
     };
@@ -722,61 +757,86 @@
       return hits / tWords.length;
     }
 
-    function stopRec() {
+    function abortRec() {
+      st.isHolding = false;
       if (st.recObj) {
-        try { st.recObj.onend = null; st.recObj.stop(); } catch (_) {}
+        try { st.recObj.onend = null; st.recObj.abort(); } catch (_) {}
         st.recObj = null;
       }
       st.recIdx = -1;
+      st.liveText = '';
     }
 
-    function startRec(idx) {
-      if (!SpeechRec) return;
-      if (st.recIdx === idx) { stopRec(); render(); return; }
-      stopRec();
+    function finishHold() {
+      if (!st.isHolding) return;
+      st.isHolding = false;
+      if (st.recObj) {
+        try { st.recObj.stop(); } catch (_) {}
+      }
+    }
+
+    function startHold(idx) {
+      if (!SpeechRec || st.isHolding) return;
+      abortRec();
       if ('speechSynthesis' in window) speechSynthesis.cancel();
 
       const rec = new SpeechRec();
       rec.lang = 'en-US';
-      rec.interimResults = false;
-      rec.maxAlternatives = 2;
+      rec.continuous = true;     // Keep listening across pauses while held
+      rec.interimResults = true; // Capture live speech immediately
 
+      st.isHolding = true;
       st.recIdx = idx;
       st.recObj = rec;
+      st.liveText = '';
       render();
 
       rec.onresult = e => {
-        const target = getSentences()[idx];
-        let bestText = '', bestScore = 0;
-        for (let i = 0; i < e.results[0].length; i++) {
-          const cand = e.results[0][i].transcript || '';
-          const sc = calcMatch(target, cand);
-          if (sc >= bestScore) { bestScore = sc; bestText = cand; }
+        let full = '';
+        for (let i = 0; i < e.results.length; i++) {
+          full += e.results[i][0].transcript + ' ';
         }
-        st.said[idx] = bestText;
-        st.pct[idx] = Math.round(bestScore * 100);
-        if (bestScore >= PASS_THRESHOLD) {
-          st.passed[idx] = true;
-          tone('ok');
-        } else {
-          tone('err');
+        st.liveText = full.trim();
+        const box = $('cards').querySelector(`[data-said="${idx}"]`);
+        if (box) {
+          box.className = 'said-box on live';
+          box.innerHTML = `<strong>🎙️ กำลังฟัง:</strong> "${st.liveText || '...'}"`;
         }
-        stopRec();
-        render();
       };
 
       rec.onerror = () => {
-        st.said[idx] = 'ไม่ได้ยินเสียงชัดเจน ลองพูดใกล้ไมค์อีกครั้งนะ';
-        st.pct[idx] = 0;
-        stopRec();
-        render();
+        if (!st.liveText) {
+          st.said[idx] = 'ไม่ได้ยินเสียงชัดเจน กดค้างแล้วลองพูดใกล้ไมค์อีกครั้งนะ';
+          st.pct[idx] = 0;
+        }
       };
 
       rec.onend = () => {
-        if (st.recIdx === idx) { stopRec(); render(); }
+        const spoken = st.liveText.trim();
+        const target = getSentences()[idx];
+        st.isHolding = false;
+        st.recObj = null;
+        st.recIdx = -1;
+
+        if (spoken) {
+          const score = calcMatch(target, spoken);
+          st.said[idx] = spoken;
+          st.pct[idx] = Math.round(score * 100);
+          if (score >= PASS_THRESHOLD) {
+            st.passed[idx] = true;
+            tone('ok');
+          } else {
+            tone('err');
+          }
+        } else if (!st.said[idx]) {
+          st.said[idx] = 'ไม่ได้ยินเสียง กดปุ่มไมค์ค้างไว้จนพูดจบประโยคแล้วค่อยปล่อยนะ';
+          st.pct[idx] = 0;
+        }
+        st.liveText = '';
+        render();
       };
 
-      try { rec.start(); } catch (_) { stopRec(); render(); }
+      try { rec.start(); } catch (_) { abortRec(); render(); }
     }
 
     function render() {
@@ -794,6 +854,7 @@
       $('progFill').style.width = `${(passCnt / 5) * 100}%`;
       $('penBadge').textContent = `หักคำใบ้ -${pen} คะแนน`;
       $('penBadge').classList.toggle('on', pen > 0);
+      $('holdWarn').style.display = SpeechRec ? 'block' : 'none';
       $('micWarn').classList.toggle('on', !SpeechRec);
 
       /* 3. Sentence Cards */
@@ -824,9 +885,14 @@
           if (i === 4) bodyHtml = `It's ${a5} <span class="hl">${d.f5a}</span> film for <span class="hl">${d.f5b}</span>.`;
         }
 
-        const statTxt = isRec ? '🎙️ กำลังฟัง...' : ok ? '✓ ผ่านแล้ว (+2)' : 'รอฝึกพูด';
+        const statTxt = isRec ? '🎙️ กำลังฟัง... (ปล่อยเมื่อจบ)' : ok ? '✓ ผ่านแล้ว (+2)' : 'รอฝึกพูด';
         const statCls = isRec ? 'rec' : ok ? 'ok' : '';
-        const saidCls = ok ? 'ok' : st.said[i] ? 'no' : '';
+        const saidCls = isRec ? 'live' : ok ? 'ok' : st.said[i] ? 'no' : '';
+        const saidHtml = isRec
+          ? `<strong>🎙️ กำลังฟัง:</strong> "${st.liveText || 'พูดได้เลย...'}"`
+          : st.said[i]
+            ? `<strong>คุณพูดว่า:</strong> "${st.said[i]}" ${st.pct[i] ? `(${st.pct[i]}%)` : ''}`
+            : '';
 
         return `
           <article class="${cls}">
@@ -841,13 +907,11 @@
             <div class="hint-box ${hinted ? 'on' : ''}">💡 คำอ่านไทย: ${PRESETS[st.mode].hints[i]}</div>
             <div class="sc-ctrl">
               <button type="button" class="btn-tts" data-tts="${i}">🔊 ฟังเสียง</button>
-              ${SpeechRec ? `<button type="button" class="btn-mic ${isRec ? 'rec' : ''}" data-mic="${i}">${isRec ? '⏹ หยุดฟัง' : '🎤 กดพูด'}</button>` : ''}
+              ${SpeechRec ? `<button type="button" class="btn-mic ${isRec ? 'rec' : ''}" data-mic="${i}">${isRec ? '🎙️ กำลังอัด (ปล่อยเพื่อตรวจ)' : '🎤 กดค้างเพื่อพูด'}</button>` : ''}
               <button type="button" class="btn-hint" data-hint="${i}" ${hinted ? 'disabled' : ''}>${hinted ? 'เปิดคำอ่านแล้ว (-1)' : '💡 คำอ่านไทย (-1)'}</button>
               <button type="button" class="btn-fallback ${!SpeechRec && !ok ? 'on' : ''}" data-fb="${i}">✓ พูดตามแล้ว</button>
             </div>
-            <div class="said-box ${st.said[i] ? 'on ' + saidCls : ''}">
-              ${st.said[i] ? `<strong>คุณพูดว่า:</strong> "${st.said[i]}" ${st.pct[i] ? `(${st.pct[i]}%)` : ''}` : ''}
-            </div>
+            <div class="said-box ${saidHtml ? 'on ' + saidCls : ''}" data-said="${i}">${saidHtml}</div>
           </article>`;
       }).join('');
 
@@ -857,11 +921,24 @@
       subBtn.textContent = st.done ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ส่งคะแนนฝึกพูด (${passCnt}/5)`;
     }
 
-    /* Events */
+    /* Hold-to-Speak Pointer Events (Works smoothly on Mobile Touch & Desktop Mouse) */
+    $('cards').addEventListener('pointerdown', e => {
+      const mic = e.target.closest('[data-mic]');
+      if (!mic) return;
+      e.preventDefault();
+      startHold(Number(mic.dataset.mic));
+    });
+    window.addEventListener('pointerup', finishHold);
+    window.addEventListener('pointercancel', finishHold);
+    $('cards').addEventListener('contextmenu', e => {
+      if (e.target.closest('[data-mic]')) e.preventDefault();
+    });
+
+    /* Click Events */
     $('movieTabs').addEventListener('click', e => {
       const btn = e.target.closest('[data-mode]');
       if (!btn || st.done) return;
-      stopRec();
+      abortRec();
       st.mode = btn.dataset.mode;
       render();
     });
@@ -873,16 +950,10 @@
       const tts = e.target.closest('[data-tts]');
       if (tts) { speakText(getSentences()[Number(tts.dataset.tts)]); return; }
 
-      const mic = e.target.closest('[data-mic]');
-      if (mic) { startRec(Number(mic.dataset.mic)); return; }
-
       const hint = e.target.closest('[data-hint]');
       if (hint) {
         const idx = Number(hint.dataset.hint);
-        if (!st.hinted.has(idx)) {
-          st.hinted.add(idx);
-          render();
-        }
+        if (!st.hinted.has(idx)) { st.hinted.add(idx); render(); }
         return;
       }
 
@@ -906,7 +977,7 @@
     $('btnAllTts').onclick = () => speakText(getSentences().join(' '));
     $('btnClear').onclick = () => {
       if (st.sub) return;
-      stopRec();
+      abortRec();
       st.passed = [false, false, false, false, false];
       st.said = ['', '', '', '', ''];
       st.pct = [0, 0, 0, 0, 0];
@@ -948,7 +1019,7 @@
         ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#0D9488', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
         : confirm('ยืนยันสลับบัญชีนักเรียน?');
       if (!ok) return;
-      stopRec();
+      abortRec();
       if ('speechSynthesis' in window) speechSynthesis.cancel();
       localStorage.removeItem(KEY);
       st.stu = null; st.sub = false; st.done = false;
@@ -967,7 +1038,7 @@
     $('btnSubmit').onclick = async () => {
       if (st.sub || st.done) return;
       if (!st.stu) return openLogin();
-      stopRec();
+      abortRec();
       st.sub = true; st.done = true;
 
       const passCnt = st.passed.filter(Boolean).length;
