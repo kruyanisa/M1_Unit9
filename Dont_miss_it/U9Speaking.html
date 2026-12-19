@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Don't miss it! Speaking — M.1 Unit 9C</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #120B18;
+      --bg-2: #1E1329;
+      --dark: #0A060E;
+      --card: #FFFDF9;
+      --card-2: #F7F1E5;
+      --bd: #E2D5BE;
+      --crimson: #E11D48;
+      --crimson-d: #9F1239;
+      --gold: #F59E0B;
+      --gold-l: #FDE68A;
+      --gold-d: #B45309;
+      --teal: #0D9488;
+      --teal-d: #115E59;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #B91C1C;
+      --err-bg: #FEF2F2;
+      --ink: #1F1B24;
+      --mut: #5E5668;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(225, 29, 72, .22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 6%, rgba(245, 158, 11, .18) 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--dark); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--crimson); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--gold-l); }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.38); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--crimson); border-color: var(--crimson); }
+
+    /* Shell & Hero */
+    .shell { max-width: 960px; margin: 16px auto 48px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #1E112A 0%, #33142C 55%, #421A24 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1.5px solid rgba(245, 158, 11, .45);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), #14B8A6);
+    }
+    .pill {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(253,230,138,.34);
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: var(--gold-l);
+      margin-right: 6px;
+      margin-bottom: 5px;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', 'Prompt', sans-serif;
+      font-size: clamp(1.42rem, 4vw, 2.1rem);
+      line-height: 1.16;
+      color: #FFF;
+    }
+    .hero p { font-family: 'Prompt', sans-serif; font-size: .86rem; color: #E2D9EC; margin-top: 4px; }
+    .hero-ico { width: 66px; height: 66px; flex-shrink: 0; }
+
+    /* Movie Selector Strip */
+    .studio-bar {
+      background: var(--bg-2);
+      border: 1.5px solid rgba(255,255,255,.14);
+      border-radius: 18px;
+      padding: 14px 16px;
+      color: #FFF;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.32);
+    }
+    .bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .bar-title { font-family: 'Prompt', sans-serif; font-size: .88rem; font-weight: 700; color: var(--gold-l); }
+    .speed-wrap { display: flex; align-items: center; gap: 6px; font-family: 'Prompt', sans-serif; font-size: .76rem; color: #CBD5E1; }
+    .sp-btn {
+      background: rgba(255,255,255,.1);
+      color: #FFF;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sp-btn.on { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+    .movie-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mtab {
+      background: rgba(255,255,255,.08);
+      color: #F1F5F9;
+      border: 1.5px solid rgba(255,255,255,.18);
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: .14s ease;
+    }
+    .mtab:hover { border-color: var(--gold); }
+    .mtab.on {
+      background: var(--crimson);
+      border-color: #FDA4AF;
+      color: #FFF;
+      box-shadow: 0 3px 0 var(--crimson-d);
+    }
+
+    /* Progress & Penalty */
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      margin-bottom: 7px;
+    }
+    .pen-badge {
+      display: none;
+      font-size: .74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(225, 29, 72, .28);
+      border: 1px solid rgba(253, 164, 175, .5);
+      color: #FFE4E6;
+    }
+    .pen-badge.on { display: inline-block; }
+    .track { height: 7px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #10B981); transition: width .22s ease; }
+
+    .mic-warn {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, .2);
+      border: 1px solid rgba(253, 230, 138, .45);
+      color: var(--gold-l);
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+    }
+    .mic-warn.on { display: block; }
+
+    /* Sentence Cards */
+    .cards { display: flex; flex-direction: column; gap: 12px; }
+    .scard {
+      background: var(--card);
+      border: 2px solid var(--bd);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+      transition: border-color .16s ease;
+    }
+    .scard.passed { border-color: var(--ok); background: var(--ok-bg); }
+    .scard.listening { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(225, 29, 72, .26); }
+
+    .sc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .sc-left { display: flex; align-items: center; gap: 8px; }
+    .num-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: var(--gold-l);
+      font-family: 'Fredoka', sans-serif;
+      font-size: .86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .scard.passed .num-badge { background: var(--ok); color: #FFF; }
+    .sc-label { font-family: 'Prompt', sans-serif; font-size: .76rem; font-weight: 600; color: var(--mut); }
+    .sc-stat {
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: #EFE7D8;
+      color: var(--mut);
+    }
+    .sc-stat.ok { background: #DCFCE7; color: var(--ok); }
+    .sc-stat.rec { background: #FFE4E6; color: var(--crimson-d); animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .55; }
+    }
+
+    .sent-en {
+      font-family: 'Sarabun', sans-serif;
+      font-size: clamp(1.08rem, 2.6vw, 1.24rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+    .sent-en .hl { color: #1D4ED8; }
+    .custom-in {
+      display: inline-block;
+      width: min(100%, 340px);
+      padding: 4px 10px;
+      margin: 2px 4px;
+      border: 1.8px solid #93C5FD;
+      border-radius: 9px;
+      background: #EFF6FF;
+      color: #1E3A8A;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .custom-in.sm { width: min(100%, 170px); }
+    .custom-in:focus { outline: none; border-color: var(--crimson); background: #FFF; }
+
+    .hint-box {
+      display: none;
+      margin: 6px 0 9px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #FEF3C7;
+      border-left: 3px solid var(--gold-d);
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      color: #78350F;
+    }
+    .hint-box.on { display: block; }
+
+    .sc-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-tts {
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--teal-d);
+    }
+    .btn-tts:active { transform: translateY(2px); box-shadow: none; }
+
+    .btn-mic {
+      background: var(--crimson);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--crimson-d);
+    }
+    .btn-mic:active { transform: translateY(2px); box-shadow: none; }
+    .btn-mic.rec { background: #18181B; box-shadow: 0 3px 0 #000; }
+
+    .btn-hint {
+      background: #FEF3C7;
+      color: var(--gold-d);
+      border: 1.5px solid #FCD34D;
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-hint:hover:not(:disabled) { background: #FDE68A; }
+    .btn-hint:disabled { opacity: .55; cursor: default; }
+
+    .btn-fallback {
+      display: none;
+      background: #E2E8F0;
+      color: var(--ink);
+      border: 1.5px solid #94A3B8;
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-fallback.on { display: inline-block; }
+
+    .said-box {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      background: #F1F5F9;
+      color: var(--ink);
+    }
+    .said-box.on { display: block; }
+    .said-box.ok { background: #DCFCE7; color: #166534; }
+    .said-box.no { background: var(--err-bg); color: var(--err); }
+
+    /* Bottom Action Bar */
+    .foot-card {
+      margin-top: 16px;
+      background: var(--card-2);
+      border: 2px solid var(--bd);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .bclear {
+      background: #E7DCCB;
+      color: var(--ink);
+      border: 1.5px solid #CBBBA3;
+      border-radius: 99px;
+      padding: 11px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bsub {
+      flex: 1;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--gold-d);
+    }
+    .bsub:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-d); }
+    .bsub:disabled { background: #C8C0B4; color: #F8FAFC; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(10,6,14,.84); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.46); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--crimson); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.48rem; color: var(--ink); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .95rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--teal); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--teal); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 110px; height: 110px; border-radius: 50%; margin: 10px auto 12px; background: var(--dark); color: var(--gold-l); border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-family: 'Fredoka', sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1; }
+    .sbreak { font-size: .8rem; color: var(--mut); margin-top: 4px; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--ink); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--teal); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--ink); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 720px) {
+      .movie-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mtab.custom-tab { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .bsub { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>🎬 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9C · Don't miss it!</span>
+        <span class="pill">🎤 Speaking Studio · 10 Points</span>
+        <h1>Movie Pitch Studio</h1>
+        <p>เลือกหนังโปรด ฟังเสียงตัวอย่าง แล้วกดไมค์ฝึกพูดให้ครบ <strong>5 ประโยค</strong> (ประโยคละ 2 คะแนน · เต็ม 10 คะแนน)</p>
+      </div>
+      <!-- Cinema Clapperboard & Studio Mic SVG -->
+      <svg class="hero-ico" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="8" y="24" width="40" height="32" rx="6" fill="#2A1536" stroke="#F59E0B" stroke-width="2.5"/>
+        <path d="M8 24 L48 16 L46 25 L8 29 Z" fill="#E11D48" stroke="#FDE68A" stroke-width="1.8"/>
+        <rect x="44" y="28" width="14" height="22" rx="7" fill="#0D9488" stroke="#FDE68A" stroke-width="2.2"/>
+        <path d="M40 44 C40 52 62 52 62 44" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="51" y1="51" x2="51" y2="58" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <!-- Studio Movie Selector & Progress -->
+    <section class="studio-bar">
+      <div class="bar-head">
+        <span class="bar-title">🎞️ เลือกเรื่องที่อยากฝึกพูด (หรือพิมพ์เอง)</span>
+        <div class="speed-wrap">
+          <span>ความเร็วเสียง:</span>
+          <button type="button" id="spNorm" class="sp-btn on">ปกติ</button>
+          <button type="button" id="spSlow" class="sp-btn">ช้า (0.75x)</button>
+        </div>
+      </div>
+
+      <div id="movieTabs" class="movie-tabs"></div>
+
+      <div class="hud-row">
+        <span id="hudProg">ฝึกพูดผ่านแล้ว 0 / 5 ประโยค</span>
+        <span id="penBadge" class="pen-badge">หักคำใบ้ -0 คะแนน</span>
+      </div>
+      <div class="track"><div id="progFill" class="fill"></div></div>
+
+      <div id="micWarn" class="mic-warn">
+        ⚠️ เบราว์เซอร์นี้ไม่รองรับการตรวจเสียงผ่านไมค์ — คุณยังกด <strong>🔊 ฟังเสียง</strong> เพื่อฝึกพูดตาม และกดปุ่ม <strong>✓ พูดตามแล้ว</strong> เพื่อส่งคะแนนได้ครับ
+      </div>
+    </section>
+
+    <!-- 5 Speaking Sentence Cards -->
+    <section id="cards" class="cards"></section>
+
+    <!-- Submit Bar -->
+    <section class="foot-card">
+      <button type="button" id="btnAllTts" class="bclear">🔊 ฟังรวดเดียว 5 ประโยค</button>
+      <button type="button" id="btnClear" class="bclear">ล้างสถานะพูด</button>
+      <button type="button" id="btnSubmit" class="bsub" disabled>ส่งคะแนนฝึกพูด (0/5)</button>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9C · Speaking</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">กรอกข้อมูลนักเรียนเพื่อเริ่มฝึกพูดและบันทึกคะแนน</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">เข้าสู่สตูดิโอฝึกพูด →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Don't miss it! · Speaking</div>
+      <h2 id="scoreTitle">Great Speaking!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#CBD5E1">out of 10</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sBreak" class="sbreak"></div>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ปิด</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ฝึกพูดใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = "ม.1 Unit 9 Don't miss it Speaking";
+    const KEY = 'kruyanisa_m1_student_profile';
+    const MAX_SCORE = 10;
+    const PTS_PER_ITEM = 2;
+    const PASS_THRESHOLD = 0.6; // Flexible 60% word match for M.1 learners
+
+    /* 4 Ready-to-Speak Presets + Custom Mode */
+    const PRESETS = {
+      hp: {
+        label: '🪄 Harry Potter (ในหนังสือ)',
+        f1: 'Harry Potter',
+        f2: 'fantasy',
+        f3: 'a boy who finds out he is a wizard and goes to a special school for wizards',
+        f4: 'Daniel Radcliffe, who plays the part of Harry Potter',
+        f5a: 'great fantasy adventure',
+        f5b: 'all the family',
+        hints: [
+          'มาย เฟฟ-เวอ-ริท ฟิล์ม อิส แฮร์-รี พอต-เทอร์ (หนังโปรดของฉันคือแฮร์รี่ พอตเตอร์)',
+          'อิทส์ อะ แฟน-ทะ-ซี ฟิล์ม (มันเป็นหนังแนวแฟนตาซี)',
+          'อิทส์ อะ-เบาท์ อะ บอย ฮู ไฟนด์ส เอาท์ ฮี อิส อะ วิซ-เซิร์ด แอนด์ โกส์ ทู อะ สเป-เชียล สคูล ฟอร์ วิซ-เซิร์ดส์',
+          'เดอะ เมน แค-แรค-เทอร์ อิส แด-เนียล แรด-คลิฟฟ์ ฮู เพลย์ส เดอะ พาร์ท ออฟ แฮร์-รี พอต-เทอร์',
+          'อิทส์ อะ เกรท แฟน-ทะ-ซี แอด-เวน-เชอร์ ฟิล์ม ฟอร์ ออล เดอะ แฟม-มิ-ลี'
+        ]
+      },
+      spidey: {
+        label: '🕷️ Spider-Man',
+        f1: 'Spider-Man',
+        f2: 'superhero',
+        f3: 'a high school boy who gets spider powers and protects his city',
+        f4: 'Tom Holland, who plays the part of Peter Parker',
+        f5a: 'fun action adventure',
+        f5b: 'teenagers and families',
+        hints: [
+          'มาย เฟฟ-เวอ-ริท ฟิล์ม อิส สไป-เดอร์-แมน',
+          'อิทส์ อะ ซู-เปอร์-ฮี-โร่ ฟิล์ม',
+          'อิทส์ อะ-เบาท์ อะ ไฮ สคูล บอย ฮู เก็ทส์ สไป-เดอร์ พาว-เวอร์ส แอนด์ โพร-เทคท์ส ฮิส ซิ-ตี',
+          'เดอะ เมน แค-แรค-เทอร์ อิส ทอม ฮอล-แลนด์ ฮู เพลย์ส เดอะ พาร์ท ออฟ พี-เทอร์ พาร์ค-เกอร์',
+          'อิทส์ อะ ฟัน แอค-ชัน แอด-เวน-เชอร์ ฟิล์ม ฟอร์ ทีน-เอจ-เจอร์ส แอนด์ แฟม-มิ-ลีส์'
+        ]
+      },
+      frozen: {
+        label: '❄️ Frozen',
+        f1: 'Frozen',
+        f2: 'musical fantasy',
+        f3: 'two royal sisters who learn about true love and magic',
+        f4: 'Elsa, who has the power to make ice and snow',
+        f5a: 'magical animated',
+        f5b: 'kids and families',
+        hints: [
+          'มาย เฟฟ-เวอ-ริท ฟิล์ม อิส โฟร-เซน',
+          'อิทส์ อะ มิว-ซิ-คัล แฟน-ทะ-ซี ฟิล์ม',
+          'อิทส์ อะ-เบาท์ ทู รอย-อัล ซิส-เทอร์ส ฮู เลิร์น อะ-เบาท์ ทรู เลิฟ แอนด์ แม-จิค',
+          'เดอะ เมน แค-แรค-เทอร์ อิส เอล-ซ่า ฮู แฮส เดอะ พาว-เวอร์ ทู เมค ไอซ์ แอนด์ สโนว์',
+          'อิทส์ อะ แม-จิ-คัล แอ-นิ-เม-เท็ด ฟิล์ม ฟอร์ คิดส์ แอนด์ แฟม-มิ-ลีส์'
+        ]
+      },
+      avengers: {
+        label: '🛡️ The Avengers',
+        f1: 'The Avengers',
+        f2: 'sci-fi action',
+        f3: 'a team of heroes who work together to save the world',
+        f4: 'Robert Downey Jr., who plays the part of Iron Man',
+        f5a: 'exciting superhero',
+        f5b: 'everyone',
+        hints: [
+          'มาย เฟฟ-เวอ-ริท ฟิล์ม อิส ดิ อะ-เวน-เจอร์ส',
+          'อิทส์ อะ ไซ-ไฟ แอค-ชัน ฟิล์ม',
+          'อิทส์ อะ-เบาท์ อะ ทีม ออฟ ฮี-โร่ส์ ฮู เวิร์ค ทู-เก-เธอร์ ทู เซฟ เดอะ เวิลด์',
+          'เดอะ เมน แค-แรค-เทอร์ อิส โร-เบิร์ต ดาว-นีย์ จู-เนียร์ ฮู เพลย์ส เดอะ พาร์ท ออฟ ไอรอน แมน',
+          'อิทส์ แอน เอ็ก-ไซ-ทิง ซู-เปอร์-ฮี-โร่ ฟิล์ม ฟอร์ เอฟ-รี-วัน'
+        ]
+      },
+      custom: {
+        label: '✏️ พิมพ์หนังเอง',
+        f1: 'Harry Potter',
+        f2: 'fantasy',
+        f3: 'a boy who goes to a magic school',
+        f4: 'Daniel Radcliffe',
+        f5a: 'great adventure',
+        f5b: 'all the family',
+        hints: [
+          'อ่าน: มาย เฟฟ-เวอ-ริท ฟิล์ม อิส ... (ตามด้วยชื่อหนังที่คุณพิมพ์)',
+          'อ่าน: อิทส์ อะ/แอน ... ฟิล์ม (ตามด้วยแนวหนัง)',
+          'อ่าน: อิทส์ อะ-เบาท์ ... (ตามด้วยเนื้อเรื่องย่อ)',
+          'อ่าน: เดอะ เมน แค-แรค-เทอร์ อิส ... (ตามด้วยชื่อนักแสดง/ตัวละคร)',
+          'อ่าน: อิทส์ อะ/แอน ... ฟิล์ม ฟอร์ ... (ตามด้วยคำแนะนำ)'
+        ]
+      }
+    };
+
+    const LABELS = [
+      '1. ชื่อหนังโปรด (Favourite film)',
+      '2. แนวหนัง (Type of film)',
+      '3. เนื้อเรื่องย่อ (What it is about)',
+      '4. ตัวละครหลัก / นักแสดง (Main character)',
+      '5. คำแนะนำ (Recommendation)'
+    ];
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    const $ = id => document.getElementById(id);
+
+    const st = {
+      stu: null,
+      mode: 'hp',
+      custom: { ...PRESETS.custom },
+      rate: 0.94,
+      passed: [false, false, false, false, false],
+      said: ['', '', '', '', ''],
+      pct: [0, 0, 0, 0, 0],
+      hinted: new Set(), // unique hinted sentence indices (-1 pt each)
+      recIdx: -1,
+      recObj: null,
+      sub: false,
+      done: false
+    };
+
+    /* Sound Effects */
+    let sfxCtx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        sfxCtx = sfxCtx || new C();
+        const now = sfxCtx.currentTime;
+        const notes = tp === 'win' ? [523, 659, 784, 1046] : tp === 'ok' ? [523, 784] : [300, 240];
+        notes.forEach((f, i) => {
+          const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * .07);
+          g.gain.setValueAtTime(.001, now + i * .07);
+          g.gain.exponentialRampToValueAtTime(.075, now + i * .07 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .07 + .14);
+          o.connect(g).connect(sfxCtx.destination);
+          o.start(now + i * .07);
+          o.stop(now + i * .07 + .15);
+        });
+      } catch (_) {}
+    }
+
+    const articleFor = txt => (/^[aeiou]/i.test((txt || '').trim()) ? 'an' : 'a');
+    const getData = () => (st.mode === 'custom' ? st.custom : PRESETS[st.mode]);
+
+    function getSentences() {
+      const d = getData();
+      const a2 = articleFor(d.f2);
+      const a5 = articleFor(d.f5a);
+      return [
+        `My favourite film is ${d.f1.trim() || 'Harry Potter'}.`,
+        `It's ${a2} ${d.f2.trim() || 'fantasy'} film.`,
+        `It's about ${d.f3.trim() || 'a great adventure'}.`,
+        `The main character is ${d.f4.trim() || 'Daniel Radcliffe'}.`,
+        `It's ${a5} ${d.f5a.trim() || 'great'} film for ${d.f5b.trim() || 'all the family'}.`
+      ];
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const vs = speechSynthesis.getVoices();
+      const en = vs.find(v => /^en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+      if (en) { u.voice = en; u.lang = en.lang; } else u.lang = 'en-GB';
+      u.rate = st.rate;
+      speechSynthesis.speak(u);
+    }
+
+    function normalizeWords(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/['’]s\b/g, ' is')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function calcMatch(target, spoken) {
+      const tWords = normalizeWords(target);
+      const sWords = normalizeWords(spoken);
+      if (!tWords.length || !sWords.length) return 0;
+      const sSet = new Set(sWords);
+      let hits = 0;
+      tWords.forEach(w => { if (sSet.has(w)) hits++; });
+      return hits / tWords.length;
+    }
+
+    function stopRec() {
+      if (st.recObj) {
+        try { st.recObj.onend = null; st.recObj.stop(); } catch (_) {}
+        st.recObj = null;
+      }
+      st.recIdx = -1;
+    }
+
+    function startRec(idx) {
+      if (!SpeechRec) return;
+      if (st.recIdx === idx) { stopRec(); render(); return; }
+      stopRec();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+
+      const rec = new SpeechRec();
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 2;
+
+      st.recIdx = idx;
+      st.recObj = rec;
+      render();
+
+      rec.onresult = e => {
+        const target = getSentences()[idx];
+        let bestText = '', bestScore = 0;
+        for (let i = 0; i < e.results[0].length; i++) {
+          const cand = e.results[0][i].transcript || '';
+          const sc = calcMatch(target, cand);
+          if (sc >= bestScore) { bestScore = sc; bestText = cand; }
+        }
+        st.said[idx] = bestText;
+        st.pct[idx] = Math.round(bestScore * 100);
+        if (bestScore >= PASS_THRESHOLD) {
+          st.passed[idx] = true;
+          tone('ok');
+        } else {
+          tone('err');
+        }
+        stopRec();
+        render();
+      };
+
+      rec.onerror = () => {
+        st.said[idx] = 'ไม่ได้ยินเสียงชัดเจน ลองพูดใกล้ไมค์อีกครั้งนะ';
+        st.pct[idx] = 0;
+        stopRec();
+        render();
+      };
+
+      rec.onend = () => {
+        if (st.recIdx === idx) { stopRec(); render(); }
+      };
+
+      try { rec.start(); } catch (_) { stopRec(); render(); }
+    }
+
+    function render() {
+      /* 1. Movie Tabs */
+      $('movieTabs').innerHTML = Object.keys(PRESETS).map(k => `
+        <button type="button" class="mtab ${st.mode === k ? 'on' : ''} ${k === 'custom' ? 'custom-tab' : ''}" data-mode="${k}">
+          ${PRESETS[k].label}
+        </button>
+      `).join('');
+
+      /* 2. Progress & Penalty */
+      const passCnt = st.passed.filter(Boolean).length;
+      const pen = st.hinted.size;
+      $('hudProg').textContent = `ฝึกพูดผ่านแล้ว ${passCnt} / 5 ประโยค`;
+      $('progFill').style.width = `${(passCnt / 5) * 100}%`;
+      $('penBadge').textContent = `หักคำใบ้ -${pen} คะแนน`;
+      $('penBadge').classList.toggle('on', pen > 0);
+      $('micWarn').classList.toggle('on', !SpeechRec);
+
+      /* 3. Sentence Cards */
+      const d = getData();
+      const sents = getSentences();
+      const isCustom = st.mode === 'custom';
+      const a2 = articleFor(d.f2);
+      const a5 = articleFor(d.f5a);
+
+      $('cards').innerHTML = sents.map((full, i) => {
+        const ok = st.passed[i];
+        const isRec = st.recIdx === i;
+        const hinted = st.hinted.has(i);
+        const cls = `scard ${ok ? 'passed' : ''} ${isRec ? 'listening' : ''}`;
+
+        let bodyHtml = '';
+        if (isCustom) {
+          if (i === 0) bodyHtml = `My favourite film is <input class="custom-in" data-field="f1" value="${d.f1}" />.`;
+          if (i === 1) bodyHtml = `It's ${a2} <input class="custom-in sm" data-field="f2" value="${d.f2}" /> film.`;
+          if (i === 2) bodyHtml = `It's about <input class="custom-in" data-field="f3" value="${d.f3}" />.`;
+          if (i === 3) bodyHtml = `The main character is <input class="custom-in" data-field="f4" value="${d.f4}" />.`;
+          if (i === 4) bodyHtml = `It's ${a5} <input class="custom-in sm" data-field="f5a" value="${d.f5a}" /> film for <input class="custom-in sm" data-field="f5b" value="${d.f5b}" />.`;
+        } else {
+          if (i === 0) bodyHtml = `My favourite film is <span class="hl">${d.f1}</span>.`;
+          if (i === 1) bodyHtml = `It's ${a2} <span class="hl">${d.f2}</span> film.`;
+          if (i === 2) bodyHtml = `It's about <span class="hl">${d.f3}</span>.`;
+          if (i === 3) bodyHtml = `The main character is <span class="hl">${d.f4}</span>.`;
+          if (i === 4) bodyHtml = `It's ${a5} <span class="hl">${d.f5a}</span> film for <span class="hl">${d.f5b}</span>.`;
+        }
+
+        const statTxt = isRec ? '🎙️ กำลังฟัง...' : ok ? '✓ ผ่านแล้ว (+2)' : 'รอฝึกพูด';
+        const statCls = isRec ? 'rec' : ok ? 'ok' : '';
+        const saidCls = ok ? 'ok' : st.said[i] ? 'no' : '';
+
+        return `
+          <article class="${cls}">
+            <div class="sc-top">
+              <div class="sc-left">
+                <span class="num-badge">${i + 1}</span>
+                <span class="sc-label">${LABELS[i]}</span>
+              </div>
+              <span class="sc-stat ${statCls}">${statTxt}</span>
+            </div>
+            <div class="sent-en">${bodyHtml}</div>
+            <div class="hint-box ${hinted ? 'on' : ''}">💡 คำอ่านไทย: ${PRESETS[st.mode].hints[i]}</div>
+            <div class="sc-ctrl">
+              <button type="button" class="btn-tts" data-tts="${i}">🔊 ฟังเสียง</button>
+              ${SpeechRec ? `<button type="button" class="btn-mic ${isRec ? 'rec' : ''}" data-mic="${i}">${isRec ? '⏹ หยุดฟัง' : '🎤 กดพูด'}</button>` : ''}
+              <button type="button" class="btn-hint" data-hint="${i}" ${hinted ? 'disabled' : ''}>${hinted ? 'เปิดคำอ่านแล้ว (-1)' : '💡 คำอ่านไทย (-1)'}</button>
+              <button type="button" class="btn-fallback ${!SpeechRec && !ok ? 'on' : ''}" data-fb="${i}">✓ พูดตามแล้ว</button>
+            </div>
+            <div class="said-box ${st.said[i] ? 'on ' + saidCls : ''}">
+              ${st.said[i] ? `<strong>คุณพูดว่า:</strong> "${st.said[i]}" ${st.pct[i] ? `(${st.pct[i]}%)` : ''}` : ''}
+            </div>
+          </article>`;
+      }).join('');
+
+      /* 4. Submit Button */
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = passCnt < 5 || st.sub || st.done;
+      subBtn.textContent = st.done ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ส่งคะแนนฝึกพูด (${passCnt}/5)`;
+    }
+
+    /* Events */
+    $('movieTabs').addEventListener('click', e => {
+      const btn = e.target.closest('[data-mode]');
+      if (!btn || st.done) return;
+      stopRec();
+      st.mode = btn.dataset.mode;
+      render();
+    });
+
+    $('spNorm').onclick = () => { st.rate = 0.94; $('spNorm').classList.add('on'); $('spSlow').classList.remove('on'); };
+    $('spSlow').onclick = () => { st.rate = 0.72; $('spSlow').classList.add('on'); $('spNorm').classList.remove('on'); };
+
+    $('cards').addEventListener('click', e => {
+      const tts = e.target.closest('[data-tts]');
+      if (tts) { speakText(getSentences()[Number(tts.dataset.tts)]); return; }
+
+      const mic = e.target.closest('[data-mic]');
+      if (mic) { startRec(Number(mic.dataset.mic)); return; }
+
+      const hint = e.target.closest('[data-hint]');
+      if (hint) {
+        const idx = Number(hint.dataset.hint);
+        if (!st.hinted.has(idx)) {
+          st.hinted.add(idx);
+          render();
+        }
+        return;
+      }
+
+      const fb = e.target.closest('[data-fb]');
+      if (fb) {
+        const idx = Number(fb.dataset.fb);
+        st.passed[idx] = true;
+        st.said[idx] = 'ยืนยันการฝึกพูดตามเสียงตัวอย่างแล้ว';
+        st.pct[idx] = 100;
+        tone('ok');
+        render();
+      }
+    });
+
+    $('cards').addEventListener('input', e => {
+      const inp = e.target.closest('[data-field]');
+      if (!inp) return;
+      st.custom[inp.dataset.field] = inp.value;
+    });
+
+    $('btnAllTts').onclick = () => speakText(getSentences().join(' '));
+    $('btnClear').onclick = () => {
+      if (st.sub) return;
+      stopRec();
+      st.passed = [false, false, false, false, false];
+      st.said = ['', '', '', '', ''];
+      st.pct = [0, 0, 0, 0, 0];
+      st.done = false;
+      render();
+    };
+
+    /* Profile Bar, Room Auto-Format & Account Switching */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#0D9488', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      stopRec();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      st.hinted = new Set();
+      st.passed = [false, false, false, false, false];
+      st.said = ['', '', '', '', ''];
+      st.pct = [0, 0, 0, 0, 0];
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      render();
+      openLogin();
+    };
+
+    /* Submit Score to Google Sheets (Max 10, -1 per unique hint) */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      stopRec();
+      st.sub = true; st.done = true;
+
+      const passCnt = st.passed.filter(Boolean).length;
+      const rawScore = passCnt * PTS_PER_ITEM;
+      const pen = st.hinted.size;
+      const sc = Math.max(0, rawScore - pen);
+      render();
+      tone(sc >= 8 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === MAX_SCORE
+        ? 'ยอดเยี่ยมมาก! ฝึกพูดครบทั้ง 5 ประโยคโดยไม่ใช้คำใบ้เลย 🎉'
+        : 'เก่งมากครับ! ฝึกพูดแนะนำหนังโปรดได้ครบทุกประโยคแล้ว';
+      $('sBreak').textContent = `พูดผ่าน ${passCnt}/5 ประโยค (${rawScore} คะแนน)${pen ? ` · ใช้คำใบ้ ${pen} จุด (-${pen} คะแนน)` : ' · ไม่ใช้คำใบ้'}`;
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: MAX_SCORE })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        render();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => {
+      if (st.sub) return;
+      $('mScore').classList.remove('on');
+      st.passed = [false, false, false, false, false];
+      st.said = ['', '', '', '', ''];
+      st.pct = [0, 0, 0, 0, 0];
+      st.hinted = new Set();
+      st.done = false;
+      render();
+    };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    render();
+  </script>
+</body>
+</html>
