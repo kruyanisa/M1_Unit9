@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>City Navigator — Speaking Adventure V2.2 | M.1 Unit 9</title>
+<title>City Navigator — Speaking Adventure V2.3 | M.1 Unit 9</title>
 <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
 <style>
 :root{--navy:#132e3c;--ink:#183445;--muted:#566d78;--blue:#147b91;--mint:#b9efd3;--cream:#f8f4e9;--gold:#ffd17a;--red:#b74242;--line:#dce5df;--paper:#fffdf7}
@@ -13,6 +13,7 @@
 @media(max-width:420px){header{padding:9px 10px}.brand strong{font-size:11px}.brand small{font-size:10px}.brandmark{width:30px;height:30px;font-size:19px}.profile span{font-size:10px}.profile button{font-size:10px}.step{flex-direction:column;text-align:center;gap:3px}.step i{width:18px;height:18px;flex-basis:18px}.score{min-width:76px;padding:6px 10px}.score b{font-size:24px}.map-head small{display:none}.route-guide{max-width:115px}.talk h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .hint-listen{display:block;width:100%;margin-top:9px;background:#fff8e9;color:#795015;border:1px solid #dfbd74;padding:9px 11px;font-size:13px;text-align:center}.hint-listen:not(:disabled):hover{background:#ffe4a6}.audio-status{font-size:12px;color:var(--muted);margin:-5px 0 0;overflow-wrap:anywhere}.audio-status.warn{color:#94531c}
+.phrase-bank{background:#f0f6f8;border:1px solid #d3e3e9;border-radius:12px;padding:12px 13px;color:#254d5e}.phrase-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.phrase-head strong{font-size:13px}.phrase-head span{font-size:11px;color:#546e7a}.phrase-bank ul{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}.phrase-bank li{max-width:100%;font-size:12px;font-weight:650;background:#fff;border:1px solid #d8e6ec;border-radius:7px;padding:5px 7px;overflow-wrap:anywhere}.hint-count{margin:10px 0;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -42,7 +43,11 @@
 <h2 id="roleTitle">Give directions</h2>
 <p class="instruction" id="instruction"></p>
 <div class="bubble"><small id="speakerLabel">Travel partner</small><p id="cue" aria-live="polite"></p></div>
-<div class="tools"><button class="secondary" id="replay" disabled>↻ Listen again</button><button class="secondary" id="hintBtn" disabled>Hint (−1 point)</button></div>
+<div class="tools"><button class="secondary" id="replay" disabled>↻ Listen again</button><button class="secondary" id="hintBtn" disabled>Hint · Free</button></div>
+<section class="phrase-bank" aria-label="Phrase bank">
+<div class="phrase-head"><strong>Phrase Bank</strong><span>Choose your own words</span></div>
+<ul id="phraseList"></ul>
+</section>
 <div class="hint" id="hint" hidden>
 <p id="hintText"></p>
 <button class="hint-listen" id="hintReplay" type="button" aria-label="Listen to the example">🔊 Listen to example</button>
@@ -54,13 +59,13 @@
 <div class="feedback" id="feedback" aria-live="polite">Look at the map and start when you are ready.</div>
 <button class="primary" id="nextBtn" hidden>Continue</button>
 <button class="secondary" id="practiceBtn" hidden>Continue in practice mode</button>
-<p class="note" id="voiceNote">Microphone permission is required. Your browser may send speech to its speech recognition service. This activity does not save voice recordings or transcripts. It checks understood words and directions, not pronunciation accuracy.</p>
+<p class="note" id="voiceNote">Microphone permission is required. Your browser may send speech to its speech recognition service. This activity does not save voice recordings or transcripts. It checks understood words and map directions, not pronunciation accuracy. You may use the Phrase Bank and examples without losing points.</p>
 </section>
 </div>
 <div class="bottom"><span>Speaking practice · 2 routes · 4 turns</span><span>British English · No time limit</span></div>
 </main>
 <dialog class="modal" id="login"><form id="loginForm"><h2>Ready to explore?</h2><p>Enter your student details to begin.</p><label>Full name<input id="studentName" required autocomplete="name" maxlength="100"></label><label>Class / Room<input id="studentRoom" required placeholder="1/1" maxlength="12"></label><label>Student ID<input id="studentId" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="5 digits" autocomplete="off"></label><p id="loginError" class="err" aria-live="polite"></p><button class="primary" type="submit">Let's go</button></form></dialog>
-<dialog class="modal" id="results"><h2 id="resultTitle">Adventure complete!</h2><div class="result-score" id="finalScore">0 / 8</div><p id="resultDetail"></p><p class="feedback" id="submitStatus" aria-live="polite"></p><button class="primary" id="again" disabled>Play again</button><button class="secondary" id="closeResult">Close</button></dialog>
+<dialog class="modal" id="results"><h2 id="resultTitle">Adventure complete!</h2><div class="result-score" id="finalScore">0 / 8</div><p id="resultDetail"></p><p class="hint-count" id="hintSummary"></p><p class="feedback" id="submitStatus" aria-live="polite"></p><button class="primary" id="again" disabled>Play again</button><button class="secondary" id="closeResult">Close</button></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -84,7 +89,7 @@ const ROUTES=[
 const COMMON_AUDIO={yourTurn:'07_YourTurn.mp3',thankYou:'08_ThankYou.mp3'};
 const ASK_CUE="It's your turn. Ask me for directions.";
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-const st={student:null,routes:[],turn:0,points:[],hinted:false,started:false,passed:false,practice:false,hadPractice:false,submitting:false,submitted:false,done:false,speaking:false,session:null,gen:0,audio:null,audioTimer:0,animation:0};
+const st={student:null,routes:[],turn:0,points:[],hinted:false,hintsUsed:0,started:false,passed:false,practice:false,hadPractice:false,submitting:false,submitted:false,done:false,speaking:false,session:null,gen:0,audio:null,audioTimer:0,animation:0};
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
 // V2.1: narrow, contextual speech aliases for names on the town map.
 // These are transcript interpretations, not pronunciation scores.
@@ -92,7 +97,7 @@ function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\
 // fuzzy matching is used; unknown names still need another attempt.
 const MAP_TERMS=[
  {key:'newsagents',label:"newsagent's",alias:/\b(?:new sergeants?|news sergeants?|new surgeons?|news surgeons?|new agents?|news agents?)\b/g},
- {key:'eldon road',label:'Eldon Road',alias:/\b(?:airline|eldon|elden|el don|elder)\s+(?:road|rd)\b/g},
+ {key:'eldon road',label:'Eldon Road',alias:/\b(?:airline|eldon|elden|eden|el don|elder)\s+(?:road|rd)\b/g},
  {key:'alma street',label:'Alma Street',alias:/\b(?:elm|alma|al ma)\s+(?:street|st)\b/g},
  {key:'bath street',label:'Bath Street',alias:/\bbath\s+st\b/g},
  {key:'berry street',label:'Berry Street',alias:/\b(?:bury|barry|berry)\s+(?:street|st)\b/g},
@@ -150,37 +155,147 @@ function firstNamedPlace(s){
  return first;
 }
 function targetName(rt){const first=firstNamedPlace(norm(rt.to));return first?first.name:norm(rt.to)}
+// V2.3: accept several meaningful descriptions of the marked route.
+// This recognises a small map-specific set of route facts; it is not general AI
+// or a pronunciation assessment. A named road/landmark/side can provide the
+// same evidence as a longer example. Never invert left/right or invent a turn.
+const PHRASE_BANK={
+ ask:["Where’s the …?","How do I get to …?","Could you tell me how to get to …?"],
+ give:["Go up / down …","It’s on your right / left.","Turn left / right …","It’s on the corner of …","It’s next to / near / opposite / between …"]
+};
+const ROUTE_RULES=[
+ {roads:['eldon road','alma street'],main:'eldon road',side:'left',near:['cinema','cafe'],adjacent:['cinema'],opposite:['fast food restaurant'],between:[],progress:['supermarket','cafe','cinema']},
+ {roads:['bath street','eldon road','alma street'],main:'bath street',turn:'right',side:'left',near:['cinema','supermarket'],adjacent:['cinema'],opposite:['art gallery'],between:[],progress:[]},
+ {roads:[],side:'left',near:['toy shop','fast food restaurant','clothes shop'],adjacent:['toy shop','fast food restaurant'],opposite:[],between:[],progress:['clothes shop','toy shop']},
+ {roads:['bath street'],side:'right',near:['bookshop','florist'],adjacent:['bookshop','florist'],opposite:['bakery'],between:[],progress:['clothes shop','music shop','bookshop']},
+ {roads:['berry street','eldon road','alma street'],main:'berry street',turn:'left',side:'right',near:['bakery','cafe'],adjacent:['bakery'],opposite:['florist','bookshop'],between:[['bakery','cafe']],progress:[]},
+ {roads:['eldon road','alma street'],main:'eldon road',side:'left',near:['cafe','newsagents'],adjacent:['cafe','newsagents'],opposite:['toy shop'],between:[['cafe','newsagents']],progress:['supermarket','cafe']}
+];
 function checkAsk(text,rt){
  const {s,changes}=interpretMapTerms(text,rt,'ask');
- if(/\b(?:dont|do not|not|never|shouldnt|cant)\b/.test(s))return {ok:false,msg:'Try asking a positive question about the destination.'};
- const question=/\b(?:where(?:s| is| are| can| do)|how (?:do|can|could|would) (?:i|we)|(?:could|can|would) you (?:tell|show|help|give)|(?:which|what) (?:way|road)|(?:directions|way) to|is there|how to get to)\b/;
+ if(/\b(?:dont|do not|not|never|shouldnt)\b/.test(s))return {ok:false,msg:'Try asking a positive question about the destination.'};
+ const question=/\b(?:where(?:s| is| are| can| do)?|how (?:do|can|could|would) (?:i|we)|(?:could|can|would) you (?:tell|show|help|give)|(?:which|what) (?:way|road)|(?:directions|way) to|is there|how to get to|tell me how to get to|can i get to|i need directions to)\b/;
  const hit=question.exec(s);
- if(!hit)return {ok:false,msg:'Ask a complete question. Try “Where is …?” or “How do I get to …?”'};
+ if(!hit)return {ok:false,msg:'Try a phrase from the Phrase Bank to ask where the place is.'};
  const asked=s.slice(hit.index+hit[0].length);
- const first=firstNamedPlace(asked);
+ let first=firstNamedPlace(asked);
+ // Also accept "How do I get from the bakery to the cinema?"
+ const fromTo=/\bfrom\s+(.+?)\s+to\s+(.+)/.exec(asked);
+ if(fromTo){
+  const origin=firstNamedPlace(fromTo[1]),expectedOrigin=firstNamedPlace(norm(rt.from));
+  if(!origin||!expectedOrigin||origin.name!==expectedOrigin.name)return {ok:false,msg:'Check your starting point on the map.'};
+  first=firstNamedPlace(fromTo[2]);
+ }
  if(!rt.target.test(asked)||!first||first.name!==targetName(rt))return {ok:false,msg:'Ask about the destination shown on the map.'};
  return {ok:true,changes};
 }
+function namedPlaces(s){
+ const matches=[];
+ for(const [name,re] of PLACE_PATTERNS){
+  for(const hit of s.matchAll(new RegExp(re.source,'g')))matches.push({name,index:hit.index});
+ }
+ return matches.sort((a,b)=>a.index-b.index);
+}
+function relationEvidence(s,rule){
+ let located=false;
+ // Limit each landmark phrase to its own clause. Known, contradictory
+ // landmarks should not be accepted merely because other keywords match.
+ const clauses=s.matchAll(/\b(next to|beside|near|opposite|between)\b\s+(.+?)(?=\b(?:and then|then|until|turn|cross|go|walk|follow|its|it is|on your|youll|you will|next to|beside|near|opposite|between)\b|$)/g);
+ for(const m of clauses){
+  const kind=m[1],names=namedPlaces(m[2]).map(p=>p.name);
+  if(!names.length)continue;
+  if(kind==='between'){
+   const pair=rule.between.some(p=>names.length>=2&&p.includes(names[0])&&p.includes(names[1])&&names[0]!==names[1]);
+   if(!pair)return {bad:true};
+  }else{
+   const allowed=kind==='opposite'?rule.opposite:kind==='near'?rule.near:rule.adjacent;
+   if(!allowed.includes(names[0]))return {bad:true};
+  }
+  located=true;
+ }
+ return {located};
+}
 function checkGive(text,rt){
  const {s:interpreted,changes}=interpretMapTerms(text,rt,'give');
- const s=normalizeDirections(interpreted);
- if(/\b(?:dont|do not|not|never|shouldnt|wrong way|turn around|u turn|go back|go backwards|opposite direction)\b/.test(s)||rt.forbidden.test(s))return {ok:false,msg:'Check the direction on the map and try again.'};
- // A new instruction to turn at all is incorrect on the straight routes.
- // On routes with a single turn, reject repeated turns (which change the route).
- const turns=s.match(/\bturn (?:left|right)\b/g)||[];
- const expected=norm(rt.answer).match(/\bturn (?:left|right)\b/g)||[];
- if(turns.length>expected.length)return {ok:false,msg:'Check how many turns you need on this route.'};
- let rest=s;
- for(const [re,msg] of rt.checks){
-  const hit=re.exec(rest);
-  if(!hit)return {ok:false,msg:"I couldn't confirm that part of the route. "+msg};
-  rest=rest.slice(hit.index+hit[0].length);
+ const s=normalizeDirections(interpreted)
+  .replace(/\b(?:keep|continue) straight\b/g,'go straight')
+  .replace(/\b(?:turn|take) (?:to your|to the|your|the) (left|right)\b/g,'turn $1');
+ const rule=ROUTE_RULES[ROUTES.indexOf(rt)];
+ if(!rule)return {ok:false,msg:'Route information is unavailable.'};
+ const fail=msg=>({ok:false,msg});
+ // Explicit contradictions override all positive evidence.
+ if(/\b(?:dont|do not|not|never|shouldnt|wrong way|turn around|u turn|go back|go backwards|opposite direction)\b/.test(s)||rt.forbidden.test(s))
+  return fail('Check the direction on the map and try again.');
+ const turns=[...s.matchAll(/\bturn (left|right)\b/g)];
+ if(turns.length>(rule.turn?1:0)||turns.some(t=>t[1]!==rule.turn))
+  return fail('Check the turn on the map.');
+ const sides=[...s.matchAll(/\b(?:on your|on the|on my) (left|right)\b/g)];
+ if(sides.some(m=>m[1]!==rule.side))return fail('Check which side the destination is on.');
+ const side=sides.some(m=>m[1]===rule.side);
+ const mentionedRoads=[...s.matchAll(/\b(eldon road|alma street|bath street|berry street)\b/g)].map(m=>m[1]);
+ if(mentionedRoads.some(r=>!rule.roads.includes(r)))return fail('Check the street names against the route.');
+ const otherRoad=s.replace(/\b(?:eldon road|alma street|bath street|berry street)\b/g,' ')
+  .match(/\b([a-z]+) (?:street|road)\b/);
+ if(otherRoad&&!['the','this','that','a','same','main','along','across','down','up','over','cross','next'].includes(otherRoad[1]))
+  return fail('I could not match that street name to this map. You can also describe the route using landmarks.');
+ // Reject explicit wrong final destinations, but do not require repeating the
+ // goal word when the question has already established the destination.
+ const claimed=s.matchAll(/\b(?:you(?:ll| will) (?:arrive at|reach|end up at)|your destination is|you have reached) (?:the )?(.+)/g);
+ for(const m of claimed){
+  const place=firstNamedPlace(m[1]);
+  if(place&&place.name!==targetName(rt))return fail('Check the final destination.');
  }
- // Reject an explicit final destination that conflicts with the requested place,
- // while allowing intermediate landmark references earlier in the directions.
- const claimed=Array.from(s.matchAll(/\b(?:you(?:ll| will) (?:arrive at|reach|end up at)|your destination is|you have reached) (?:the )?(.+)/g));
- for(const claim of claimed){const place=firstNamedPlace(claim[1]);if(place&&place.name!==targetName(rt))return {ok:false,msg:'Your final destination is different from the goal on the map.'};}
- return {ok:true,changes};
+ const location=relationEvidence(s,rule);
+ if(location.bad)return fail('Check the landmark or its position on the map.');
+ const target=rt.target.test(s);
+ const movement=/\b(?:go|walk|follow|pass|cross|head|continue|keep going|straight|along)\b/.test(s);
+ const main=!!rule.main&&s.includes(rule.main);
+ const mainAt=rule.main?s.indexOf(rule.main):-1;
+ const crossAlma=/\b(?:cross|go past|pass)\b.{0,30}\balma street\b/.test(s);
+ const crossBath=/\b(?:cross|go past|pass)\b.{0,30}\bbath street\b/.test(s);
+ const corner=/\b(?:on|at) (?:the )?corner\b/.test(s);
+ const progress=rule.progress.filter(place=>namedPlaces(s).some(p=>p.name===place));
+ const lastProgress=progress.includes(rule.progress.at(-1));
+ const movePast=/\b(?:go past|walk past|pass|go by|walk by)\b/.test(s);
+ const onward=/\b(?:go|walk|follow|head|continue|keep going|straight|along)\b/.test(s);
+ const directional=/\b(?:straight|along|down|up|ahead|past|across|cross)\b/.test(s);
+ if(rule.turn){
+  if(turns.length!==1)return fail('Use Turn '+rule.turn+' to describe the junction.');
+  const before=s.slice(0,turns[0].index),after=s.slice(turns[0].index);
+  if(!/\b(?:go|walk|follow|straight|along|pass)\b/.test(before)||(!main&&!/\b(?:up|straight|along)\b/.test(before))||(main&&mainAt>turns[0].index))
+   return fail('Describe the first part of the route before the turn.');
+  if(/\b(?:cross|go past|pass)\b.{0,30}\balma street\b/.test(before))return fail('Check the order of the route.');
+  // Either name the road after the turn, or identify the destination there.
+  if(!(after.includes('eldon road')||location.located||side||target||corner))return fail('Say where to go after the turn.');
+  return {ok:true,changes};
+ }
+ // Straight high-street routes: the book's own short example is sufficient.
+ if(rule.main==='eldon road'){
+  if(crossAlma&&main){
+   const cross=s.search(/\b(?:cross|go past|pass)\b.{0,30}\balma street\b/);
+   if(cross>=0&&cross<mainAt)return fail('Check the order of the road and junction.');
+  }
+  if((movement&&(main||directional||crossAlma||location.located)&& (location.located||side||target||(movePast&&lastProgress))) ||
+     location.located)return {ok:true,changes};
+  return fail('Use a phrase from the Phrase Bank: follow the road, and tell your partner where the shop is.');
+ }
+ // The lower pavement: use a landmark, direction of travel, or the correct
+ // crossing instead of reciting both intermediate shops verbatim.
+ if(targetName(rt)==='chemist'){
+  if(location.located||(movement&&((movePast&&lastProgress)||(progress.length>=2)||(side&&(directional||progress.length))||(target&&directional))))return {ok:true,changes};
+  return fail('Give a useful landmark, such as a nearby shop, or say which way to walk.');
+ }
+ if(targetName(rt)==='park'){
+  if(location.located||(movement&&((crossBath&&(side||target||lastProgress))||(movePast&&lastProgress)||(side&&(onward||progress.length)&&progress.length>=1))))return {ok:true,changes};
+  return fail('Describe how to reach the park, or use a nearby shop as a landmark.');
+ }
+ return fail('Try describing the route using the Phrase Bank.');
+}
+function renderPhraseBank(){
+ const list=$('phraseList');list.replaceChildren();
+ for(const phrase of PHRASE_BANK[giving()?'give':'ask']){
+  const item=document.createElement('li');item.textContent=phrase;list.append(item);
+ }
 }
 function sampleRoutes(){const a=ROUTES.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)}
 const current=()=>st.routes[Math.floor(st.turn/2)];
@@ -280,7 +395,7 @@ function animateRoute(){
 function renderTurn(){
  cancelAnimationFrame(st.animation);cancelVoice();const r=current();st.hinted=false;st.passed=false;st.practice=false;st.allowPractice=false;
  $('mission').textContent='Route '+(Math.floor(st.turn/2)+1)+' of 2';$('roleTag').textContent='Route '+(Math.floor(st.turn/2)+1)+' · Role '+(giving()?1:2);
- $('roleTitle').textContent=giving()?'Give directions':'Ask for directions';
+ $('roleTitle').textContent=giving()?'Give directions':'Ask for directions';renderPhraseBank();
  $('instruction').textContent=giving()?'Follow the arrows and tell your partner how to get there.':'You are the visitor. Ask your partner how to reach the destination.';
  $('routeName').textContent=r.from+'  →  '+r.to;$('routeGuide').textContent=giving()?'Follow the arrows':'Find the destination';
  setCue(st.started?(giving()?r.question:ASK_CUE):'Tap Start to hear your partner.');
@@ -289,11 +404,11 @@ function renderTurn(){
  progress();controls();if(st.started)say(partnerAudioFile());
 }
 function reset(){
- stopSession();cancelVoice();st.routes=sampleRoutes();st.turn=0;st.points=[];st.started=false;st.hadPractice=false;st.submitting=false;st.submitted=false;st.done=false;renderTurn()
+ stopSession();cancelVoice();st.routes=sampleRoutes();st.turn=0;st.points=[];st.hintsUsed=0;st.started=false;st.hadPractice=false;st.submitting=false;st.submitted=false;st.done=false;renderTurn()
 }
-function showHint(){if(!st.started||st.hinted||st.passed||st.speaking||st.session||st.submitting)return;st.hinted=true;$('hintText').textContent=(giving()?current().answer:current().question)+'  (−1 point if this turn is passed.)';$('hint').hidden=false;controls()}
+function showHint(){if(!st.started||st.hinted||st.passed||st.speaking||st.session||st.submitting)return;st.hinted=true;st.hintsUsed++;$('hintText').textContent=(giving()?current().answer:current().question)+'  (Example · no points deducted.)';$('hint').hidden=false;controls()}
 function passTurn(result={changes:[]}){
- st.passed=true;st.points[st.turn]=st.practice?0:2-(st.hinted?1:0);if(st.practice)st.hadPractice=true;
+ st.passed=true;st.points[st.turn]=st.practice?0:2;if(st.practice)st.hadPractice=true;
  let r=current();const accepted=st.practice?'Practice complete — no speaking points awarded.':'Nice work! '+st.points[st.turn]+' point'+(st.points[st.turn]===1?'':'s')+' earned.';
  const interpretations=(result.changes||[]).map(c=>'“'+c.heard+'” → '+c.understood);
  setFeedback(accepted+(interpretations.length?' Map terms interpreted: '+[...new Set(interpretations)].join('; ')+'.':''),'ok');
@@ -345,10 +460,10 @@ $('startBtn').onclick=()=>{if(!st.student)return openLogin();st.started=true;ren
 $('replay').onclick=()=>{if(st.started&&!st.speaking&&!st.session)say(partnerAudioFile())};
 $('hintReplay').onclick=()=>{if(st.started&&!$('hint').hidden&&!st.speaking&&!st.session)say(hintAudioFile(),'hint')};
 $('hintBtn').onclick=showHint;
-$('practiceBtn').onclick=()=>{if(!confirm('Continue with an unscored practice turn? Your speaking answer will not be checked.'))return;stopSession();cancelVoice();st.practice=true;$('hint').hidden=false;$('hintText').textContent=giving()?current().answer:current().question;setFeedback('Read the example aloud. This turn earns no points.','warn');st.passed=true;st.hadPractice=true;st.points[st.turn]=0;setCue(giving()?current().question:ASK_CUE);drawRoute(true);progress();controls()};
+$('practiceBtn').onclick=()=>{if(!confirm('Continue with an unscored practice turn? Your speaking answer will not be checked.'))return;stopSession();cancelVoice();st.practice=true;if(!st.hinted){st.hinted=true;st.hintsUsed++}$('hint').hidden=false;$('hintText').textContent=giving()?current().answer:current().question;setFeedback('Read the example aloud. This turn earns no points.','warn');st.passed=true;st.hadPractice=true;st.points[st.turn]=0;setCue(giving()?current().question:ASK_CUE);drawRoute(true);progress();controls()};
 $('nextBtn').onclick=()=>{if(!st.passed||st.speaking||st.submitting)return;if(st.done){if(!$('results').open)$('results').showModal();return}if(st.turn<3){st.turn++;renderTurn()}else complete()};
 async function complete(){
- if(st.done||st.submitting||st.submitted)return;st.done=true;st.submitting=true;controls();$('finalScore').textContent=score()+' / '+MAX_SCORE;$('resultDetail').textContent=st.hadPractice?'Includes unscored practice. Try again with a working microphone to earn a speaking score.':'You completed all four speaking turns.';$('resultTitle').textContent='Adventure complete!';$('again').disabled=true;$('closeResult').disabled=true;$('submitStatus').textContent='Sending your score…';$('results').showModal();
+ if(st.done||st.submitting||st.submitted)return;st.done=true;st.submitting=true;controls();$('finalScore').textContent=score()+' / '+MAX_SCORE;$('resultDetail').textContent=st.hadPractice?'Includes unscored practice. Try again with a working microphone to earn a speaking score.':'You completed all four speaking turns.';$('hintSummary').textContent='Example hints used: '+st.hintsUsed+' / 4 turns · No points deducted.';$('resultTitle').textContent='Adventure complete!';$('again').disabled=true;$('closeResult').disabled=true;$('submitStatus').textContent='Sending your score…';$('results').showModal();
  try{
   if(st.hadPractice){$('submitStatus').textContent='Practice session — no score sent.';return}
   const url=(typeof QUIZ_CONFIG!=='undefined'&&(QUIZ_CONFIG.scriptUrl||QUIZ_CONFIG.SCRIPT_URL||QUIZ_CONFIG.apiUrl||QUIZ_CONFIG.url))||'';
