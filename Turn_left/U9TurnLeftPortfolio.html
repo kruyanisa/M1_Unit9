@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>City Navigator — Speaking Adventure V2.1 | M.1 Unit 9</title>
+<title>City Navigator — Speaking Adventure V2.2 | M.1 Unit 9</title>
 <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
 <style>
 :root{--navy:#132e3c;--ink:#183445;--muted:#566d78;--blue:#147b91;--mint:#b9efd3;--cream:#f8f4e9;--gold:#ffd17a;--red:#b74242;--line:#dce5df;--paper:#fffdf7}
@@ -12,6 +12,7 @@
 @media(max-width:850px){.layout{grid-template-columns:1fr}.talk{padding:16px}.shell{padding:16px 12px 22px}.map-head,.map-foot{padding:10px 12px}.route-guide{font-size:11px}.steps{gap:5px}.step{padding:7px 5px;gap:5px;font-size:11px}.heading{align-items:center}.bottom{flex-wrap:wrap}.map-card,.talk{border-radius:15px}}
 @media(max-width:420px){header{padding:9px 10px}.brand strong{font-size:11px}.brand small{font-size:10px}.brandmark{width:30px;height:30px;font-size:19px}.profile span{font-size:10px}.profile button{font-size:10px}.step{flex-direction:column;text-align:center;gap:3px}.step i{width:18px;height:18px;flex-basis:18px}.score{min-width:76px;padding:6px 10px}.score b{font-size:24px}.map-head small{display:none}.route-guide{max-width:115px}.talk h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.hint-listen{display:block;width:100%;margin-top:9px;background:#fff8e9;color:#795015;border:1px solid #dfbd74;padding:9px 11px;font-size:13px;text-align:center}.hint-listen:not(:disabled):hover{background:#ffe4a6}.audio-status{font-size:12px;color:var(--muted);margin:-5px 0 0;overflow-wrap:anywhere}.audio-status.warn{color:#94531c}
 </style>
 </head>
 <body>
@@ -42,7 +43,11 @@
 <p class="instruction" id="instruction"></p>
 <div class="bubble"><small id="speakerLabel">Travel partner</small><p id="cue" aria-live="polite"></p></div>
 <div class="tools"><button class="secondary" id="replay" disabled>↻ Listen again</button><button class="secondary" id="hintBtn" disabled>Hint (−1 point)</button></div>
-<div class="hint" id="hint" hidden></div>
+<div class="hint" id="hint" hidden>
+<p id="hintText"></p>
+<button class="hint-listen" id="hintReplay" type="button" aria-label="Listen to the example">🔊 Listen to example</button>
+</div>
+<p id="audioStatus" class="audio-status" role="status" hidden></p>
 <button class="primary" id="startBtn">Start speaking adventure</button>
 <button class="mic" id="mic" disabled hidden aria-label="Hold to speak and release when finished"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="14" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span><strong id="micTitle">Hold to speak</strong><small id="micSub">Release when you finish</small></span></button>
 <div class="transcript"><b>You said</b><span id="heard">Your words will appear here.</span></div>
@@ -63,22 +68,23 @@ const LESSON='ม.1 Unit 9 Turn left Portfolio', KEY='kruyanisa_m1_student_profi
 // Coordinates use the exact source illustration (1672 × 941). The route trace follows
 // the visible pavements and junctions; it does not require a separate map image.
 const ROUTES=[
- {from:'Bakery',to:"Newsagent’s",target:/\bnews\s*agent(?:s)?\b/, points:[[190,358],[190,405],[1512,405],[1512,356]], question:"Excuse me, where's the newsagent's?", answer:"Go straight along Eldon Road. Cross Alma Street. It's next to the cinema, on your left.", checks:[
+ {from:'Bakery',to:"Newsagent’s",askAudio:'01_Bakery_Newsagent_Ask.mp3',giveAudio:'01_Bakery_Newsagent_Give.mp3',target:/\bnews\s*agent(?:s)?\b/, points:[[190,358],[190,405],[1512,405],[1512,356]], question:"Excuse me, where's the newsagent's?", answer:"Go straight along Eldon Road. Cross Alma Street. It's next to the cinema, on your left.", checks:[
  [/(?:\bgo\b|\bwalk\b|\bfollow\b).*?\beldon(?: road)?\b/,'Say which road to follow.'],[/\b(?:cross|go past|pass)\b.*?\balma(?: street)?\b/,'Mention crossing Alma Street.'],[/\b(?:next to|beside|past|after|by)\b.*?\bcinema\b/,'Use the cinema as a landmark.']], forbidden:/\b(?:turn|take a)\s+(?:the\s+)?(?:left|right)\b|\bon (?:your|the) right\b/},
- {from:'Bookshop',to:'Café',target:/\b(?:cafe|coffee shop)\b/,points:[[437,856],[612,856],[612,405],[987,405],[987,357]],question:"Excuse me, how do I get to the café?",answer:"Go up Bath Street. Turn right onto Eldon Road. Cross Alma Street. The café is on the corner, on your left.",checks:[
+ {from:'Bookshop',to:'Café',askAudio:'02_Bookshop_Cafe_Ask.mp3',giveAudio:'02_Bookshop_Cafe_Give.mp3',target:/\b(?:cafe|coffee shop)\b/,points:[[437,856],[612,856],[612,405],[987,405],[987,357]],question:"Excuse me, how do I get to the café?",answer:"Go up Bath Street. Turn right onto Eldon Road. Cross Alma Street. The café is on the corner, on your left.",checks:[
  [/\b(?:go|walk|follow)\b.*?\bbath(?: street)?\b/,'Start with Bath Street.'],[/\b(?:turn|take a)\s+(?:the\s+)?right\b/,'Which way do you turn onto Eldon Road?'],[/\beldon(?: road)?\b/,'Name Eldon Road.'],[/\b(?:cross|go past|pass)\b.*?\balma(?: street)?\b/,'Mention crossing Alma Street.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?left\b|\bon (?:your|the) right\b/},
- {from:'Music shop',to:"Chemist’s",target:/\b(?:chemist(?:s)?|pharmacy)\b/,points:[[780,842],[780,865],[1421,865],[1421,832]],question:"Could you tell me how to get to the chemist's?",answer:"Walk past the clothes shop and the toy shop. The chemist's is next to the toy shop, on your left.",checks:[
+ {from:'Music shop',to:"Chemist’s",askAudio:'03_MusicShop_Chemist_Ask.mp3',giveAudio:'03_MusicShop_Chemist_Give.mp3',target:/\b(?:chemist(?:s)?|pharmacy)\b/,points:[[780,842],[780,865],[1421,865],[1421,832]],question:"Could you tell me how to get to the chemist's?",answer:"Walk past the clothes shop and the toy shop. The chemist's is next to the toy shop, on your left.",checks:[
  [/\b(?:go|walk|continue|head)\b.*?\b(?:past|by)\b.*?\bclothes shop\b|\bpass\b.*?\bclothes shop\b/,'Mention walking past the clothes shop.'],[/\btoy shop\b/,'Mention the toy shop next.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?(?:left|right)\b|\bon (?:your|the) right\b/},
- {from:'Toy shop',to:'Park',target:/\bpark\b/,points:[[1185,839],[1185,865],[188,865],[188,829]],question:"Excuse me, where's the park?",answer:"Walk past the clothes shop and the music shop. Cross Bath Street. Go past the bookshop. The park is on your right.",checks:[
+ {from:'Toy shop',to:'Park',askAudio:'04_ToyShop_Park_Ask.mp3',giveAudio:'04_ToyShop_Park_Give.mp3',target:/\bpark\b/,points:[[1185,839],[1185,865],[188,865],[188,829]],question:"Excuse me, where's the park?",answer:"Walk past the clothes shop and the music shop. Cross Bath Street. Go past the bookshop. The park is on your right.",checks:[
  [/\b(?:walk|go|continue|head)\b.*?\b(?:past|by)\b.*?\b(?:clothes shop|music shop)\b|\bpass\b.*?\b(?:clothes shop|music shop)\b/,'Name a shop you pass first.'],[/\b(?:cross|go past|pass)\b.*?\bbath(?: street)?\b/,'Mention crossing Bath Street.'],[/\b(?:past|by|next to|beside|after)\b.*?\bbook\s*shop\b/,'Use the bookshop as a landmark.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?(?:left|right)\b|\bon (?:your|the) left\b/},
- {from:"Chemist’s",to:'Supermarket',target:/\bsuper\s*market\b/,points:[[1421,842],[1577,865],[1577,405],[510,405],[510,357]],question:"Excuse me, how do I get to the supermarket?",answer:"Go up Berry Street. Turn left onto Eldon Road. Cross Alma Street. The supermarket is on your right.",checks:[
+ {from:"Chemist’s",to:'Supermarket',askAudio:'05_Chemist_Supermarket_Ask.mp3',giveAudio:'05_Chemist_Supermarket_Give.mp3',target:/\bsuper\s*market\b/,points:[[1421,842],[1577,865],[1577,405],[510,405],[510,357]],question:"Excuse me, how do I get to the supermarket?",answer:"Go up Berry Street. Turn left onto Eldon Road. Cross Alma Street. The supermarket is on your right.",checks:[
  [/\b(?:go|walk|follow)\b.*?\bberry(?: street)?\b/,'Start with Berry Street.'],[/\b(?:turn|take a)\s+(?:the\s+)?left\b/,'Which way do you turn onto Eldon Road?'],[/\beldon(?: road)?\b/,'Name Eldon Road.'],[/\b(?:cross|go past|pass)\b.*?\balma(?: street)?\b/,'Mention crossing Alma Street.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?right\b|\bon (?:your|the) left\b/},
- {from:'Bakery',to:'Cinema',target:/\b(?:cinema|movie theatre|movie theater)\b/,points:[[190,358],[190,405],[1245,405],[1245,356]],question:"Excuse me, where's the cinema?",answer:"Go straight along Eldon Road. Cross Alma Street. It's between the café and the newsagent's.",checks:[
+ {from:'Bakery',to:'Cinema',askAudio:'06_Bakery_Cinema_Ask.mp3',giveAudio:'06_Bakery_Cinema_Give.mp3',target:/\b(?:cinema|movie theatre|movie theater)\b/,points:[[190,358],[190,405],[1245,405],[1245,356]],question:"Excuse me, where's the cinema?",answer:"Go straight along Eldon Road. Cross Alma Street. It's between the café and the newsagent's.",checks:[
  [/\b(?:go|walk|follow)\b.*?\beldon(?: road)?\b/,'Say which road to follow.'],[/\b(?:cross|go past|pass)\b.*?\balma(?: street)?\b/,'Mention crossing Alma Street.'],[/\bbetween\b.*?(?:\bcafe\b.*?\bnews\s*agent(?:s)?\b|\bnews\s*agent(?:s)?\b.*?\bcafe\b)/,'Describe the cinema between the café and the newsagent’s.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?(?:left|right)\b|\bon (?:your|the) right\b/}
 ];
+const COMMON_AUDIO={yourTurn:'07_YourTurn.mp3',thankYou:'08_ThankYou.mp3'};
 const ASK_CUE="It's your turn. Ask me for directions.";
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-const st={student:null,routes:[],turn:0,points:[],hinted:false,started:false,passed:false,practice:false,hadPractice:false,submitting:false,submitted:false,done:false,speaking:false,session:null,gen:0,lastSpeech:'',animation:0};
+const st={student:null,routes:[],turn:0,points:[],hinted:false,started:false,passed:false,practice:false,hadPractice:false,submitting:false,submitted:false,done:false,speaking:false,session:null,gen:0,audio:null,audioTimer:0,animation:0};
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
 // V2.1: narrow, contextual speech aliases for names on the town map.
 // These are transcript interpretations, not pronunciation scores.
@@ -193,20 +199,70 @@ function controls(){
  $('micSub').textContent=st.session?.held?'Release when you finish':st.session?'Please wait':'Release when you finish';
  $('startBtn').hidden=st.started;$('replay').disabled=!st.started||busy;
  $('hintBtn').disabled=!st.started||st.hinted||st.passed||busy||st.practice;
+ $('hintReplay').disabled=!st.started||$('hint').hidden||busy;
  $('nextBtn').hidden=!st.passed;$('nextBtn').disabled=busy;
  $('switchAccount').disabled=busy;$('practiceBtn').hidden=st.passed||!st.started||st.practice||(!st.allowPractice&&!!Recognition);$('practiceBtn').disabled=busy;
 }
-function cancelVoice(){st.gen++;if('speechSynthesis'in window)window.speechSynthesis.cancel();st.speaking=false;st.lastSpeech=''}
-function say(text){
- if(!text)return;cancelVoice();st.lastSpeech=text;
- if(!('speechSynthesis'in window)){setFeedback('Audio playback is unavailable. Read the prompt above.','warn');controls();return}
- const token=st.gen; const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;
- const voices=window.speechSynthesis.getVoices();const british=voices.find(v=>/^en[-_]GB$/i.test(v.lang));if(british)u.voice=british;
- st.speaking=true;controls();let watchdog;
- const finish=()=>{clearTimeout(watchdog);if(token!==st.gen)return;st.speaking=false;controls()};
- u.onend=finish;u.onerror=()=>{finish();if(token===st.gen)setFeedback('Audio was not played. Read the prompt or tap Listen again.','warn')};
- watchdog=setTimeout(()=>{if(token===st.gen&&st.speaking){window.speechSynthesis.cancel();finish()}},22000);
- try{window.speechSynthesis.speak(u)}catch(_){finish()}
+// V2.2: use the locally hosted MP3s, rather than browser-generated speech.
+// The audio and microphone are mutually exclusive. No external speech synthesis.
+function partnerAudioFile(){
+ const r=current();
+ if(st.passed&&!st.practice)return giving()?COMMON_AUDIO.thankYou:r.giveAudio;
+ return giving()?r.askAudio:COMMON_AUDIO.yourTurn;
+}
+function hintAudioFile(){const r=current();return giving()?r.giveAudio:r.askAudio}
+function audioNotice(message='',warning=false){
+ $('audioStatus').textContent=message;
+ $('audioStatus').className='audio-status'+(warning?' warn':'');
+ $('audioStatus').hidden=!message;
+}
+function cancelVoice(){
+ st.gen++;
+ clearTimeout(st.audioTimer);st.audioTimer=0;
+ const a=st.audio;st.audio=null;
+ if(a){
+  a.onended=a.onerror=a.onplaying=a.onwaiting=a.onstalled=null;
+  try{a.pause();a.removeAttribute('src');a.load()}catch(_){}
+ }
+ st.speaking=false;
+ audioNotice();
+}
+function say(file,kind='partner'){
+ if(!file||st.session||st.submitting)return;
+ cancelVoice();
+ const token=st.gen;
+ let a;
+ const replayLabel=kind==='hint'?'Listen to example':'Listen again';
+ // A separate playback instance prevents stale events from an earlier clip
+ // changing the controls of the current turn.
+ try{a=new Audio();a.preload='none';st.audio=a}
+ catch(_){audioNotice('Audio is unavailable. Read the text and continue.',true);controls();return}
+ const active=()=>token===st.gen&&st.audio===a;
+ const finish=(message='',warning=false)=>{
+  if(!active())return;
+  cancelVoice();audioNotice(message,warning);controls();
+ };
+ const waitForAudio=()=>{
+  if(!active())return;
+  clearTimeout(st.audioTimer);
+  st.audioTimer=setTimeout(()=>finish('Audio took too long to load. Tap '+replayLabel+' to try again.',true),20000);
+ };
+ a.onended=()=>finish();
+ a.onerror=()=>finish('Could not play '+file+'. Check that its filename matches exactly, or tap '+replayLabel+' to retry.',true);
+ a.onplaying=()=>{if(!active())return;clearTimeout(st.audioTimer);st.audioTimer=0;audioNotice(kind==='hint'?'Listening to the example…':'Listen to your partner…')};
+ a.onwaiting=()=>{if(!active())return;audioNotice('Loading audio…');waitForAudio()};
+ // A stalled download is not necessarily an interruption if buffered audio is playing.
+ a.onstalled=()=>{if(active()&&(a.paused||a.readyState<3))waitForAudio()};
+ st.speaking=true;controls();audioNotice('Loading audio…');waitForAudio();
+ try{
+  a.src=encodeURI(file);
+  const playing=a.play();
+  if(playing&&typeof playing.catch==='function')playing.catch(e=>{
+   if(!active())return;
+   if(e&&e.name==='NotAllowedError')finish('Tap '+replayLabel+' to start the audio.',true);
+   else finish('Could not play '+file+'. Check the file and tap '+replayLabel+' to retry.',true);
+  });
+ }catch(_){finish('Could not play '+file+'. Tap '+replayLabel+' to retry.',true)}
 }
 function placePin(id,p){$(id).style.left=p[0]/1672*100+'%';$(id).style.top=p[1]/941*100+'%'}
 function drawRoute(show){
@@ -230,18 +286,18 @@ function renderTurn(){
  setCue(st.started?(giving()?r.question:ASK_CUE):'Tap Start to hear your partner.');
  $('hint').hidden=true;$('heard').textContent='Your words will appear here.';$('nextBtn').textContent=st.turn===3?'Finish adventure':giving()?'Switch roles →':'Next route →';
  drawRoute(giving());setFeedback(st.started?(giving()?'Listen to the question, then hold the microphone to answer.':'Hold the microphone to ask a question.'):'Look at the map and start when you are ready.');
- progress();controls();if(st.started)say(giving()?r.question:ASK_CUE);
+ progress();controls();if(st.started)say(partnerAudioFile());
 }
 function reset(){
  stopSession();cancelVoice();st.routes=sampleRoutes();st.turn=0;st.points=[];st.started=false;st.hadPractice=false;st.submitting=false;st.submitted=false;st.done=false;renderTurn()
 }
-function showHint(){if(st.hinted||st.passed)return;st.hinted=true;$('hint').textContent=(giving()?current().answer:current().question)+'  (−1 point if this turn is passed.)';$('hint').hidden=false;controls()}
+function showHint(){if(!st.started||st.hinted||st.passed||st.speaking||st.session||st.submitting)return;st.hinted=true;$('hintText').textContent=(giving()?current().answer:current().question)+'  (−1 point if this turn is passed.)';$('hint').hidden=false;controls()}
 function passTurn(result={changes:[]}){
  st.passed=true;st.points[st.turn]=st.practice?0:2-(st.hinted?1:0);if(st.practice)st.hadPractice=true;
  let r=current();const accepted=st.practice?'Practice complete — no speaking points awarded.':'Nice work! '+st.points[st.turn]+' point'+(st.points[st.turn]===1?'':'s')+' earned.';
  const interpretations=(result.changes||[]).map(c=>'“'+c.heard+'” → '+c.understood);
  setFeedback(accepted+(interpretations.length?' Map terms interpreted: '+[...new Set(interpretations)].join('; ')+'.':''),'ok');
- let response=giving()?'Thank you! That was very helpful.':r.answer;setCue(response);$('routeGuide').textContent='Route confirmed';animateRoute();progress();controls();say(response);
+ let response=giving()?'Thank you! That was very helpful.':r.answer;setCue(response);$('routeGuide').textContent='Route confirmed';animateRoute();progress();controls();say(partnerAudioFile());
 }
 // Press-to-talk: recognise continuously, retain final and interim results across
 // recognizer restarts, and evaluate only after the student releases the button.
@@ -286,9 +342,10 @@ mic.addEventListener('keyup',e=>{if([' ','Enter'].includes(e.key)){e.preventDefa
 window.addEventListener('blur',()=>{if(st.session?.held&&st.session.source==='keyboard')cancelHold()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st.session)cancelHold()});
 $('startBtn').onclick=()=>{if(!st.student)return openLogin();st.started=true;renderTurn();if(!Recognition){st.allowPractice=true;controls();}};
-$('replay').onclick=()=>say(st.lastSpeech||$('cue').textContent);
+$('replay').onclick=()=>{if(st.started&&!st.speaking&&!st.session)say(partnerAudioFile())};
+$('hintReplay').onclick=()=>{if(st.started&&!$('hint').hidden&&!st.speaking&&!st.session)say(hintAudioFile(),'hint')};
 $('hintBtn').onclick=showHint;
-$('practiceBtn').onclick=()=>{if(!confirm('Continue with an unscored practice turn? Your speaking answer will not be checked.'))return;stopSession();cancelVoice();st.practice=true;$('hint').hidden=false;$('hint').textContent=giving()?current().answer:current().question;setFeedback('Read the example aloud. This turn earns no points.','warn');st.passed=true;st.hadPractice=true;st.points[st.turn]=0;setCue(giving()?current().question:ASK_CUE);drawRoute(true);progress();controls()};
+$('practiceBtn').onclick=()=>{if(!confirm('Continue with an unscored practice turn? Your speaking answer will not be checked.'))return;stopSession();cancelVoice();st.practice=true;$('hint').hidden=false;$('hintText').textContent=giving()?current().answer:current().question;setFeedback('Read the example aloud. This turn earns no points.','warn');st.passed=true;st.hadPractice=true;st.points[st.turn]=0;setCue(giving()?current().question:ASK_CUE);drawRoute(true);progress();controls()};
 $('nextBtn').onclick=()=>{if(!st.passed||st.speaking||st.submitting)return;if(st.done){if(!$('results').open)$('results').showModal();return}if(st.turn<3){st.turn++;renderTurn()}else complete()};
 async function complete(){
  if(st.done||st.submitting||st.submitted)return;st.done=true;st.submitting=true;controls();$('finalScore').textContent=score()+' / '+MAX_SCORE;$('resultDetail').textContent=st.hadPractice?'Includes unscored practice. Try again with a working microphone to earn a speaking score.':'You completed all four speaking turns.';$('resultTitle').textContent='Adventure complete!';$('again').disabled=true;$('closeResult').disabled=true;$('submitStatus').textContent='Sending your score…';$('results').showModal();
