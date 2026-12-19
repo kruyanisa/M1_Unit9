@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Turn Left: Ask &amp; Give Directions — M.1 Unit 9E</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F172A;
+      --bg-2: #1E293B;
+      --dark: #090E1A;
+      --card: #FFFDF7;
+      --card-2: #F4EFE4;
+      --bd: #DCD0B8;
+      --road: #0F766E;
+      --road-d: #115E59;
+      --road-l: #14B8A6;
+      --amber: #F59E0B;
+      --amber-l: #FDE68A;
+      --amber-d: #B45309;
+      --coral: #E11D48;
+      --coral-d: #9F1239;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #B91C1C;
+      --err-bg: #FEF2F2;
+      --ink: #1E293B;
+      --mut: #5A6577;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, .22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(245, 158, 11, .18) 0%, transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--dark); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--amber); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--amber-l); }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.38); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--coral); border-color: var(--coral); }
+
+    /* Shell & Hero */
+    .shell { max-width: 980px; margin: 14px auto 48px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #0D2F2F 0%, #162B47 56%, #2C2118 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 16px 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(245, 158, 11, .5);
+      box-shadow: 0 14px 34px rgba(0,0,0,.44);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--road-l), var(--amber), var(--coral));
+    }
+    .pill {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(253,230,138,.36);
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: var(--amber-l);
+      margin-right: 6px;
+      margin-bottom: 5px;
+    }
+    .hero h1 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.38rem, 4vw, 2.04rem); line-height: 1.15; }
+    .hero p { font-family: 'Prompt', sans-serif; font-size: .84rem; color: #D8E6F2; margin-top: 4px; }
+    .hero-ico { width: 62px; height: 62px; flex-shrink: 0; }
+
+    /* 3-Stage Tab Bar */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .stab {
+      background: var(--bg-2);
+      color: #CBD5E1;
+      border: 1.5px solid rgba(255,255,255,.16);
+      border-radius: 16px;
+      padding: 10px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: .15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .stab small { font-size: .7rem; font-weight: 500; opacity: .88; }
+    .stab.on {
+      background: var(--amber);
+      color: var(--dark);
+      border-color: var(--amber-l);
+      box-shadow: 0 4px 0 var(--amber-d);
+    }
+    .stab.done:not(.on) { border-color: #4ADE80; color: #DCFCE7; }
+
+    .panel { display: none; }
+    .panel.on { display: block; }
+
+    /* Card Container */
+    .board {
+      background: var(--card);
+      border: 2.5px solid var(--bd);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 16px 36px rgba(0,0,0,.4);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .sec-title { font-family: 'Prompt', sans-serif; font-size: .94rem; font-weight: 700; color: var(--ink); }
+    .pen-badge {
+      display: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: var(--err-bg);
+      border: 1.5px solid #FCA5A5;
+      color: var(--err);
+    }
+    .pen-badge.on { display: inline-block; }
+
+    /* Stage 1: 6 Preposition Audio Cards */
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pbtn {
+      background: var(--card-2);
+      border: 1.8px solid #D4C5AA;
+      border-radius: 13px;
+      padding: 9px 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: .14s ease;
+      box-shadow: 0 2.5px 0 #D4C5AA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pbtn:hover { border-color: var(--road); transform: translateY(-1px); }
+    .pbtn:active { transform: translateY(1.5px); box-shadow: none; }
+    .pbtn.playing { background: #CCFBF1; border-color: var(--road); }
+    .pbtn .en { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: .95rem; color: var(--road-d); display: block; }
+    .pbtn .th { font-family: 'Prompt', sans-serif; font-size: .74rem; color: var(--mut); }
+    .pbtn .ico { font-size: 1rem; flex-shrink: 0; }
+
+    /* Interactive Map Stage (Exact Aspect Ratio Wrap) */
+    .map-box {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2.5px solid #334155;
+      background: #0B1220;
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      margin-bottom: 12px;
+      user-select: none;
+    }
+    .map-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Stage 1: Pulsing ? Pins */
+    .qpin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: clamp(28px, 4.4vw, 38px);
+      height: clamp(28px, 4.4vw, 38px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #FEF08A, #F59E0B 65%, #B45309);
+      color: #1E293B;
+      border: 2.5px solid #FFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(.95rem, 2.2vw, 1.25rem);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pinPulse 2s ease-in-out infinite;
+      z-index: 10;
+    }
+    .qpin:hover { transform: translate(-50%, -50%) scale(1.14); }
+    .qpin.visited { background: radial-gradient(circle at 32% 30%, #86EFAC, #16A34A 70%, #166534); color: #FFF; animation: none; }
+    .qpin.active { background: radial-gradient(circle at 32% 30%, #FDA4AF, #E11D48 70%, #9F1239); color: #FFF; transform: translate(-50%, -50%) scale(1.18); animation: none; }
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, .75), 0 4px 10px rgba(0,0,0,.45); }
+      50% { box-shadow: 0 0 0 9px rgba(245, 158, 11, 0), 0 4px 10px rgba(0,0,0,.45); }
+    }
+
+    /* Stage 1 Dialogue Box */
+    .dlg-box {
+      background: #F0FDFA;
+      border: 2px solid #5EEAD4;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+    }
+    .dlg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .dlg-badge { font-family: 'Prompt', sans-serif; font-size: .78rem; font-weight: 700; color: var(--road-d); background: #CCFBF1; padding: 2px 10px; border-radius: 99px; }
+    .btn-replay {
+      background: var(--road);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 5px 13px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-replay:hover { background: var(--road-d); }
+    .dlg-line { font-family: 'Sarabun', sans-serif; font-size: 1.04rem; color: var(--ink); }
+    .dlg-line strong { color: var(--road-d); }
+    .dlg-th { font-family: 'Prompt', sans-serif; font-size: .82rem; color: var(--mut); margin-top: 4px; }
+
+    /* Stage 2: Clickable Building Hitboxes */
+    .hit {
+      position: absolute;
+      border-radius: 10px;
+      border: 2.5px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color .14s, border-color .14s, box-shadow .14s;
+      z-index: 8;
+    }
+    .hit:hover:not(:disabled) {
+      background: rgba(245, 158, 11, .28);
+      border-color: #FDE68A;
+      box-shadow: 0 0 12px rgba(245, 158, 11, .6);
+    }
+    .hit.ok {
+      background: rgba(22, 163, 74, .46) !important;
+      border-color: #4ADE80 !important;
+      box-shadow: 0 0 16px rgba(74, 222, 128, .9) !important;
+    }
+    .hit.no {
+      background: rgba(220, 38, 38, .48) !important;
+      border-color: #FCA5A5 !important;
+      box-shadow: 0 0 14px rgba(248, 113, 113, .9) !important;
+    }
+    .hit:disabled { cursor: default; }
+
+    /* Stage 2 Mission Card */
+    .mission-card {
+      background: linear-gradient(135deg, #1E293B, #0F172A);
+      color: #FFF;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 2px solid var(--amber);
+      margin-bottom: 12px;
+    }
+    .m-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .m-tag { font-family: 'Prompt', sans-serif; font-size: .74rem; font-weight: 700; color: var(--dark); background: var(--amber); padding: 2px 10px; border-radius: 99px; }
+    .m-q { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: clamp(1.12rem, 3.2vw, 1.42rem); color: #FFF; margin-bottom: 4px; }
+    .m-clue { font-family: 'Sarabun', sans-serif; font-size: 1.04rem; color: #E2E8F0; margin-bottom: 8px; }
+    .m-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-mhint {
+      background: #FEF3C7;
+      color: var(--amber-d);
+      border: 1.5px solid var(--amber);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-mhint:disabled { opacity: .45; cursor: not-allowed; }
+    .m-hint-txt {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(254, 243, 199, .16);
+      border-left: 3px solid var(--amber);
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      color: var(--amber-l);
+    }
+    .m-hint-txt.on { display: block; }
+    .m-fb {
+      display: none;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+      margin-bottom: 10px;
+    }
+    .m-fb.on { display: block; }
+    .m-fb.ok { background: var(--ok-bg); color: var(--ok); border: 1.5px solid #86EFAC; }
+    .m-fb.no { background: var(--err-bg); color: var(--err); border: 1.5px solid #FCA5A5; }
+
+    /* Stage 3: Preposition Quiz */
+    .ref-toggle {
+      background: #E2E8F0;
+      color: var(--ink);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-list { display: flex; flex-direction: column; gap: 11px; margin-bottom: 14px; }
+    .q-item {
+      background: var(--card-2);
+      border: 2px solid var(--bd);
+      border-radius: 15px;
+      padding: 12px 14px;
+    }
+    .q-item.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .q-item.no { border-color: var(--err); background: var(--err-bg); }
+    .q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .q-txt { font-family: 'Sarabun', 'Prompt', sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+    .q-hint {
+      display: none;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #FEF3C7;
+      border-left: 3px solid var(--amber-d);
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      color: #78350F;
+    }
+    .q-hint.on { display: block; }
+    .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .opt {
+      background: #FFF;
+      color: var(--ink);
+      border: 1.8px solid #D4C5AA;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .12s ease;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--road); }
+    .opt.pick { background: var(--road); border-color: var(--road-d); color: #FFF; }
+    .opt.ok { background: var(--ok); border-color: #166534; color: #FFF; }
+    .opt.no { background: var(--err); border-color: #991B1B; color: #FFF; }
+    .opt:disabled { cursor: default; }
+
+    /* Track & Action Buttons */
+    .track { height: 7px; background: #E6DAC4; border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--road), var(--amber)); transition: width .22s ease; }
+
+    .act-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .bsec {
+      background: #E8DCC7;
+      color: var(--ink);
+      border: 1.5px solid #CBB99B;
+      border-radius: 99px;
+      padding: 10px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bsec:disabled { opacity: .5; cursor: not-allowed; }
+    .bpri {
+      background: var(--road);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--road-d);
+    }
+    .bpri:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--road-d); }
+    .bpri:disabled { background: #C4BCB0; box-shadow: none; cursor: not-allowed; }
+    .bsub {
+      flex: 1;
+      background: var(--coral);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--coral-d);
+    }
+    .bsub:disabled { background: #C4BCB0; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(9,14,26,.84); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.46); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--road); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.46rem; color: var(--ink); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .95rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--road); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--road); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 114px; height: 114px; border-radius: 50%; margin: 10px auto 12px; background: var(--dark); color: var(--amber-l); border: 4px solid var(--amber); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-family: 'Fredoka', sans-serif; font-size: 2.15rem; font-weight: 700; line-height: 1; }
+    .sbreak { font-size: .8rem; color: var(--mut); margin-top: 4px; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--ink); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--ok); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--ink); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 720px) {
+      .prep-grid, .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 14px 16px; }
+      .hero-ico { display: none; }
+      .stage-tabs { gap: 6px; }
+      .stab { font-size: .76rem; padding: 8px 6px; }
+      .bsub, .bpri { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>🗺️ <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9E · Turn Left</span>
+        <span class="pill">🧭 3 Stages · 24 Points</span>
+        <h1>Ask &amp; Give Directions</h1>
+        <p>สำรวจแผนที่เมือง ฟังบทสนทนา ทำภารกิจหาตึก และเติมคำบอกตำแหน่งให้ครบ 3 ด่าน</p>
+      </div>
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="29" y="10" width="6" height="46" rx="3" fill="#CBD5E1"/>
+        <path d="M12 16 H44 L52 22 L44 28 H12 Z" fill="#0F766E" stroke="#FDE68A" stroke-width="2"/>
+        <path d="M52 32 H20 L12 38 L20 44 H52 Z" fill="#F59E0B" stroke="#FFF" stroke-width="2"/>
+      </svg>
+    </section>
+
+    <!-- 3-Stage Tabs -->
+    <nav class="stage-tabs" aria-label="Lesson Stages">
+      <button type="button" id="tab1" class="stab on">
+        <span>1️⃣ สำรวจแผนที่</span>
+        <small id="sub1">ฝึกฟัง (0/6)</small>
+      </button>
+      <button type="button" id="tab2" class="stab">
+        <span>2️⃣ หาสถานที่</span>
+        <small id="sub2">0/6 · 12 คะแนน</small>
+      </button>
+      <button type="button" id="tab3" class="stab">
+        <span>3️⃣ เติมคำบอกทาง</span>
+        <small id="sub3">0/6 · 12 คะแนน</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1: EXPLORE & LISTEN -->
+    <section id="panel1" class="panel on">
+      <div class="board">
+        <div class="sec-head">
+          <span class="sec-title">🔊 1. แตะฟังคำศัพท์บอกตำแหน่ง (6 คำ)</span>
+        </div>
+        <div id="prepGrid" class="prep-grid"></div>
+
+        <div class="sec-head">
+          <span class="sec-title">🗺️ 2. แตะปุ่ม ? บนแผนที่เพื่อฟังบทสนทนา A &amp; B</span>
+        </div>
+        <div class="map-box" id="exploreMap">
+          <img src="Isometric3D.jpg" alt="Town Map with Eldon Road, Alma Street, Bath Street, Berry Street" />
+        </div>
+
+        <div id="dlgBox" class="dlg-box">
+          <div class="dlg-top">
+            <span id="dlgBadge" class="dlg-badge">👆 แตะปุ่ม ? สีเหลืองบนแผนที่</span>
+            <button type="button" id="btnReplay" class="btn-replay" style="display:none">🔊 ฟังอีกครั้ง</button>
+          </div>
+          <div id="dlgContent" class="dlg-line">แตะที่จุด <strong>?</strong> บนอาคารทั้ง 6 แห่ง เพื่อดูและฟังตัวอย่างการถาม-บอกทาง</div>
+          <div id="dlgTh" class="dlg-th"></div>
+        </div>
+
+        <div class="act-bar" style="justify-content:flex-end">
+          <button type="button" id="btnToS2" class="bpri">พร้อมแล้ว! ไปด่าน 2 (หาสถานที่) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: FIND THE PLACE (6 Missions x 2 = 12 pts) -->
+    <section id="panel2" class="panel">
+      <div class="board">
+        <div class="sec-head">
+          <span id="s2Prog" class="sec-title">ภารกิจที่ 1 / 6 (ข้อละ 2 คะแนน · เต็ม 12)</span>
+          <span id="penBadge2" class="pen-badge">หักคำใบ้รวม -0</span>
+        </div>
+        <div class="track"><div id="s2Fill" class="fill"></div></div>
+
+        <div class="mission-card">
+          <div class="m-top">
+            <span id="mTag" class="m-tag">MISSION 01</span>
+            <button type="button" id="btnMHint" class="btn-mhint">💡 คำใบ้ (-1 คะแนน)</button>
+          </div>
+          <div id="mQ" class="m-q">Can you find the cinema?</div>
+          <div id="mClue" class="m-clue">It is between the café and the newsagent's. Tap the correct building on the map!</div>
+          <div class="m-ctrl">
+            <button type="button" id="btnMAudio" class="btn-replay">🔊 ฟังเสียงบทสนทนา</button>
+          </div>
+          <div id="mHintTxt" class="m-hint-txt"></div>
+        </div>
+
+        <div id="mFb" class="m-fb"></div>
+
+        <div class="map-box" id="missionMap">
+          <img src="Isometric3D.jpg" alt="Interactive Town Map - Tap the building" />
+        </div>
+
+        <div class="act-bar">
+          <button type="button" id="btnS2Restart" class="bsec">🔄 เริ่มด่าน 2 ใหม่</button>
+          <button type="button" id="btnMNext" class="bpri" disabled>ภารกิจถัดไป →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: FILL IN PREPOSITIONS (6 Questions x 2 = 12 pts) -->
+    <section id="panel3" class="panel">
+      <div class="board">
+        <div class="sec-head">
+          <span id="s3Prog" class="sec-title">ด่าน 3: เติมคำบอกตำแหน่ง (0/6 ข้อ · เต็ม 12)</span>
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+            <span id="penBadge3" class="pen-badge">หักคำใบ้รวม -0</span>
+            <button type="button" id="btnRefMap" class="ref-toggle">🗺️ ซ่อนแผนที่อ้างอิง</button>
+          </div>
+        </div>
+        <div class="track"><div id="s3Fill" class="fill"></div></div>
+
+        <div id="refMapBox" class="map-box">
+          <img src="Isometric3D.jpg" alt="Reference Town Map" />
+        </div>
+
+        <div id="qList" class="q-list"></div>
+
+        <div class="act-bar">
+          <button type="button" id="btnS3Clear" class="bsec">ล้างคำตอบด่าน 3</button>
+          <button type="button" id="btnSubmit" class="bsub" disabled>ส่งคะแนนรวมทั้ง 2 ด่าน (0/12 ข้อ)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9E · Turn Left</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">กรอกข้อมูลนักเรียนเพื่อเริ่มสำรวจแผนที่และบันทึกคะแนน</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">เข้าสู่แผนที่เมือง →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Unit 9E · Ask &amp; Give Directions</div>
+      <h2 id="scoreTitle">Mission Complete!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#CBD5E1">out of 24</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sBreak" class="sbreak"></div>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ดูเฉลย</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>เล่นใหม่ทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = 'ม.1 Unit 9 Turn left Ask Give Direction';
+    const KEY = 'kruyanisa_m1_student_profile';
+    const PTS_PER_ITEM = 2;
+    const MAX_SCORE = 24; // Stage 2 (6x2=12) + Stage 3 (6x2=12)
+
+    /* 6 Prepositions + Exact Audio Files */
+    const PREPS = [
+      { w: 'next to',          th: 'ถัดจาก / ข้างๆ',    audio: 'next_to.mp3' },
+      { w: 'opposite',         th: 'ตรงข้าม',            audio: 'opposite.mp3' },
+      { w: 'between',          th: 'ระหว่าง',            audio: 'between.mp3' },
+      { w: 'on the corner of', th: 'ตรงหัวมุมของ',      audio: 'on_the_corner_of.mp3' },
+      { w: 'on the right',     th: 'ทางขวามือ',          audio: 'on_the_right.mp3' },
+      { w: 'on the left',      th: 'ทางซ้ายมือ',         audio: 'on_the_left.mp3' }
+    ];
+
+    /* All 13 Buildings with Percentage Hitboxes matching Isometric3D.jpg */
+    const BUILDINGS = [
+      { id: 'bakery',      name: 'Bakery',               l: 4.5,  t: 11, w: 13.5, h: 26 },
+      { id: 'supermarket', name: 'Supermarket',          l: 18.5, t: 5,  w: 24.5, h: 32 },
+      { id: 'cafe',        name: 'Café',                 l: 52.5, t: 8,  w: 13.5, h: 29 },
+      { id: 'cinema',      name: 'Cinema',               l: 66.8, t: 6,  w: 15.2, h: 31 },
+      { id: 'newsagents',  name: "Newsagent's",          l: 82.5, t: 8,  w: 14.5, h: 29 },
+      { id: 'florists',    name: "Florist's",            l: 19.5, t: 46, w: 14,   h: 20 },
+      { id: 'bookshop',    name: 'Bookshop',             l: 19,   t: 66.5, w: 14.5, h: 22.5 },
+      { id: 'art',         name: 'Art Gallery',          l: 40.5, t: 45, w: 12,   h: 22 },
+      { id: 'music',       name: 'Music Shop',           l: 40.5, t: 67.5, w: 12, h: 21.5 },
+      { id: 'clothes',     name: 'Clothes Shop',         l: 52.8, t: 49, w: 13,   h: 40 },
+      { id: 'toyshop',     name: 'Toy Shop',             l: 66,   t: 46, w: 11.5, h: 43 },
+      { id: 'fastfood',    name: 'Fast Food Restaurant', l: 77.8, t: 46, w: 13.2, h: 21 },
+      { id: 'chemists',    name: "Chemist's",            l: 78,   t: 67.5, w: 13.5, h: 21.5 }
+    ];
+
+    /* 6 Explore Pins & Stage 2 Missions (Exact Audio Filenames) */
+    const WAYS = [
+      {
+        id: 'bakery', x: 11.5, y: 20, audio: 'BakeryWay.mp3',
+        q: 'Where is the bakery?',
+        a: 'The bakery is next to the supermarket.',
+        th: 'ร้านเบเกอรีอยู่ถัดจากซูเปอร์มาร์เก็ต',
+        missionQ: 'Can you find the bakery?',
+        clue: 'It is next to the supermarket.',
+        hint: 'อยู่แถวบนสุด ทางซ้ายมือติดกับ Supermarket ครับ'
+      },
+      {
+        id: 'supermarket', x: 30.5, y: 22, audio: 'SupermarketWay.mp3',
+        q: 'Where is the supermarket?',
+        a: 'The supermarket is on the corner of Eldon Road and Alma Street.',
+        th: 'ซูเปอร์มาร์เก็ตอยู่ตรงหัวมุมถนน Eldon และถนน Alma',
+        missionQ: 'Can you find the supermarket?',
+        clue: 'It is on the corner of Eldon Road and Alma Street.',
+        hint: 'อาคารสีเหลืองขนาดใหญ่แถวบน ตรงหัวมุมถนน Alma St'
+      },
+      {
+        id: 'cafe', x: 59, y: 19, audio: 'CafeWay.mp3',
+        q: 'Where is the café?',
+        a: 'The café is on the corner of Alma Street and Eldon Road.',
+        th: 'ร้านคาเฟ่อยู่ตรงหัวมุมถนน Alma และถนน Eldon',
+        missionQ: 'Can you find the café?',
+        clue: 'It is on the corner of Alma Street and Eldon Road.',
+        hint: 'อยู่แถวบน ข้ามถนน Alma St มาทางขวา ติดกับ Cinema'
+      },
+      {
+        id: 'cinema', x: 74.5, y: 19, audio: 'cinemaWay.mp3',
+        q: 'Where is the cinema?',
+        a: "The cinema is between the café and the newsagent's.",
+        th: 'โรงภาพยนตร์อยู่ระหว่างร้านคาเฟ่กับร้านขายหนังสือพิมพ์',
+        missionQ: 'Can you find the cinema?',
+        clue: "It is between the café and the newsagent's.",
+        hint: 'อยู่แถวบน ตรงกลางระหว่าง Café กับ Newsagent’s'
+      },
+      {
+        id: 'toyshop', x: 71.5, y: 58, audio: 'Toy_shopWay.mp3',
+        q: 'Where is the toy shop?',
+        a: 'The toy shop is opposite the cinema.',
+        th: 'ร้านขายของเล่นอยู่ตรงข้ามกับโรงภาพยนตร์',
+        missionQ: 'Can you find the toy shop?',
+        clue: 'It is opposite the cinema.',
+        hint: 'อยู่แถวล่าง ฝั่งตรงข้ามถนน Eldon Rd ของโรงหนัง Cinema'
+      },
+      {
+        id: 'bookshop', x: 26, y: 74, audio: 'BookshopWay.mp3',
+        q: 'Where is the bookshop?',
+        a: "The bookshop is next to the florist's.",
+        th: 'ร้านหนังสืออยู่ถัดจากร้านดอกไม้',
+        missionQ: 'Can you find the bookshop?',
+        clue: "It is next to the florist's.",
+        hint: 'อยู่แถวล่าง ฝั่งซ้ายติดกับ Florist’s และถนน Bath St'
+      }
+    ];
+
+    /* Stage 3: 6 Preposition Questions (Covers all 6 prepositions) */
+    const S3_QS = [
+      { id: 's3_0', q: "1. The cinema is __________ the café and the newsagent's.", ans: 'between', hint: 'อยู่ตรงกลางระหว่างสถานที่ 2 แห่ง' },
+      { id: 's3_1', q: '2. The bakery is __________ the supermarket.', ans: 'next to', hint: 'อยู่ติดกัน / ถัดจากกันเลย' },
+      { id: 's3_2', q: '3. The toy shop is __________ the cinema.', ans: 'opposite', hint: 'อยู่ฝั่งตรงข้ามถนน Eldon Rd' },
+      { id: 's3_3', q: '4. The supermarket is __________ Eldon Road and Alma Street.', ans: 'on the corner of', hint: 'ตั้งอยู่ตรงหัวมุมจุดตัดของถนน 2 สาย' },
+      { id: 's3_4', q: "5. Looking at the top row, the newsagent's is __________.", ans: 'on the right', hint: 'อยู่ริมสุดทางขวามือของแผนที่' },
+      { id: 's3_5', q: '6. Looking at the top row, the bakery is __________.', ans: 'on the left', hint: 'อยู่ริมสุดทางซ้ายมือของแผนที่' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const player = new Audio();
+
+    const st = {
+      stu: null,
+      tab: 1,
+      visited: new Set(),
+      curWay: null,
+      // Stage 2
+      mOrder: [],
+      mIdx: 0,
+      mAns: false,
+      mDone: false,
+      mOkCnt: 0,
+      mTappedId: null,
+      autoTimer: null,
+      // Stage 3
+      s3Picks: Array(6).fill(''),
+      s3Checked: false,
+      refOpen: true,
+      // Shared Penalty & Submission
+      hinted: new Set(), // unique keys across Stage 2 & Stage 3 (-1 pt each)
+      sub: false,
+      submitted: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Web Audio SFX */
+    let sfxCtx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        sfxCtx = sfxCtx || new C();
+        const now = sfxCtx.currentTime;
+        const map = { ok: [523, 784], no: [250, 190], win: [523, 659, 784, 1046], tap: [540] };
+        (map[tp] || [520]).forEach((f, i) => {
+          const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+          o.type = tp === 'no' ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, now + i * .07);
+          g.gain.setValueAtTime(.001, now + i * .07);
+          g.gain.exponentialRampToValueAtTime(.075, now + i * .07 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .07 + .14);
+          o.connect(g).connect(sfxCtx.destination);
+          o.start(now + i * .07);
+          o.stop(now + i * .07 + .15);
+        });
+      } catch (_) {}
+    }
+
+    function playMp3(src, onDone) {
+      try {
+        player.pause();
+        player.src = src;
+        player.currentTime = 0;
+        player.onended = onDone || null;
+        player.play().catch(() => {});
+      } catch (_) {}
+    }
+
+    function updateTabsAndBadges() {
+      const pen = st.hinted.size;
+      const s2Answered = st.mDone ? 6 : st.mIdx + (st.mAns ? 1 : 0);
+      const s3Answered = st.s3Picks.filter(Boolean).length;
+
+      $('sub1').textContent = `ฝึกฟัง (${st.visited.size}/6)`;
+      $('sub2').textContent = `${s2Answered}/6 · 12 คะแนน`;
+      $('sub3').textContent = `${s3Answered}/6 · 12 คะแนน`;
+
+      $('tab1').className = `stab ${st.tab === 1 ? 'on' : ''} ${st.visited.size === 6 ? 'done' : ''}`;
+      $('tab2').className = `stab ${st.tab === 2 ? 'on' : ''} ${st.mDone ? 'done' : ''}`;
+      $('tab3').className = `stab ${st.tab === 3 ? 'on' : ''} ${s3Answered === 6 ? 'done' : ''}`;
+
+      [1, 2, 3].forEach(n => $('panel' + n).classList.toggle('on', st.tab === n));
+
+      ['penBadge2', 'penBadge3'].forEach(id => {
+        $(id).textContent = `หักคำใบ้รวม -${pen} คะแนน`;
+        $(id).classList.toggle('on', pen > 0);
+      });
+
+      const totalDone = s2Answered + s3Answered;
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = !st.mDone || s3Answered < 6 || st.submitted || st.sub;
+      subBtn.textContent = st.submitted
+        ? 'ส่งคะแนนรวมเรียบร้อยแล้ว'
+        : !st.mDone
+          ? `ทำด่าน 2 ให้ครบก่อน (${s2Answered}/6)`
+          : `ส่งคะแนนรวมทั้ง 2 ด่าน (${totalDone}/12 ข้อ)`;
+    }
+
+    /* ================= STAGE 1: EXPLORE ================= */
+    function buildStage1() {
+      $('prepGrid').innerHTML = PREPS.map((p, idx) => `
+        <button type="button" class="pbtn" data-pidx="${idx}">
+          <span><span class="en">${p.w}</span><span class="th">${p.th}</span></span>
+          <span class="ico">🔊</span>
+        </button>`).join('');
+
+      const map = $('exploreMap');
+      WAYS.forEach((w, idx) => {
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'qpin';
+        pin.dataset.widx = idx;
+        pin.style.left = `${w.x}%`;
+        pin.style.top = `${w.y}%`;
+        pin.textContent = '?';
+        pin.setAttribute('aria-label', w.q);
+        map.appendChild(pin);
+      });
+    }
+
+    $('prepGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-pidx]');
+      if (!btn) return;
+      const p = PREPS[Number(btn.dataset.pidx)];
+      $('prepGrid').querySelectorAll('.pbtn').forEach(b => b.classList.remove('playing'));
+      btn.classList.add('playing');
+      playMp3(p.audio, () => btn.classList.remove('playing'));
+    });
+
+    $('exploreMap').addEventListener('click', e => {
+      const pin = e.target.closest('[data-widx]');
+      if (!pin) return;
+      const w = WAYS[Number(pin.dataset.widx)];
+      st.curWay = w;
+      st.visited.add(w.id);
+
+      $('exploreMap').querySelectorAll('.qpin').forEach((el, i) => {
+        el.classList.toggle('visited', st.visited.has(WAYS[i].id));
+        el.classList.toggle('active', WAYS[i].id === w.id);
+      });
+
+      const bName = (BUILDINGS.find(b => b.id === w.id) || {}).name || w.id;
+      $('dlgBadge').textContent = `📍 ${bName}`;
+      $('btnReplay').style.display = 'inline-block';
+      $('dlgContent').innerHTML = `<strong>A:</strong> ${w.q}<br/><strong>B:</strong> ${w.a}`;
+      $('dlgTh').textContent = `(${w.th})`;
+      playMp3(w.audio);
+      updateTabsAndBadges();
+    });
+
+    $('btnReplay').onclick = () => { if (st.curWay) playMp3(st.curWay.audio); };
+    $('btnToS2').onclick = () => switchTab(2);
+
+    /* ================= STAGE 2: FIND THE PLACE ================= */
+    function buildStage2Map() {
+      const map = $('missionMap');
+      BUILDINGS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hit';
+        btn.dataset.bid = b.id;
+        btn.style.left = `${b.l}%`;
+        btn.style.top = `${b.t}%`;
+        btn.style.width = `${b.w}%`;
+        btn.style.height = `${b.h}%`;
+        btn.setAttribute('aria-label', b.name);
+        map.appendChild(btn);
+      });
+    }
+
+    function clearAuto() {
+      if (st.autoTimer) { clearTimeout(st.autoTimer); st.autoTimer = null; }
+    }
+
+    function startStage2() {
+      clearAuto();
+      st.mOrder = shuffle(WAYS);
+      st.mIdx = 0;
+      st.mAns = false;
+      st.mDone = false;
+      st.mOkCnt = 0;
+      st.mTappedId = null;
+      renderStage2();
+    }
+
+    function renderStage2() {
+      const cur = st.mOrder[st.mIdx];
+      const hKey = `s2_${cur.id}`;
+      const hinted = st.hinted.has(hKey);
+
+      $('s2Prog').textContent = st.mDone
+        ? `ด่าน 2 เสร็จสิ้น! ตอบถูก ${st.mOkCnt} / 6 ภารกิจ (${st.mOkCnt * 2} คะแนน)`
+        : `ภารกิจที่ ${st.mIdx + 1} / 6 (ข้อละ 2 คะแนน · เต็ม 12)`;
+      $('s2Fill').style.width = `${((st.mDone ? 6 : st.mIdx + (st.mAns ? 1 : 0)) / 6) * 100}%`;
+
+      $('mTag').textContent = `MISSION 0${st.mIdx + 1}`;
+      $('mQ').textContent = cur.missionQ;
+      $('mClue').textContent = `${cur.clue} — แตะอาคารบนแผนที่ได้เลย!`;
+      $('btnMHint').disabled = st.mAns || hinted || st.mDone;
+
+      const ht = $('mHintTxt');
+      ht.textContent = `💡 ${cur.hint}`;
+      ht.classList.toggle('on', hinted);
+
+      $('missionMap').querySelectorAll('.hit').forEach(h => {
+        h.disabled = st.mAns || st.mDone;
+        h.classList.remove('ok', 'no');
+        if (st.mAns) {
+          if (h.dataset.bid === cur.id) h.classList.add('ok');
+          else if (h.dataset.bid === st.mTappedId) h.classList.add('no');
+        }
+      });
+
+      if (!st.mAns) $('mFb').className = 'm-fb';
+
+      const nb = $('btnMNext');
+      if (st.mDone) {
+        nb.disabled = false;
+        nb.textContent = 'ไปด่าน 3 (เติมคำบอกตำแหน่ง) →';
+      } else {
+        nb.disabled = !st.mAns;
+        nb.textContent = st.mIdx === 5 ? 'จบด่าน 2 → ไปด่าน 3' : 'ภารกิจถัดไป →';
+      }
+      updateTabsAndBadges();
+    }
+
+    $('btnMAudio').onclick = () => {
+      const cur = st.mOrder[st.mIdx];
+      if (cur) playMp3(cur.audio);
+    };
+
+    $('btnMHint').onclick = () => {
+      const cur = st.mOrder[st.mIdx];
+      if (!cur || st.mAns || st.mDone) return;
+      st.hinted.add(`s2_${cur.id}`);
+      tone('tap');
+      renderStage2();
+    };
+
+    $('missionMap').addEventListener('click', e => {
+      const hit = e.target.closest('[data-bid]');
+      if (!hit || st.mAns || st.mDone) return;
+      const cur = st.mOrder[st.mIdx];
+      const bid = hit.dataset.bid;
+      const ok = bid === cur.id;
+      const rightName = (BUILDINGS.find(b => b.id === cur.id) || {}).name;
+      const pickedName = (BUILDINGS.find(b => b.id === bid) || {}).name;
+
+      st.mAns = true;
+      st.mTappedId = bid;
+      if (ok) st.mOkCnt++;
+      tone(ok ? 'ok' : 'no');
+
+      const fb = $('mFb');
+      fb.className = `m-fb on ${ok ? 'ok' : 'no'}`;
+      fb.innerHTML = ok
+        ? `✓ ถูกต้อง! นี่คือ <strong>${rightName}</strong> (+2 คะแนน)`
+        : `✕ คุณแตะ <strong>${pickedName}</strong> — ที่ถูกคือกรอบสีเขียว <strong>${rightName}</strong>`;
+
+      renderStage2();
+
+      if (ok) {
+        st.autoTimer = setTimeout(advanceStage2, 1000);
+      }
+    });
+
+    function advanceStage2() {
+      clearAuto();
+      if (st.mDone) return switchTab(3);
+      if (!st.mAns) return;
+      if (st.mIdx < 5) {
+        st.mIdx++;
+        st.mAns = false;
+        st.mTappedId = null;
+        renderStage2();
+      } else {
+        st.mDone = true;
+        renderStage2();
+        switchTab(3);
+      }
+    }
+
+    $('btnMNext').onclick = advanceStage2;
+    $('btnS2Restart').onclick = () => { if (!st.sub && !st.submitted) startStage2(); };
+
+    /* ================= STAGE 3: PREPOSITIONS ================= */
+    function renderStage3() {
+      const cnt = st.s3Picks.filter(Boolean).length;
+      $('s3Prog').textContent = `ด่าน 3: เติมคำบอกตำแหน่ง (${cnt}/6 ข้อ · เต็ม 12)`;
+      $('s3Fill').style.width = `${(cnt / 6) * 100}%`;
+
+      $('qList').innerHTML = S3_QS.map((item, qi) => {
+        const picked = st.s3Picks[qi];
+        const hinted = st.hinted.has(item.id);
+        let qCls = 'q-item';
+        if (st.s3Checked) qCls += picked === item.ans ? ' ok' : ' no';
+
+        const optsHtml = PREPS.map(p => {
+          let oCls = 'opt';
+          if (st.s3Checked) {
+            if (p.w === item.ans) oCls += ' ok';
+            else if (p.w === picked) oCls += ' no';
+          } else if (p.w === picked) {
+            oCls += ' pick';
+          }
+          return `<button type="button" class="${oCls}" data-qi="${qi}" data-val="${p.w}" ${st.s3Checked ? 'disabled' : ''}>${p.w}</button>`;
+        }).join('');
+
+        return `
+          <article class="${qCls}">
+            <div class="q-head">
+              <div class="q-txt">${item.q}</div>
+              <button type="button" class="btn-mhint" data-s3hint="${qi}" ${hinted || st.s3Checked ? 'disabled' : ''}>
+                ${hinted ? 'ใบ้แล้ว (-1)' : '💡 คำใบ้ (-1)'}
+              </button>
+            </div>
+            <div class="q-hint ${hinted ? 'on' : ''}">💡 ${item.hint}</div>
+            <div class="opts">${optsHtml}</div>
+          </article>`;
+      }).join('');
+
+      $('btnS3Clear').disabled = cnt === 0 || st.s3Checked;
+      updateTabsAndBadges();
+    }
+
+    $('qList').addEventListener('click', e => {
+      if (st.s3Checked) return;
+      const hb = e.target.closest('[data-s3hint]');
+      if (hb) {
+        const qi = Number(hb.dataset.s3hint);
+        st.hinted.add(S3_QS[qi].id);
+        tone('tap');
+        renderStage3();
+        return;
+      }
+      const ob = e.target.closest('[data-qi]');
+      if (ob) {
+        st.s3Picks[Number(ob.dataset.qi)] = ob.dataset.val;
+        tone('tap');
+        renderStage3();
+      }
+    });
+
+    $('btnRefMap').onclick = () => {
+      st.refOpen = !st.refOpen;
+      $('refMapBox').style.display = st.refOpen ? 'block' : 'none';
+      $('btnRefMap').textContent = st.refOpen ? '🗺️ ซ่อนแผนที่อ้างอิง' : '🗺️ แสดงแผนที่อ้างอิง';
+    };
+
+    $('btnS3Clear').onclick = () => {
+      if (st.s3Checked) return;
+      st.s3Picks = Array(6).fill('');
+      renderStage3();
+    };
+
+    /* ================= TABS & SUBMISSION ================= */
+    function switchTab(n) {
+      clearAuto();
+      player.pause();
+      st.tab = n;
+      updateTabsAndBadges();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    $('tab1').onclick = () => switchTab(1);
+    $('tab2').onclick = () => switchTab(2);
+    $('tab3').onclick = () => switchTab(3);
+
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.submitted) return;
+      if (!st.stu) return openLogin();
+      player.pause();
+
+      st.s3Checked = true;
+      st.sub = true;
+      st.submitted = true;
+      renderStage3();
+
+      let s3Ok = 0;
+      S3_QS.forEach((item, i) => { if (st.s3Picks[i] === item.ans) s3Ok++; });
+      const raw = (st.mOkCnt + s3Ok) * PTS_PER_ITEM;
+      const pen = st.hinted.size;
+      const sc = Math.max(0, raw - pen);
+      tone(sc >= 20 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === MAX_SCORE
+        ? 'สุดยอดมาก! เต็ม 24 คะแนนทั้ง 2 ด่านโดยไม่ใช้คำใบ้เลย 🎉'
+        : 'เก่งมากครับ! กด “ดูเฉลย” เพื่อทบทวนคำตอบได้นะ';
+      $('sBreak').textContent = `ด่าน 2 ถูก ${st.mOkCnt}/6 · ด่าน 3 ถูก ${s3Ok}/6 (${raw} คะแนน)${pen ? ` · คำใบ้ -${pen}` : ' · ไม่ใช้คำใบ้'}`;
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: MAX_SCORE })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        updateTabsAndBadges();
+      }
+    };
+
+    function resetAll() {
+      st.hinted = new Set();
+      st.s3Picks = Array(6).fill('');
+      st.s3Checked = false;
+      st.submitted = false;
+      startStage2();
+      renderStage3();
+      switchTab(2);
+    }
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => { if (!st.sub) { $('mScore').classList.remove('on'); resetAll(); } };
+
+    /* Profile Bar, Room Auto-Format & Account Switching */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#0F766E', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      clearAuto();
+      player.pause();
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.visited = new Set();
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      resetAll();
+      switchTab(1);
+      openLogin();
+    };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    buildStage1();
+    buildStage2Map();
+    startStage2();
+    renderStage3();
+  </script>
+</body>
+</html>
