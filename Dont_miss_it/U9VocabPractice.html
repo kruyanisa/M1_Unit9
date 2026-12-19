@@ -334,7 +334,19 @@
     .q-fb.ok { background: var(--ok-bg); color: var(--ok); border: 1.5px solid #86EFAC; }
     .q-fb.no { background: var(--err-bg); color: var(--err); border: 1.5px solid #FCA5A5; }
 
-    .q-nav { display: flex; justify-content: flex-end; gap: 10px; }
+    .q-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brestart {
+      background: #EFE7D8;
+      color: var(--ink);
+      border: 1.5px solid #CBBBA3;
+      border-radius: 99px;
+      padding: 10px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .brestart:hover { border-color: var(--coral); color: var(--coral-d); }
     .bnext {
       background: var(--teal);
       color: #FFF;
@@ -377,7 +389,8 @@
       .hero { padding: 15px 16px; }
       .hero-ico { display: none; }
       .fc-grid, .opt-grid { grid-template-columns: 1fr; }
-      .bnext { width: 100%; }
+      .q-nav { flex-direction: column-reverse; }
+      .bnext, .brestart { width: 100%; }
     }
   </style>
 </head>
@@ -445,6 +458,7 @@
         <div id="qFb" class="q-fb"></div>
 
         <div class="q-nav">
+          <button type="button" id="btnRestart" class="brestart">🔄 เริ่มใหม่</button>
           <button type="button" id="btnNext" class="bnext" disabled>ข้อถัดไป →</button>
         </div>
       </div>
@@ -488,7 +502,6 @@
     const KEY = 'kruyanisa_m1_student_profile';
     const PTS_PER_ITEM = 2;
 
-    /* 19 Vocabulary Words tailored to Unit 9C (Film Review) */
     const VOCAB = [
       { id: 1,  w: 'action film',     pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์แอ็กชัน / หนังบู๊',       ex: 'Spy Kids 2 is a great action film.' },
       { id: 2,  w: 'adventure film',  pos: 'phr', posLbl: 'Everyday English (phr)', th: 'ภาพยนตร์ผจญภัย',                  ex: 'I love watching an exciting adventure film.' },
@@ -527,13 +540,14 @@
       mode: 'study',
       filter: 'all',
       flipped: new Set(),
-      // Quiz state
       order: [],
       qIdx: 0,
       opts: [],
       answered: false,
+      finished: false,
       correctCnt: 0,
-      hinted: new Set(), // unique hinted word IDs (-1 pt each)
+      hinted: new Set(),
+      autoTimer: null,
       sub: false
     };
 
@@ -626,16 +640,23 @@
     });
 
     /* QUIZ MODE */
+    function clearAuto() {
+      if (st.autoTimer) { clearTimeout(st.autoTimer); st.autoTimer = null; }
+    }
+
     function startQuiz() {
+      clearAuto();
       st.order = shuffle(VOCAB);
       st.qIdx = 0;
       st.correctCnt = 0;
       st.hinted = new Set();
       st.answered = false;
+      st.finished = false;
       loadQuestion();
     }
 
     function loadQuestion() {
+      clearAuto();
       const cur = st.order[st.qIdx];
       st.answered = false;
       const distractors = shuffle(VOCAB.filter(v => v.id !== cur.id)).slice(0, 3).map(v => v.th);
@@ -652,7 +673,7 @@
       $('qFill').style.width = `${((st.qIdx + (st.answered ? 1 : 0)) / VOCAB.length) * 100}%`;
       $('penBadge').textContent = `หักคำใบ้ -${pen} คะแนน`;
       $('penBadge').classList.toggle('on', pen > 0);
-      $('btnHint').disabled = st.answered || isHinted;
+      $('btnHint').disabled = st.answered || isHinted || st.finished;
 
       $('qPos').className = `pos-tag ${cur.pos}`;
       $('qPos').textContent = cur.posLbl;
@@ -674,7 +695,20 @@
         $('qFb').className = 'q-fb';
         $('btnNext').disabled = true;
       }
-      $('btnNext').textContent = st.qIdx === VOCAB.length - 1 ? 'ดูสรุปคะแนนและส่ง →' : 'ข้อถัดไป →';
+      $('btnNext').textContent = st.finished
+        ? 'ส่งคะแนนเรียบร้อยแล้ว'
+        : st.qIdx === VOCAB.length - 1 ? 'ดูสรุปคะแนนและส่ง →' : 'ข้อถัดไป →';
+    }
+
+    function goNext() {
+      clearAuto();
+      if (!st.answered || st.finished) return;
+      if (st.qIdx < VOCAB.length - 1) {
+        st.qIdx++;
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
     }
 
     $('btnQSpk').onclick = () => {
@@ -715,22 +749,23 @@
       $('qFill').style.width = `${((st.qIdx + 1) / VOCAB.length) * 100}%`;
       $('btnHint').disabled = true;
       $('btnNext').disabled = false;
+
+      // Auto-advance only when correct (0.9s); stay paused when wrong so student reads the answer
+      if (ok) {
+        st.autoTimer = setTimeout(goNext, 900);
+      }
     });
 
-    $('btnNext').onclick = () => {
-      if (!st.answered) return;
-      if (st.qIdx < VOCAB.length - 1) {
-        st.qIdx++;
-        loadQuestion();
-      } else {
-        finishQuiz();
-      }
-    };
+    $('btnNext').onclick = goNext;
+    $('btnRestart').onclick = () => { if (!st.sub) startQuiz(); };
 
     async function finishQuiz() {
-      if (st.sub) return;
+      if (st.sub || st.finished) return;
       if (!st.stu) return openLogin();
       st.sub = true;
+      st.finished = true;
+      $('btnNext').disabled = true;
+      $('btnNext').textContent = 'ส่งคะแนนเรียบร้อยแล้ว';
 
       const raw = st.correctCnt * PTS_PER_ITEM;
       const pen = st.hinted.size;
@@ -778,6 +813,7 @@
 
     /* Mode Switch */
     function setMode(m) {
+      clearAuto();
       st.mode = m;
       $('tabStudy').classList.toggle('on', m === 'study');
       $('tabQuiz').classList.toggle('on', m === 'quiz');
@@ -822,9 +858,10 @@
         ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#0F766E', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
         : confirm('ยืนยันสลับบัญชีนักเรียน?');
       if (!ok) return;
+      clearAuto();
       if ('speechSynthesis' in window) speechSynthesis.cancel();
       localStorage.removeItem(KEY);
-      st.stu = null; st.sub = false; st.order = [];
+      st.stu = null; st.sub = false; st.order = []; st.finished = false;
       showBar();
       $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
       $('mScore').classList.remove('on');
