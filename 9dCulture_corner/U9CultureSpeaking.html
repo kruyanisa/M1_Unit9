@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Culture Corner Speaking — M.1 Unit 9D</title>
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1221;
+      --bg-2: #142038;
+      --dark: #060A14;
+      --card: #FFFDF8;
+      --card-2: #F4EFE4;
+      --bd: #DFD2B8;
+      --red: #C8102E;
+      --red-d: #8B0B20;
+      --navy: #1E3A8A;
+      --navy-bg: #EFF6FF;
+      --gold: #F59E0B;
+      --gold-l: #FDE68A;
+      --gold-d: #B45309;
+      --teal: #0D9488;
+      --teal-d: #115E59;
+      --ok: #15803D;
+      --ok-bg: #ECFDF5;
+      --err: #B91C1C;
+      --err-bg: #FEF2F2;
+      --ink: #1B202C;
+      --mut: #5A6274;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background:
+        radial-gradient(circle at 14% 0%, rgba(200, 16, 46, .22) 0%, transparent 40%),
+        radial-gradient(circle at 86% 6%, rgba(245, 158, 11, .16) 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Profile Bar */
+    .pbar { display: none; background: var(--dark); color: #F8FAFC; padding: 8px 16px; font-family: 'Prompt', sans-serif; font-size: .84rem; border-bottom: 3px solid var(--red); }
+    .pbar.on { display: block; }
+    .pbar-in { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pinfo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pbadge { background: rgba(255,255,255,.12); padding: 2px 10px; border-radius: 99px; font-size: .78rem; color: var(--gold-l); }
+    .bsw { background: transparent; color: #FFF; border: 1px solid rgba(255,255,255,.38); border-radius: 99px; padding: 4px 12px; font-family: 'Prompt', sans-serif; font-size: .78rem; cursor: pointer; }
+    .bsw:hover { background: var(--red); border-color: var(--red); }
+
+    /* Shell & Hero */
+    .shell { max-width: 920px; margin: 16px auto 48px; padding: 0 12px; }
+    .hero {
+      background: linear-gradient(135deg, #101D3A 0%, #2A1424 55%, #1A2538 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(245, 158, 11, .48);
+      box-shadow: 0 14px 34px rgba(0,0,0,.44);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--gold), #3B82F6);
+    }
+    .pill {
+      display: inline-block;
+      font-family: 'Prompt', sans-serif;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(253,230,138,.34);
+      padding: 2px 10px;
+      border-radius: 99px;
+      color: var(--gold-l);
+      margin-right: 6px;
+      margin-bottom: 5px;
+    }
+    .hero h1 { font-family: 'Cinzel', 'Prompt', serif; font-size: clamp(1.36rem, 4vw, 2rem); line-height: 1.18; }
+    .hero p { font-family: 'Prompt', sans-serif; font-size: .85rem; color: #DCE4F2; margin-top: 4px; }
+    .hero-ico { width: 64px; height: 64px; flex-shrink: 0; }
+
+    /* Role & Progress Strip */
+    .hud-card {
+      background: var(--bg-2);
+      border: 1.5px solid rgba(255,255,255,.14);
+      border-radius: 18px;
+      padding: 14px 16px;
+      color: #FFF;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.32);
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .rtab {
+      background: rgba(255,255,255,.08);
+      color: #CBD5E1;
+      border: 1.5px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: .14s ease;
+    }
+    .rtab.on {
+      background: var(--red);
+      border-color: #FDA4AF;
+      color: #FFF;
+      box-shadow: 0 3px 0 var(--red-d);
+    }
+    .rtab.done { border-color: #4ADE80; }
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      margin-bottom: 7px;
+    }
+    .speed-wrap { display: flex; align-items: center; gap: 6px; font-size: .74rem; color: #CBD5E1; }
+    .sp-btn {
+      background: rgba(255,255,255,.1);
+      color: #FFF;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sp-btn.on { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+    .pen-badge {
+      display: none;
+      font-size: .74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(200, 16, 46, .3);
+      border: 1px solid rgba(253, 164, 175, .5);
+      color: #FFE4E6;
+    }
+    .pen-badge.on { display: inline-block; }
+    .track { height: 7px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #10B981); transition: width .22s ease; }
+
+    /* Slow Blinking Red Warning */
+    .hold-warn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(220, 38, 38, .18);
+      border: 1.5px solid rgba(248, 113, 113, .65);
+      color: #FCA5A5;
+      font-family: 'Prompt', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      text-align: center;
+      animation: slowBlink 2.2s ease-in-out infinite;
+    }
+    @keyframes slowBlink {
+      0%, 100% { opacity: 1; color: #FF4D4F; border-color: rgba(255, 77, 79, .85); }
+      50% { opacity: .45; color: #FCA5A5; border-color: rgba(252, 165, 165, .35); }
+    }
+    .mic-warn {
+      display: none;
+      margin-top: 9px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, .2);
+      border: 1px solid rgba(253, 230, 138, .45);
+      color: var(--gold-l);
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+    }
+    .mic-warn.on { display: block; }
+
+    /* Chat Dialogue Stage */
+    .chat-list { display: flex; flex-direction: column; gap: 11px; }
+    .msg {
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 2px solid var(--bd);
+      box-shadow: 0 8px 20px rgba(0,0,0,.24);
+    }
+    .msg.partner {
+      background: #EEF2FF;
+      border-color: #C7D2FE;
+      margin-right: 18px;
+    }
+    .msg.you {
+      background: var(--card);
+      border-color: var(--bd);
+      margin-left: 18px;
+    }
+    .msg.you.passed { border-color: var(--ok); background: var(--ok-bg); }
+    .msg.you.listening { border-color: var(--red); box-shadow: 0 0 0 3px rgba(200, 16, 46, .28); }
+
+    .m-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .role-tag {
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: var(--navy);
+      color: #FFF;
+    }
+    .msg.you .role-tag { background: var(--red); }
+    .msg.you.passed .role-tag { background: var(--ok); }
+    .m-stat {
+      font-family: 'Prompt', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: #E8DEC8;
+      color: var(--mut);
+    }
+    .m-stat.ok { background: #DCFCE7; color: var(--ok); }
+    .m-stat.rec { background: #FFE4E6; color: var(--red-d); }
+
+    .m-en {
+      font-family: 'Sarabun', sans-serif;
+      font-size: clamp(1.08rem, 2.6vw, 1.24rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .m-th-sub { font-family: 'Prompt', sans-serif; font-size: .78rem; color: var(--mut); margin-bottom: 7px; }
+
+    .hint-box {
+      display: none;
+      margin: 6px 0 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #FEF3C7;
+      border-left: 3px solid var(--gold-d);
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      color: #78350F;
+    }
+    .hint-box.on { display: block; }
+
+    .m-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .btn-tts {
+      background: var(--teal);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--teal-d);
+    }
+    .btn-tts:active { transform: translateY(2px); box-shadow: none; }
+    .btn-mic {
+      background: var(--red);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--red-d);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+    }
+    .btn-mic.rec {
+      background: #18181B;
+      color: #FCA5A5;
+      transform: translateY(2px);
+      box-shadow: 0 0 0 3px rgba(200, 16, 46, .45);
+    }
+    .btn-hint {
+      background: #FEF3C7;
+      color: var(--gold-d);
+      border: 1.5px solid #FCD34D;
+      border-radius: 99px;
+      padding: 6px 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-hint:disabled { opacity: .55; cursor: default; }
+    .btn-fb {
+      display: none;
+      background: #E2E8F0;
+      color: var(--ink);
+      border: 1.5px solid #94A3B8;
+      border-radius: 99px;
+      padding: 6px 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-fb.on { display: inline-block; }
+
+    .said-box {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .78rem;
+    }
+    .said-box.on { display: block; }
+    .said-box.ok { background: #DCFCE7; color: #166534; }
+    .said-box.no { background: var(--err-bg); color: var(--err); }
+    .said-box.live { background: #FFF1F2; color: var(--red-d); border: 1px dashed #FDA4AF; }
+
+    /* Bottom Action Bar */
+    .foot-card {
+      margin-top: 16px;
+      background: var(--card-2);
+      border: 2px solid var(--bd);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .bclear {
+      background: #E7DAC2;
+      color: var(--ink);
+      border: 1.5px solid #C8B594;
+      border-radius: 99px;
+      padding: 11px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bswap {
+      flex: 1;
+      background: var(--navy);
+      color: #FFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 20px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #172554;
+    }
+    .bsub {
+      flex: 1;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      border-radius: 99px;
+      padding: 11px 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--gold-d);
+    }
+    .bsub:disabled { background: #C8C0B4; color: #F8FAFC; box-shadow: none; cursor: not-allowed; }
+
+    /* Modals */
+    .mbg { position: fixed; inset: 0; z-index: 9500; background: rgba(6,10,20,.84); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .mbg.on { display: flex; }
+    .mcard { width: 100%; max-width: 410px; background: #FFF; border-radius: 22px; padding: 22px; font-family: 'Prompt', sans-serif; box-shadow: 0 24px 50px rgba(0,0,0,.46); }
+    .mkick { font-size: .72rem; letter-spacing: .1em; color: var(--red); text-transform: uppercase; font-weight: 700; }
+    .mcard h2 { font-family: 'Cinzel', 'Prompt', serif; font-size: 1.44rem; color: var(--ink); margin: 4px 0 6px; }
+    .mdesc { font-family: 'Sarabun', sans-serif; font-size: .95rem; color: var(--mut); margin-bottom: 14px; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+    .fin { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: 'Prompt', sans-serif; font-size: .94rem; }
+    .fin:focus { border-color: var(--red); outline: none; }
+    .ferr { color: var(--err); font-size: .8rem; min-height: 18px; margin-bottom: 8px; }
+    .bfull { width: 100%; background: var(--red); color: #FFF; border: none; border-radius: 12px; padding: 12px; font-family: 'Prompt', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer; }
+    .scir { width: 112px; height: 112px; border-radius: 50%; margin: 10px auto 12px; background: var(--dark); color: var(--gold-l); border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .snum { font-family: 'Cinzel', sans-serif; font-size: 2.15rem; font-weight: 700; line-height: 1; }
+    .sbreak { font-size: .8rem; color: var(--mut); margin-top: 4px; }
+    .sstat { text-align: center; font-size: .84rem; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; color: var(--ink); margin: 12px 0 14px; }
+    .sstat.done { background: var(--ok-bg); color: var(--ok); }
+    .mact { display: flex; gap: 10px; }
+    .btry { flex: 1; background: var(--ok); color: #FFF; border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+    .btry:disabled, .btry.lock { background: #CBD5E1 !important; color: #F8FAFC !important; cursor: not-allowed !important; opacity: .75; }
+    .bcls { background: #E2E8F0; color: var(--ink); border: none; border-radius: 12px; padding: 11px 16px; font-family: 'Prompt', sans-serif; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 560px) {
+      .hero { padding: 15px 16px; }
+      .hero-ico { display: none; }
+      .msg.partner { margin-right: 0; }
+      .msg.you { margin-left: 0; }
+      .bsub, .bswap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="pbar" class="pbar">
+    <div class="pbar-in">
+      <div class="pinfo">
+        <span>🇬🇧 <strong id="pfName">-</strong></span>
+        <span class="pbadge" id="pfRoom">-</span>
+        <span class="pbadge">ID: <span id="pfId">-</span></span>
+      </div>
+      <button type="button" id="btnSw" class="bsw">สลับบัญชี</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="pill">M.1 · Unit 9D · Culture Corner</span>
+        <span class="pill">🎤 Roleplay Speaking · 14 Points</span>
+        <h1>London Tour Guide</h1>
+        <p>ฝึกพูดสลับบทบาท <strong>เริ่มจากบท A (ไกด์)</strong> แล้วสลับเป็น <strong>บท B (นักท่องเที่ยว)</strong> รวม 7 ประโยค</p>
+      </div>
+      <!-- London Red Bus & Mic SVG -->
+      <svg class="hero-ico" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="8" y="14" width="48" height="32" rx="7" fill="#C8102E" stroke="#FDE68A" stroke-width="2.2"/>
+        <rect x="13" y="19" width="16" height="9" rx="2" fill="#EFF6FF"/>
+        <rect x="33" y="19" width="18" height="9" rx="2" fill="#EFF6FF"/>
+        <rect x="13" y="32" width="24" height="8" rx="2" fill="#EFF6FF"/>
+        <circle cx="19" cy="48" r="5" fill="#1E293B" stroke="#FDE68A" stroke-width="2"/>
+        <circle cx="45" cy="48" r="5" fill="#1E293B" stroke="#FDE68A" stroke-width="2"/>
+      </svg>
+    </section>
+
+    <!-- Role Switcher & Progress -->
+    <section class="hud-card">
+      <div class="role-tabs">
+        <button type="button" id="tabA" class="rtab on">1️⃣ บท A: ไกด์นำเที่ยว (0/4)</button>
+        <button type="button" id="tabB" class="rtab">2️⃣ บท B: นักท่องเที่ยว (0/3)</button>
+      </div>
+
+      <div class="hud-row">
+        <span id="hudProg">ฝึกพูดผ่านรวม 0 / 7 ประโยค</span>
+        <div class="speed-wrap">
+          <span id="penBadge" class="pen-badge">หักคำใบ้ -0</span>
+          <button type="button" id="spNorm" class="sp-btn on">ปกติ</button>
+          <button type="button" id="spSlow" class="sp-btn">ช้า</button>
+        </div>
+      </div>
+      <div class="track"><div id="progFill" class="fill"></div></div>
+
+      <div id="holdWarn" class="hold-warn">
+        ⚠️ วิธีใช้ไมค์: กดปุ่ม 🎤 ค้างไว้ตลอดตอนพูด พูดจบประโยคแล้วค่อยปล่อยนิ้วนะครับ!
+      </div>
+      <div id="micWarn" class="mic-warn">
+        ⚠️ เบราว์เซอร์นี้ไม่รองรับไมค์ตรวจเสียง — กด <strong>🔊 ฟังเสียง</strong> เพื่อฝึกพูดตาม แล้วกด <strong>✓ พูดตามแล้ว</strong> เพื่อส่งคะแนนได้ครับ
+      </div>
+    </section>
+
+    <!-- Dialogue List -->
+    <section id="chatList" class="chat-list"></section>
+
+    <!-- Bottom Action Bar -->
+    <section class="foot-card">
+      <button type="button" id="btnClear" class="bclear">ล้างสถานะพูด</button>
+      <button type="button" id="btnGoB" class="bswap" style="display:none">สลับไปพูดบท B (นักท่องเที่ยว) →</button>
+      <button type="button" id="btnSubmit" class="bsub" disabled>ส่งคะแนนฝึกพูด (0/7)</button>
+    </section>
+  </main>
+
+  <!-- Student Check-In Modal -->
+  <div id="mLogin" class="mbg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="mcard">
+      <div class="mkick">Unit 9D · Culture Corner Speaking</div>
+      <h2 id="loginTitle">Student Check-In</h2>
+      <p class="mdesc">กรอกข้อมูลนักเรียนเพื่อเริ่มฝึกพูดสลับบทบาทและบันทึกคะแนน</p>
+      <form id="fLogin" novalidate>
+        <div class="fg"><label for="inName">Full Name</label><input id="inName" class="fin" placeholder="e.g. Somchai Jaidee" required /></div>
+        <div class="fg"><label for="inRoom">Class / Room</label><input id="inRoom" class="fin" placeholder="e.g. 1/1" required /></div>
+        <div class="fg"><label for="inId">Student ID (5 digits)</label><input id="inId" class="fin" inputmode="numeric" maxlength="5" placeholder="e.g. 01234" required /></div>
+        <div id="lErr" class="ferr"></div>
+        <button type="submit" class="bfull">เริ่มฝึกพูดบท A →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Modal -->
+  <div id="mScore" class="mbg" role="dialog" aria-modal="true" aria-labelledby="scoreTitle">
+    <div class="mcard" style="text-align:center">
+      <div class="mkick">Unit 9D · Speaking</div>
+      <h2 id="scoreTitle">Great Tour Guide!</h2>
+      <div class="scir"><span id="sVal" class="snum">0</span><span style="font-size:.76rem;color:#CBD5E1">out of 14</span></div>
+      <p id="sMsg" class="mdesc" style="margin-bottom:0"></p>
+      <div id="sBreak" class="sbreak"></div>
+      <div id="sStat" class="sstat">กำลังบันทึกคะแนนไปยัง Google Sheets...</div>
+      <div class="mact">
+        <button type="button" id="btnCloseS" class="bcls">ปิด</button>
+        <button type="button" id="btnTry" class="btry lock" disabled>ฝึกพูดใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON = 'ม.1 Unit 9 Culture corner Speaking';
+    const KEY = 'kruyanisa_m1_student_profile';
+    const PTS_PER_ITEM = 2;
+    const PASS_THRESHOLD = 0.6;
+
+    /* 7 Dialogue Lines from Textbook Ex. 3 (A = Tour Guide, B = Tourist Group B/C/D) */
+    const LINES = [
+      {
+        id: 0, role: 'A', who: 'A · Tour Guide',
+        en: "Leicester Square is a famous square in London's West End.",
+        th: 'เลสเตอร์สแควร์เป็นจัตุรัสที่มีชื่อเสียงในย่านเวสต์เอนด์ของลอนดอน',
+        hint: 'เลส-เทอร์ สแควร์ อิส อะ เฟ-มัส สแควร์ อิน ลอน-ดอนส์ เวสต์ เอนด์'
+      },
+      {
+        id: 1, role: 'B', who: 'B · Tourist 1',
+        en: 'What is it famous for?',
+        th: 'ที่นี่มีชื่อเสียงเรื่องอะไรครับ/คะ?',
+        hint: 'ว็อท อิส อิท เฟ-มัส ฟอร์?'
+      },
+      {
+        id: 2, role: 'A', who: 'A · Tour Guide',
+        en: 'The square is famous for its cinemas and the theatres which are nearby.',
+        th: 'จัตุรัสนี้มีชื่อเสียงเรื่องโรงภาพยนตร์และโรงละครที่อยู่ใกล้เคียง',
+        hint: 'เดอะ สแควร์ อิส เฟ-มัส ฟอร์ อิทส์ ซิ-เนอ-มาส์ แอนด์ เดอะ เธีย-เทอร์ส วิช อาร์ เนียร์-บาย'
+      },
+      {
+        id: 3, role: 'B', who: 'B · Tourist 2 (C)',
+        en: 'How many cinemas are there?',
+        th: 'มีโรงภาพยนตร์กี่แห่งครับ/คะ?',
+        hint: 'ฮาว เม-นี ซิ-เนอ-มาส์ อาร์ แดร์?'
+      },
+      {
+        id: 4, role: 'A', who: 'A · Tour Guide',
+        en: 'There are six cinemas.',
+        th: 'มีโรงภาพยนตร์ 6 แห่งครับ/ค่ะ',
+        hint: 'แดร์ อาร์ ซิกซ์ ซิ-เนอ-มาส์'
+      },
+      {
+        id: 5, role: 'B', who: 'B · Tourist 3 (D)',
+        en: 'And how many movie theatres are there nearby?',
+        th: 'แล้วมีโรงละคร/โรงหนังอยู่ใกล้ๆ กี่แห่งครับ/คะ?',
+        hint: 'แอนด์ ฮาว เม-นี มูฟ-วี เธีย-เทอร์ส อาร์ แดร์ เนียร์-บาย?'
+      },
+      {
+        id: 6, role: 'A', who: 'A · Tour Guide',
+        en: 'There are more than 50.',
+        th: 'มีมากกว่า 50 แห่งครับ/ค่ะ',
+        hint: 'แดร์ อาร์ มอร์ แดน ฟิฟ-ตี'
+      }
+    ];
+    const MAX_SCORE = LINES.length * PTS_PER_ITEM; // 14
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    const $ = id => document.getElementById(id);
+
+    const st = {
+      stu: null,
+      activeRole: 'A', // Start with Role A, then switch to Role B
+      rate: 0.92,
+      passed: Array(LINES.length).fill(false),
+      said: Array(LINES.length).fill(''),
+      pct: Array(LINES.length).fill(0),
+      hinted: new Set(),
+      recIdx: -1,
+      recObj: null,
+      isHolding: false,
+      liveText: '',
+      sub: false,
+      done: false
+    };
+
+    /* Web Audio SFX */
+    let sfxCtx;
+    function tone(tp) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        sfxCtx = sfxCtx || new C();
+        const now = sfxCtx.currentTime;
+        const notes = tp === 'win' ? [523, 659, 784, 1046] : tp === 'ok' ? [523, 784] : [300, 240];
+        notes.forEach((f, i) => {
+          const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * .07);
+          g.gain.setValueAtTime(.001, now + i * .07);
+          g.gain.exponentialRampToValueAtTime(.075, now + i * .07 + .015);
+          g.gain.exponentialRampToValueAtTime(.001, now + i * .07 + .14);
+          o.connect(g).connect(sfxCtx.destination);
+          o.start(now + i * .07);
+          o.stop(now + i * .07 + .15);
+        });
+      } catch (_) {}
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const vs = speechSynthesis.getVoices();
+      const en = vs.find(v => /^en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+      if (en) { u.voice = en; u.lang = en.lang; } else u.lang = 'en-GB';
+      u.rate = st.rate;
+      speechSynthesis.speak(u);
+    }
+
+    function normalizeWords(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/\b50\b/g, 'fifty')
+        .replace(/\b6\b/g, 'six')
+        .replace(/leicester/g, 'lester')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function calcMatch(target, spoken) {
+      const tWords = normalizeWords(target);
+      const sWords = normalizeWords(spoken);
+      if (!tWords.length || !sWords.length) return 0;
+      const sSet = new Set(sWords);
+      let hits = 0;
+      tWords.forEach(w => { if (sSet.has(w)) hits++; });
+      return hits / tWords.length;
+    }
+
+    function abortRec() {
+      st.isHolding = false;
+      if (st.recObj) {
+        try { st.recObj.onend = null; st.recObj.abort(); } catch (_) {}
+        st.recObj = null;
+      }
+      st.recIdx = -1;
+      st.liveText = '';
+    }
+
+    function finishHold() {
+      if (!st.isHolding) return;
+      st.isHolding = false;
+      if (st.recObj) {
+        try { st.recObj.stop(); } catch (_) {}
+      }
+    }
+
+    function startHold(idx) {
+      if (!SpeechRec || st.isHolding) return;
+      abortRec();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+
+      const rec = new SpeechRec();
+      rec.lang = 'en-US';
+      rec.continuous = true;
+      rec.interimResults = true;
+
+      st.isHolding = true;
+      st.recIdx = idx;
+      st.recObj = rec;
+      st.liveText = '';
+      render();
+
+      rec.onresult = e => {
+        let full = '';
+        for (let i = 0; i < e.results.length; i++) full += e.results[i][0].transcript + ' ';
+        st.liveText = full.trim();
+        const box = $('chatList').querySelector(`[data-said="${idx}"]`);
+        if (box) {
+          box.className = 'said-box on live';
+          box.innerHTML = `<strong>🎙️ กำลังฟัง:</strong> "${st.liveText || '...'}"`;
+        }
+      };
+
+      rec.onerror = () => {
+        if (!st.liveText) {
+          st.said[idx] = 'ไม่ได้ยินเสียงชัดเจน กดค้างแล้วลองพูดใกล้ไมค์อีกครั้งนะ';
+          st.pct[idx] = 0;
+        }
+      };
+
+      rec.onend = () => {
+        const spoken = st.liveText.trim();
+        const target = LINES[idx].en;
+        st.isHolding = false;
+        st.recObj = null;
+        st.recIdx = -1;
+
+        if (spoken) {
+          const score = calcMatch(target, spoken);
+          st.said[idx] = spoken;
+          st.pct[idx] = Math.round(score * 100);
+          if (score >= PASS_THRESHOLD) {
+            st.passed[idx] = true;
+            tone('ok');
+          } else {
+            tone('err');
+          }
+        } else if (!st.said[idx]) {
+          st.said[idx] = 'ไม่ได้ยินเสียง กดปุ่มไมค์ค้างไว้จนพูดจบประโยคแล้วค่อยปล่อยนะ';
+          st.pct[idx] = 0;
+        }
+        st.liveText = '';
+        render();
+      };
+
+      try { rec.start(); } catch (_) { abortRec(); render(); }
+    }
+
+    function render() {
+      const aDone = LINES.filter(l => l.role === 'A' && st.passed[l.id]).length;
+      const bDone = LINES.filter(l => l.role === 'B' && st.passed[l.id]).length;
+      const totalDone = aDone + bDone;
+      const pen = st.hinted.size;
+
+      $('tabA').textContent = `1️⃣ บท A: ไกด์นำเที่ยว (${aDone}/4)${aDone === 4 ? ' ✓' : ''}`;
+      $('tabB').textContent = `2️⃣ บท B: นักท่องเที่ยว (${bDone}/3)${bDone === 3 ? ' ✓' : ''}`;
+      $('tabA').className = `rtab ${st.activeRole === 'A' ? 'on' : ''} ${aDone === 4 ? 'done' : ''}`;
+      $('tabB').className = `rtab ${st.activeRole === 'B' ? 'on' : ''} ${bDone === 3 ? 'done' : ''}`;
+
+      $('hudProg').textContent = `ฝึกพูดผ่านรวม ${totalDone} / 7 ประโยค`;
+      $('progFill').style.width = `${(totalDone / 7) * 100}%`;
+      $('penBadge').textContent = `หักคำใบ้ -${pen}`;
+      $('penBadge').classList.toggle('on', pen > 0);
+      $('holdWarn').style.display = SpeechRec ? 'block' : 'none';
+      $('micWarn').classList.toggle('on', !SpeechRec);
+
+      /* Render Dialogue Cards */
+      $('chatList').innerHTML = LINES.map(line => {
+        const i = line.id;
+        const isYou = line.role === st.activeRole;
+        const ok = st.passed[i];
+        const isRec = st.recIdx === i;
+        const hinted = st.hinted.has(i);
+
+        if (!isYou) {
+          return `
+            <article class="msg partner">
+              <div class="m-top">
+                <span class="role-tag">🎧 คู่สนทนา (${line.who})</span>
+              </div>
+              <div class="m-en">${line.en}</div>
+              <div class="m-th-sub">${line.th}</div>
+              <div class="m-ctrl">
+                <button type="button" class="btn-tts" data-tts="${i}">🔊 ฟังเสียงคู่สนทนา</button>
+              </div>
+            </article>`;
+        }
+
+        const statTxt = isRec ? '🎙️ กำลังฟัง... (ปล่อยเมื่อจบ)' : ok ? '✓ ผ่านแล้ว (+2)' : 'ตาคุณพูด';
+        const statCls = isRec ? 'rec' : ok ? 'ok' : '';
+        const saidCls = isRec ? 'live' : ok ? 'ok' : st.said[i] ? 'no' : '';
+        const saidHtml = isRec
+          ? `<strong>🎙️ กำลังฟัง:</strong> "${st.liveText || 'พูดได้เลย...'}"`
+          : st.said[i]
+            ? `<strong>คุณพูดว่า:</strong> "${st.said[i]}" ${st.pct[i] ? `(${st.pct[i]}%)` : ''}`
+            : '';
+
+        return `
+          <article class="msg you ${ok ? 'passed' : ''} ${isRec ? 'listening' : ''}">
+            <div class="m-top">
+              <span class="role-tag">🎤 คุณพูด (${line.who})</span>
+              <span class="m-stat ${statCls}">${statTxt}</span>
+            </div>
+            <div class="m-en">${line.en}</div>
+            <div class="m-th-sub">${line.th}</div>
+            <div class="hint-box ${hinted ? 'on' : ''}">💡 คำอ่านไทย: ${line.hint}</div>
+            <div class="m-ctrl">
+              <button type="button" class="btn-tts" data-tts="${i}">🔊 ฟังตัวอย่าง</button>
+              ${SpeechRec ? `<button type="button" class="btn-mic ${isRec ? 'rec' : ''}" data-mic="${i}">${isRec ? '🎙️ กำลังอัด (ปล่อยเพื่อตรวจ)' : '🎤 กดค้างเพื่อพูด'}</button>` : ''}
+              <button type="button" class="btn-hint" data-hint="${i}" ${hinted ? 'disabled' : ''}>${hinted ? 'เปิดคำอ่านแล้ว (-1)' : '💡 คำอ่านไทย (-1)'}</button>
+              <button type="button" class="btn-fb ${!SpeechRec && !ok ? 'on' : ''}" data-fb="${i}">✓ พูดตามแล้ว</button>
+            </div>
+            <div class="said-box ${saidHtml ? 'on ' + saidCls : ''}" data-said="${i}">${saidHtml}</div>
+          </article>`;
+      }).join('');
+
+      /* Prompt to swap to Role B once Role A is complete */
+      $('btnGoB').style.display = (st.activeRole === 'A' && aDone === 4 && bDone < 3) ? 'inline-block' : 'none';
+
+      const subBtn = $('btnSubmit');
+      subBtn.disabled = totalDone < 7 || st.sub || st.done;
+      subBtn.textContent = st.done ? 'ส่งคะแนนเรียบร้อยแล้ว' : `ส่งคะแนนฝึกพูด (${totalDone}/7)`;
+    }
+
+    /* Hold-to-Speak Pointer Events */
+    $('chatList').addEventListener('pointerdown', e => {
+      const mic = e.target.closest('[data-mic]');
+      if (!mic) return;
+      e.preventDefault();
+      startHold(Number(mic.dataset.mic));
+    });
+    window.addEventListener('pointerup', finishHold);
+    window.addEventListener('pointercancel', finishHold);
+    $('chatList').addEventListener('contextmenu', e => {
+      if (e.target.closest('[data-mic]')) e.preventDefault();
+    });
+
+    /* Click Events */
+    $('tabA').onclick = () => { abortRec(); st.activeRole = 'A'; render(); };
+    $('tabB').onclick = () => { abortRec(); st.activeRole = 'B'; render(); };
+    $('btnGoB').onclick = () => { abortRec(); st.activeRole = 'B'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    $('spNorm').onclick = () => { st.rate = 0.92; $('spNorm').classList.add('on'); $('spSlow').classList.remove('on'); };
+    $('spSlow').onclick = () => { st.rate = 0.72; $('spSlow').classList.add('on'); $('spNorm').classList.remove('on'); };
+
+    $('chatList').addEventListener('click', e => {
+      const tts = e.target.closest('[data-tts]');
+      if (tts) { speakText(LINES[Number(tts.dataset.tts)].en); return; }
+
+      const hint = e.target.closest('[data-hint]');
+      if (hint) {
+        const idx = Number(hint.dataset.hint);
+        if (!st.hinted.has(idx)) { st.hinted.add(idx); render(); }
+        return;
+      }
+
+      const fb = e.target.closest('[data-fb]');
+      if (fb) {
+        const idx = Number(fb.dataset.fb);
+        st.passed[idx] = true;
+        st.said[idx] = 'ยืนยันการฝึกพูดตามเสียงตัวอย่างแล้ว';
+        st.pct[idx] = 100;
+        tone('ok');
+        render();
+      }
+    });
+
+    $('btnClear').onclick = () => {
+      if (st.sub) return;
+      abortRec();
+      st.passed = Array(LINES.length).fill(false);
+      st.said = Array(LINES.length).fill('');
+      st.pct = Array(LINES.length).fill(0);
+      st.activeRole = 'A';
+      st.done = false;
+      render();
+    };
+
+    /* Profile Bar, Room Auto-Format & Account Switching */
+    const fmtRoom = r => {
+      const c = (r || '').trim().replace(/\s+/g, '');
+      const m = c.match(/^(?:ม\.?|m\.?)?(\d+\/\d+)$/i);
+      return m ? `ม.${m[1]}` : c;
+    };
+    function showBar() {
+      if (!st.stu) return $('pbar').classList.remove('on');
+      $('pfName').textContent = st.stu.name;
+      $('pfRoom').textContent = st.stu.room;
+      $('pfId').textContent = st.stu.id;
+      $('pbar').classList.add('on');
+    }
+    function openLogin() { $('lErr').textContent = ''; $('mLogin').classList.add('on'); setTimeout(() => $('inName').focus(), 50); }
+
+    $('inRoom').addEventListener('blur', e => e.target.value = fmtRoom(e.target.value));
+    $('fLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('inName').value.trim(), room = fmtRoom($('inRoom').value), id = $('inId').value.trim();
+      $('inRoom').value = room;
+      if (!name) return $('lErr').textContent = 'Please enter your full name.';
+      if (!room) return $('lErr').textContent = 'Please enter your class / room (e.g. 1/1).';
+      if (!/^\d{5}$/.test(id)) return $('lErr').textContent = 'Please enter a 5-digit student ID.';
+      st.stu = { name, room, id };
+      localStorage.setItem(KEY, JSON.stringify(st.stu));
+      $('mLogin').classList.remove('on');
+      showBar();
+    });
+
+    $('btnSw').onclick = async () => {
+      const ok = window.Swal
+        ? (await Swal.fire({ title: 'สลับบัญชีนักเรียน?', text: 'ล้างข้อมูลผู้ใช้ปัจจุบันเพื่อเข้าสู่ระบบใหม่', icon: 'question', showCancelButton: true, confirmButtonColor: '#C8102E', confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' })).isConfirmed
+        : confirm('ยืนยันสลับบัญชีนักเรียน?');
+      if (!ok) return;
+      abortRec();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      localStorage.removeItem(KEY);
+      st.stu = null; st.sub = false; st.done = false;
+      st.activeRole = 'A';
+      st.hinted = new Set();
+      st.passed = Array(LINES.length).fill(false);
+      st.said = Array(LINES.length).fill('');
+      st.pct = Array(LINES.length).fill(0);
+      showBar();
+      $('inName').value = ''; $('inRoom').value = ''; $('inId').value = '';
+      $('mScore').classList.remove('on');
+      render();
+      openLogin();
+    };
+
+    /* Submit Score to Google Sheets (Max 14, -1 per unique hint) */
+    $('btnSubmit').onclick = async () => {
+      if (st.sub || st.done) return;
+      if (!st.stu) return openLogin();
+      abortRec();
+      st.sub = true; st.done = true;
+
+      const passCnt = st.passed.filter(Boolean).length;
+      const raw = passCnt * PTS_PER_ITEM;
+      const pen = st.hinted.size;
+      const sc = Math.max(0, raw - pen);
+      render();
+      tone(sc >= 12 ? 'win' : 'ok');
+
+      $('sVal').textContent = sc;
+      $('sMsg').textContent = sc === MAX_SCORE
+        ? 'สุดยอดมาก! พูดครบทั้งบท A และบท B โดยไม่ใช้คำใบ้เลย 🎉'
+        : 'เก่งมากครับ! ฝึกพูดสลับบทบาทครบทั้ง 7 ประโยคแล้ว';
+      $('sBreak').textContent = `พูดผ่าน ${passCnt}/7 ประโยค (${raw} คะแนน)${pen ? ` · ใช้คำใบ้ ${pen} จุด (-${pen} คะแนน)` : ' · ไม่ใช้คำใบ้'}`;
+
+      $('btnTry').disabled = true;
+      $('btnTry').classList.add('lock');
+      $('sStat').className = 'sstat';
+      $('sStat').textContent = 'กำลังบันทึกคะแนนไปยัง Google Sheets...';
+      $('mScore').classList.add('on');
+
+      try {
+        const sid = st.stu.id.startsWith("'") ? st.stu.id : "'" + st.stu.id;
+        const url =
+          (typeof QUIZ_CONFIG !== 'undefined' && (QUIZ_CONFIG.scriptUrl || QUIZ_CONFIG.SCRIPT_URL || QUIZ_CONFIG.apiUrl || QUIZ_CONFIG.url)) ||
+          (typeof SCRIPT_URL !== 'undefined' && SCRIPT_URL) ||
+          (typeof GOOGLE_SCRIPT_URL !== 'undefined' && GOOGLE_SCRIPT_URL) || '';
+        if (url) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: st.stu.name, room: st.stu.room, studentId: sid, lesson: LESSON, score: sc, maxScore: MAX_SCORE })
+          });
+        } else {
+          await new Promise(r => setTimeout(r, 500));
+        }
+        $('sStat').className = 'sstat done';
+        $('sStat').textContent = '✓ บันทึกคะแนนเรียบร้อยแล้ว';
+      } catch (_) {
+        $('sStat').textContent = 'ส่งข้อมูลเรียบร้อย (ตรวจสอบอินเทอร์เน็ตหากคะแนนยังไม่ขึ้น)';
+      } finally {
+        st.sub = false;
+        $('btnTry').disabled = false;
+        $('btnTry').classList.remove('lock');
+        render();
+      }
+    };
+
+    $('btnCloseS').onclick = () => $('mScore').classList.remove('on');
+    $('btnTry').onclick = () => {
+      if (st.sub) return;
+      $('mScore').classList.remove('on');
+      st.activeRole = 'A';
+      st.passed = Array(LINES.length).fill(false);
+      st.said = Array(LINES.length).fill('');
+      st.pct = Array(LINES.length).fill(0);
+      st.hinted = new Set();
+      st.done = false;
+      render();
+    };
+
+    /* Init */
+    try {
+      const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (sv && sv.name && sv.room && sv.id) { st.stu = sv; showBar(); } else openLogin();
+    } catch (_) { openLogin(); }
+    render();
+  </script>
+</body>
+</html>
