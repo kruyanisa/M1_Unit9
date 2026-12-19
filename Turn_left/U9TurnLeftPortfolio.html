@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>City Navigator — Speaking Adventure | M.1 Unit 9</title>
+<title>City Navigator — Speaking Adventure V2.1 | M.1 Unit 9</title>
 <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
 <style>
 :root{--navy:#132e3c;--ink:#183445;--muted:#566d78;--blue:#147b91;--mint:#b9efd3;--cream:#f8f4e9;--gold:#ffd17a;--red:#b74242;--line:#dce5df;--paper:#fffdf7}
@@ -49,7 +49,7 @@
 <div class="feedback" id="feedback" aria-live="polite">Look at the map and start when you are ready.</div>
 <button class="primary" id="nextBtn" hidden>Continue</button>
 <button class="secondary" id="practiceBtn" hidden>Continue in practice mode</button>
-<p class="note" id="voiceNote">Microphone permission is required. Your browser may send speech to its speech recognition service. This activity does not save voice recordings or transcripts.</p>
+<p class="note" id="voiceNote">Microphone permission is required. Your browser may send speech to its speech recognition service. This activity does not save voice recordings or transcripts. It checks understood words and directions, not pronunciation accuracy.</p>
 </section>
 </div>
 <div class="bottom"><span>Speaking practice · 2 routes · 4 turns</span><span>British English · No time limit</span></div>
@@ -68,9 +68,9 @@ const ROUTES=[
  {from:'Bookshop',to:'Café',target:/\b(?:cafe|coffee shop)\b/,points:[[437,856],[612,856],[612,405],[987,405],[987,357]],question:"Excuse me, how do I get to the café?",answer:"Go up Bath Street. Turn right onto Eldon Road. Cross Alma Street. The café is on the corner, on your left.",checks:[
  [/\b(?:go|walk|follow)\b.*?\bbath(?: street)?\b/,'Start with Bath Street.'],[/\b(?:turn|take a)\s+(?:the\s+)?right\b/,'Which way do you turn onto Eldon Road?'],[/\beldon(?: road)?\b/,'Name Eldon Road.'],[/\b(?:cross|go past|pass)\b.*?\balma(?: street)?\b/,'Mention crossing Alma Street.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?left\b|\bon (?:your|the) right\b/},
  {from:'Music shop',to:"Chemist’s",target:/\b(?:chemist(?:s)?|pharmacy)\b/,points:[[780,842],[780,865],[1421,865],[1421,832]],question:"Could you tell me how to get to the chemist's?",answer:"Walk past the clothes shop and the toy shop. The chemist's is next to the toy shop, on your left.",checks:[
- [/\b(?:go|walk|continue|head)\b.*?\b(?:past|by)\b.*?\bclothes shop\b/,'Mention walking past the clothes shop.'],[/\btoy shop\b/,'Mention the toy shop next.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?(?:left|right)\b|\bon (?:your|the) right\b/},
+ [/\b(?:go|walk|continue|head)\b.*?\b(?:past|by)\b.*?\bclothes shop\b|\bpass\b.*?\bclothes shop\b/,'Mention walking past the clothes shop.'],[/\btoy shop\b/,'Mention the toy shop next.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?(?:left|right)\b|\bon (?:your|the) right\b/},
  {from:'Toy shop',to:'Park',target:/\bpark\b/,points:[[1185,839],[1185,865],[188,865],[188,829]],question:"Excuse me, where's the park?",answer:"Walk past the clothes shop and the music shop. Cross Bath Street. Go past the bookshop. The park is on your right.",checks:[
- [/\b(?:walk|go|continue|head)\b.*?\b(?:past|by)\b.*?\b(?:clothes shop|music shop)\b/,'Name a shop you pass first.'],[/\b(?:cross|go past|pass)\b.*?\bbath(?: street)?\b/,'Mention crossing Bath Street.'],[/\b(?:past|by|next to|beside|after)\b.*?\bbook\s*shop\b/,'Use the bookshop as a landmark.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?(?:left|right)\b|\bon (?:your|the) left\b/},
+ [/\b(?:walk|go|continue|head)\b.*?\b(?:past|by)\b.*?\b(?:clothes shop|music shop)\b|\bpass\b.*?\b(?:clothes shop|music shop)\b/,'Name a shop you pass first.'],[/\b(?:cross|go past|pass)\b.*?\bbath(?: street)?\b/,'Mention crossing Bath Street.'],[/\b(?:past|by|next to|beside|after)\b.*?\bbook\s*shop\b/,'Use the bookshop as a landmark.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?(?:left|right)\b|\bon (?:your|the) left\b/},
  {from:"Chemist’s",to:'Supermarket',target:/\bsuper\s*market\b/,points:[[1421,842],[1577,865],[1577,405],[510,405],[510,357]],question:"Excuse me, how do I get to the supermarket?",answer:"Go up Berry Street. Turn left onto Eldon Road. Cross Alma Street. The supermarket is on your right.",checks:[
  [/\b(?:go|walk|follow)\b.*?\bberry(?: street)?\b/,'Start with Berry Street.'],[/\b(?:turn|take a)\s+(?:the\s+)?left\b/,'Which way do you turn onto Eldon Road?'],[/\beldon(?: road)?\b/,'Name Eldon Road.'],[/\b(?:cross|go past|pass)\b.*?\balma(?: street)?\b/,'Mention crossing Alma Street.']],forbidden:/\b(?:turn|take a)\s+(?:the\s+)?right\b|\bon (?:your|the) left\b/},
  {from:'Bakery',to:'Cinema',target:/\b(?:cinema|movie theatre|movie theater)\b/,points:[[190,358],[190,405],[1245,405],[1245,356]],question:"Excuse me, where's the cinema?",answer:"Go straight along Eldon Road. Cross Alma Street. It's between the café and the newsagent's.",checks:[
@@ -80,20 +80,101 @@ const ASK_CUE="It's your turn. Ask me for directions.";
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 const st={student:null,routes:[],turn:0,points:[],hinted:false,started:false,passed:false,practice:false,hadPractice:false,submitting:false,submitted:false,done:false,speaking:false,session:null,gen:0,lastSpeech:'',animation:0};
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+// V2.1: narrow, contextual speech aliases for names on the town map.
+// These are transcript interpretations, not pronunciation scores.
+// Direction words are NEVER changed to their opposite, and no unrestricted
+// fuzzy matching is used; unknown names still need another attempt.
+const MAP_TERMS=[
+ {key:'newsagents',label:"newsagent's",alias:/\b(?:new sergeants?|news sergeants?|new surgeons?|news surgeons?|new agents?|news agents?)\b/g},
+ {key:'eldon road',label:'Eldon Road',alias:/\b(?:airline|eldon|elden|el don|elder)\s+(?:road|rd)\b/g},
+ {key:'alma street',label:'Alma Street',alias:/\b(?:elm|alma|al ma)\s+(?:street|st)\b/g},
+ {key:'bath street',label:'Bath Street',alias:/\bbath\s+st\b/g},
+ {key:'berry street',label:'Berry Street',alias:/\b(?:bury|barry|berry)\s+(?:street|st)\b/g},
+ {key:'cafe',label:'café',alias:/\b(?:coffee shop|caffey|cafay|coffee)\b/g},
+ {key:'chemist',label:"chemist's",alias:/\b(?:chemists shop|chemist shop)\b/g},
+ {key:'bookshop',label:'bookshop',alias:/\bbook store\b/g},
+ {key:'clothes shop',label:'clothes shop',alias:/\b(?:clothing|cloths|close) shop\b/g}
+];
+const PLACE_PATTERNS=[
+ ['newsagents',/\bnews\s*agents?\b/g],
+ ['cafe',/\b(?:cafe|coffee shop)\b/g],
+ ['cinema',/\b(?:cinema|movie theatre|movie theater)\b/g],
+ ['chemist',/\b(?:chemists?|pharmacy)\b/g],
+ ['park',/\bpark\b/g],
+ ['supermarket',/\bsuper\s*market\b/g],
+ ['bakery',/\bbakery\b/g],['bookshop',/\bbook\s*shop\b/g],
+ ['toy shop',/\btoy shop\b/g],['music shop',/\bmusic shop\b/g],
+ ['clothes shop',/\bclothes shop\b/g],['florist',/\bflorists?\b/g],
+ ['art gallery',/\b(?:art )?gallery\b/g],['fast food restaurant',/\bfast food restaurant\b/g],
+ ['museum',/\bmuseum\b/g],['library',/\blibrary\b/g],
+ ['hospital',/\bhospital\b/g],['hotel',/\bhotel\b/g],
+ ['station',/\bstation\b/g],['restaurant',/\brestaurant\b/g]
+];
+function interpretMapTerms(text,rt,role){
+ let s=norm(text),changes=[];
+ // Only names actually used by the active route (or its destination for asking).
+ const context=norm(role==='ask'?rt.to:rt.answer);
+ for(const term of MAP_TERMS){
+  if(!context.includes(term.key))continue;
+  s=s.replace(term.alias,matched=>{
+   if(matched!==term.key)changes.push({heard:matched,understood:term.label});
+   return term.key;
+  });
+ }
+ return {s,changes};
+}
+function normalizeDirections(s){
+ // Same-meaning expressions only. Preserve the student's left/right choice.
+ return s
+ .replace(/\b(?:turn|take|make|bear) (?:the |a |to |to the |to your |your |a turn to the |the first |a first )?(left|right)(?: hand)?(?: turn)?\b/g,'turn $1')
+ .replace(/\b(?:go|head|walk) (?:to )?(?:the |your )?(left|right)\b/g,'turn $1')
+ .replace(/\b(?:on|to|at) (?:the |your )?(left|right)(?: hand)?(?: side)?\b/g,'on your $1')
+ .replace(/\b(?:go|walk|head|continue) (?:straight )?(?:across|over)\b/g,'cross')
+ .replace(/\bcross over\b/g,'cross')
+ .replace(/\b(?:keep going|carry on|continue|head|proceed)\b/g,'go')
+ .replace(/\b(?:right next to|just beside|adjacent to)\b/g,'next to')
+ .replace(/\b(?:in between|in the middle of)\b/g,'between')
+ .replace(/\b(?:youll|you will) pass\b/g,'pass')
+ .replace(/\b(?:pass|go past) by\b/g,'go past')
+ .replace(/\bpass the\b/g,'go past the');
+}
+function firstNamedPlace(s){
+ let first=null;
+ for(const [name,re] of PLACE_PATTERNS){const hit=new RegExp(re.source).exec(s);if(hit&&(!first||hit.index<first.index))first={name,index:hit.index};}
+ return first;
+}
+function targetName(rt){const first=firstNamedPlace(norm(rt.to));return first?first.name:norm(rt.to)}
 function checkAsk(text,rt){
- const s=norm(text);
- if(/\b(?:dont|do not|not|never)\b/.test(s))return {ok:false,msg:'Try asking a positive question about the destination.'};
- if(!rt.target.test(s))return {ok:false,msg:'Ask about the destination shown on the map.'};
- const question=/\b(?:where(?:s| is| are| can| do)|how (?:do|can|could|would) (?:i|we)|(?:could|can|would) you (?:tell|show|help)|(?:which|what) (?:way|road)|(?:directions|way) to|is there)\b/;
- if(!question.test(s))return {ok:false,msg:'Ask a complete question. Try “Where is …?” or “How do I get to …?”'};
- return {ok:true};
+ const {s,changes}=interpretMapTerms(text,rt,'ask');
+ if(/\b(?:dont|do not|not|never|shouldnt|cant)\b/.test(s))return {ok:false,msg:'Try asking a positive question about the destination.'};
+ const question=/\b(?:where(?:s| is| are| can| do)|how (?:do|can|could|would) (?:i|we)|(?:could|can|would) you (?:tell|show|help|give)|(?:which|what) (?:way|road)|(?:directions|way) to|is there|how to get to)\b/;
+ const hit=question.exec(s);
+ if(!hit)return {ok:false,msg:'Ask a complete question. Try “Where is …?” or “How do I get to …?”'};
+ const asked=s.slice(hit.index+hit[0].length);
+ const first=firstNamedPlace(asked);
+ if(!rt.target.test(asked)||!first||first.name!==targetName(rt))return {ok:false,msg:'Ask about the destination shown on the map.'};
+ return {ok:true,changes};
 }
 function checkGive(text,rt){
- const s=norm(text);
- if(/\b(?:dont|do not|not|never)\b/.test(s)||rt.forbidden.test(s))return {ok:false,msg:'Check the direction on the map and try again.'};
+ const {s:interpreted,changes}=interpretMapTerms(text,rt,'give');
+ const s=normalizeDirections(interpreted);
+ if(/\b(?:dont|do not|not|never|shouldnt|wrong way|turn around|u turn|go back|go backwards|opposite direction)\b/.test(s)||rt.forbidden.test(s))return {ok:false,msg:'Check the direction on the map and try again.'};
+ // A new instruction to turn at all is incorrect on the straight routes.
+ // On routes with a single turn, reject repeated turns (which change the route).
+ const turns=s.match(/\bturn (?:left|right)\b/g)||[];
+ const expected=norm(rt.answer).match(/\bturn (?:left|right)\b/g)||[];
+ if(turns.length>expected.length)return {ok:false,msg:'Check how many turns you need on this route.'};
  let rest=s;
- for(const [re,msg] of rt.checks){const hit=re.exec(rest);if(!hit)return {ok:false,msg};rest=rest.slice(hit.index+hit[0].length)}
- return {ok:true};
+ for(const [re,msg] of rt.checks){
+  const hit=re.exec(rest);
+  if(!hit)return {ok:false,msg:"I couldn't confirm that part of the route. "+msg};
+  rest=rest.slice(hit.index+hit[0].length);
+ }
+ // Reject an explicit final destination that conflicts with the requested place,
+ // while allowing intermediate landmark references earlier in the directions.
+ const claimed=Array.from(s.matchAll(/\b(?:you(?:ll| will) (?:arrive at|reach|end up at)|your destination is|you have reached) (?:the )?(.+)/g));
+ for(const claim of claimed){const place=firstNamedPlace(claim[1]);if(place&&place.name!==targetName(rt))return {ok:false,msg:'Your final destination is different from the goal on the map.'};}
+ return {ok:true,changes};
 }
 function sampleRoutes(){const a=ROUTES.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)}
 const current=()=>st.routes[Math.floor(st.turn/2)];
@@ -155,9 +236,11 @@ function reset(){
  stopSession();cancelVoice();st.routes=sampleRoutes();st.turn=0;st.points=[];st.started=false;st.hadPractice=false;st.submitting=false;st.submitted=false;st.done=false;renderTurn()
 }
 function showHint(){if(st.hinted||st.passed)return;st.hinted=true;$('hint').textContent=(giving()?current().answer:current().question)+'  (−1 point if this turn is passed.)';$('hint').hidden=false;controls()}
-function passTurn(){
+function passTurn(result={changes:[]}){
  st.passed=true;st.points[st.turn]=st.practice?0:2-(st.hinted?1:0);if(st.practice)st.hadPractice=true;
- let r=current();setFeedback(st.practice?'Practice complete — no speaking points awarded.':'Nice work! '+st.points[st.turn]+' point'+(st.points[st.turn]===1?'':'s')+' earned.','ok');
+ let r=current();const accepted=st.practice?'Practice complete — no speaking points awarded.':'Nice work! '+st.points[st.turn]+' point'+(st.points[st.turn]===1?'':'s')+' earned.';
+ const interpretations=(result.changes||[]).map(c=>'“'+c.heard+'” → '+c.understood);
+ setFeedback(accepted+(interpretations.length?' Map terms interpreted: '+[...new Set(interpretations)].join('; ')+'.':''),'ok');
  let response=giving()?'Thank you! That was very helpful.':r.answer;setCue(response);$('routeGuide').textContent='Route confirmed';animateRoute();progress();controls();say(response);
 }
 // Press-to-talk: recognise continuously, retain final and interim results across
@@ -169,7 +252,7 @@ function finishSession(s){
  if(failed){st.allowPractice=true;setFeedback(failed,'warn');controls();return}
  if(!spoken){setFeedback('No words received. Hold the microphone, speak clearly, and release when finished.','warn');controls();return}
  let result=giving()?checkGive(spoken,current()):checkAsk(spoken,current());
- if(result.ok)passTurn();else{setFeedback(result.msg+' Try again — no points deducted.','bad');controls()}
+ if(result.ok)passTurn(result);else{setFeedback(result.msg+' Try again — no points deducted.','bad');controls()}
 }
 function beginCycle(s){
  if(st.session!==s||!s.held)return;let r;
