@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +28,6 @@
       --slate-200: #e2e8f0;
       --white: #ffffff;
       --radius-lg: 22px;
-      --radius-md: 14px;
       --shadow-card: 0 10px 28px rgba(2, 132, 199, 0.12);
     }
 
@@ -160,7 +159,7 @@
       margin-bottom: 12px;
     }
 
-    /* 16:9 Stage */
+    /* 16:9 Stage with Flicker-Free Dual Image Layers */
     .stage-wrapper {
       position: relative;
       width: 100%;
@@ -173,11 +172,16 @@
       user-select: none;
     }
     .stage-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-      transition: opacity 0.22s ease, transform 0.28s ease;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }
+    .stage-img.is-visible { opacity: 1; }
     .stage-img.mode-cover { object-fit: cover; padding: 0; }
     .stage-img.mode-contain {
       object-fit: contain;
@@ -299,9 +303,7 @@
       text-underline-offset: 3px;
       cursor: pointer;
     }
-    .sub-word.vocab-hit:hover {
-      background: rgba(56, 189, 248, 0.25);
-    }
+    .sub-word.vocab-hit:hover { background: rgba(56, 189, 248, 0.25); }
     .sub-word.active {
       background: #fde047;
       color: #0f172a;
@@ -365,23 +367,11 @@
       cursor: not-allowed;
       filter: grayscale(0.4);
     }
-    .btn-sky {
-      background: var(--sky-500);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--sky-700);
-    }
+    .btn-sky { background: var(--sky-500); color: #fff; box-shadow: 0 4px 0 var(--sky-700); }
     .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 var(--sky-700); }
-    .btn-mint {
-      background: var(--mint-500);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--mint-600);
-    }
+    .btn-mint { background: var(--mint-500); color: #fff; box-shadow: 0 4px 0 var(--mint-600); }
     .btn-mint:active:not(:disabled) { box-shadow: 0 1px 0 var(--mint-600); }
-    .btn-amber {
-      background: var(--amber-400);
-      color: #1e293b;
-      box-shadow: 0 4px 0 var(--amber-600);
-    }
+    .btn-amber { background: var(--amber-400); color: #1e293b; box-shadow: 0 4px 0 var(--amber-600); }
     .btn-amber:active:not(:disabled) { box-shadow: 0 1px 0 var(--amber-600); }
     .btn-soft {
       background: var(--sky-50);
@@ -439,7 +429,7 @@
       border-color: var(--sky-700);
     }
 
-    /* Collapsible Reading Passage (Textbook Colors & Shapes!) */
+    /* Collapsible Reading Passage (Textbook Colors & Shapes) */
     .passage-toggle-wrap {
       margin-top: 14px;
       border-top: 2px dashed var(--sky-100);
@@ -582,10 +572,7 @@
       line-height: 1.35;
       margin-right: 3px;
     }
-    .text-red-outro {
-      color: #dc2626;
-      font-weight: 700;
-    }
+    .text-red-outro { color: #dc2626; font-weight: 700; }
 
     /* Vocabulary Popover (Fullscreen-Safe Fixed Positioning) */
     #vocab-popover {
@@ -741,7 +728,7 @@
     }
     .opt-btn {
       font-family: 'Prompt', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 500;
       text-align: left;
       background: #ffffff;
@@ -776,12 +763,7 @@
     }
 
     /* Mini Sign Swatches inside Options */
-    .swatch {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
-      display: inline-block;
-    }
+    .swatch { width: 18px; height: 18px; flex: 0 0 18px; display: inline-block; }
     .sw-red-circle { border-radius: 50%; background: #fff; border: 4px solid #ef1a1a; }
     .sw-red-tri { background: #ef1a1a; clip-path: polygon(50% 5%, 0% 95%, 100% 95%); }
     .sw-blue-circle { border-radius: 50%; background: #0b46f5; }
@@ -834,34 +816,42 @@
       width: min(430px, 100%);
       background: #fff;
       border-radius: 22px;
-      padding: 24px 22px;
+      padding: 26px 24px;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
-      text-align: center;
+      text-align: left;
       animation: popIn 0.18s ease;
+    }
+    .modal-card.centered { text-align: center; }
+    .modal-kicker {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--mint-600);
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
     .modal-title {
       font-family: 'Prompt', sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--sky-700);
+      color: var(--slate-800);
       margin-bottom: 6px;
     }
     .modal-desc {
-      font-size: 0.92rem;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
       color: var(--slate-600);
       margin-bottom: 16px;
     }
-    .form-group {
-      text-align: left;
-      margin-bottom: 12px;
-    }
+    .form-group { margin-bottom: 12px; }
     .form-group label {
       display: block;
       font-family: 'Prompt', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--slate-800);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .form-input {
       width: 100%;
@@ -918,7 +908,7 @@
       <span class="profile-pill" id="disp-room">-</span>
       <span class="profile-pill" id="disp-id">-</span>
     </div>
-    <button type="button" id="btn-switch-account" class="btn-switch">🔄 สลับบัญชี</button>
+    <button type="button" id="btn-switch-account" class="btn-switch">🔄 Switch Account</button>
   </div>
 
   <div class="container">
@@ -926,7 +916,7 @@
     <header class="hero-header">
       <div class="unit-badge">Unit 9f • Curricular Cut (M.1)</div>
       <h1 class="hero-title">🚦 Road Signs &amp; Travel Signs</h1>
-      <p class="hero-sub">ฟังเสียง เรียนรู้ความหมายป้ายจราจร แล้วทำแบบทดสอบ 6 ข้อ (12 คะแนน)</p>
+      <p class="hero-sub">Listen, learn the meanings of road signs, and complete the 6-question quiz (12 pts)</p>
     </header>
 
     <!-- Interactive Audio & Visual Stage -->
@@ -938,16 +928,18 @@
 
         <!-- Fullscreen-only Floating Control Bar -->
         <div class="fs-controls">
-          <button type="button" class="fs-btn" id="fs-prev" title="ก่อนหน้า">⏮️</button>
-          <button type="button" class="fs-btn" id="fs-play" title="เล่น / หยุด">▶️ Play</button>
-          <button type="button" class="fs-btn" id="fs-next" title="ถัดไป">⏭️</button>
-          <button type="button" class="fs-btn fs-exit" id="fs-exit" title="ออกเต็มจอ">✕ Exit (Esc)</button>
+          <button type="button" class="fs-btn" id="fs-prev" title="Previous">⏮️</button>
+          <button type="button" class="fs-btn" id="fs-play" title="Play / Pause">▶️ Play</button>
+          <button type="button" class="fs-btn" id="fs-next" title="Next">⏭️</button>
+          <button type="button" class="fs-btn fs-exit" id="fs-exit" title="Exit Fullscreen">✕ Exit (Esc)</button>
         </div>
 
-        <img id="stage-img" class="stage-img mode-cover" src="intro_drive.jpg" alt="Road Signs Stage" />
+        <!-- Dual Image Layers for Zero-Flicker Crossfade -->
+        <img id="stage-img-a" class="stage-img mode-cover is-visible" src="intro_drive.jpg" alt="Road Signs Stage" />
+        <img id="stage-img-b" class="stage-img mode-contain" src="intro_drive.jpg" alt="" aria-hidden="true" />
 
         <div id="subtitle-overlay" class="subtitle-overlay">
-          กด <strong>▶️ เริ่มฟัง (Start)</strong> เพื่อสตาร์ทรถและฟังบทอ่าน Road Signs
+          Press <strong>▶️ Start</strong> to start the engine and listen to <strong>Road Signs</strong>.
         </div>
       </div>
 
@@ -965,19 +957,19 @@
 
         <div class="btn-row">
           <div class="btn-group">
-            <button type="button" id="btn-play" class="btn-3d btn-sky">▶️ เริ่มฟัง (Start)</button>
-            <button type="button" id="btn-replay" class="btn-3d btn-soft" title="เริ่มใหม่ตั้งแต่เสียงเครื่องยนต์">🔁 เริ่มใหม่</button>
-            <select id="speed-select" class="speed-select" title="ความเร็วเสียงอ่าน">
-              <option value="0.75">0.75x ช้า</option>
+            <button type="button" id="btn-play" class="btn-3d btn-sky">▶️ Start</button>
+            <button type="button" id="btn-replay" class="btn-3d btn-soft" title="Restart from engine intro">🔁 Restart</button>
+            <select id="speed-select" class="speed-select" title="Playback Speed">
+              <option value="0.75">0.75x</option>
               <option value="0.9">0.9x</option>
-              <option value="1" selected>1.0x ปกติ</option>
+              <option value="1" selected>1.0x</option>
               <option value="1.15">1.15x</option>
             </select>
           </div>
 
           <div class="btn-group">
-            <button type="button" id="btn-cc" class="btn-3d btn-soft is-on">💬 CC: เปิด</button>
-            <button type="button" id="btn-fs" class="btn-3d btn-amber">⛶ เต็มจอ</button>
+            <button type="button" id="btn-cc" class="btn-3d btn-soft is-on">💬 CC: ON</button>
+            <button type="button" id="btn-fs" class="btn-3d btn-amber">⛶ Fullscreen</button>
           </div>
         </div>
 
@@ -988,7 +980,7 @@
       <!-- Collapsible Full Reading Text (Styled like Textbook) -->
       <div class="passage-toggle-wrap">
         <button type="button" id="btn-toggle-passage" class="btn-3d btn-soft" style="width: 100%; justify-content: center;">
-          📖 เปิดบทอ่านทั้งหมด (Show Reading Text)
+          📖 Show Reading Text
         </button>
         <div id="passage-box" class="passage-box"></div>
       </div>
@@ -996,21 +988,21 @@
 
     <!-- Quiz Section (6 Questions = 12 Points) -->
     <section class="card">
-      <div class="section-heading">📝 2. Comprehension Quiz (6 ข้อ • ข้อละ 2 คะแนน)</div>
+      <div class="section-heading">📝 2. Comprehension Quiz (6 Questions • 2 pts each)</div>
 
       <div class="quiz-meta">
-        <span>💡 กด <strong>คำใบ้ (Hint)</strong> ได้ข้อละ 1 ครั้ง (หัก 1 คะแนน/ข้อที่ใช้)</span>
-        <span class="penalty-tag" id="penalty-display">หักคะแนนคำใบ้: 0 คะแนน</span>
+        <span>💡 You can use <strong>Hint</strong> (-1 pt per question used)</span>
+        <span class="penalty-tag" id="penalty-display">Hint Penalty: 0 pts</span>
       </div>
 
       <div id="quiz-container"></div>
 
       <div class="quiz-actions">
         <button type="button" id="btn-check-quiz" class="btn-3d btn-mint" style="font-size: 1rem; padding: 12px 26px;">
-          ✅ ตรวจคำตอบ &amp; ส่งคะแนน
+          ✅ Check Answers &amp; Submit
         </button>
         <button type="button" id="btn-clear-quiz" class="btn-3d btn-soft">
-          🧹 ล้างคำตอบ
+          🧹 Clear Answers
         </button>
       </div>
     </section>
@@ -1022,66 +1014,67 @@
       <span class="vp-word" id="vp-word">word</span>
       <span class="vp-pos" id="vp-pos">n</span>
     </div>
-    <div class="vp-meaning" id="vp-meaning">ความหมาย</div>
+    <div class="vp-meaning" id="vp-meaning">meaning</div>
     <div class="vp-actions">
-      <button type="button" id="vp-speak" class="vp-speak">🔊 ฟังเสียง</button>
-      <button type="button" id="vp-close" class="vp-close">ปิด</button>
+      <button type="button" id="vp-speak" class="vp-speak">🔊 Listen</button>
+      <button type="button" id="vp-close" class="vp-close">Close</button>
     </div>
   </div>
 
-  <!-- Student Login Modal -->
+  <!-- English-Only Student Login Modal -->
   <div id="login-modal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-title">🚦 เข้าสู่บทเรียน Road Signs</div>
-      <div class="modal-desc">กรอกข้อมูลนักเรียนเพื่อบันทึกคะแนนลงระบบ</div>
+      <div class="modal-kicker">UNIT 9F • TRAVEL SIGNS</div>
+      <div class="modal-title">Student Check-In</div>
+      <div class="modal-desc">Enter your details to start the lesson and save your score.</div>
       <div class="form-group">
-        <label for="inp-name">ชื่อ-นามสกุล</label>
-        <input type="text" id="inp-name" class="form-input" placeholder="เช่น ด.ช. รักเรียน ใจดี" />
+        <label for="inp-name">Full Name</label>
+        <input type="text" id="inp-name" class="form-input" placeholder="e.g. Somchai Jaidee" />
       </div>
       <div class="form-group">
-        <label for="inp-room">ห้องเรียน (พิมพ์ 1/1 ระบบจะเติม ม. ให้อัตโนมัติ)</label>
-        <input type="text" id="inp-room" class="form-input" placeholder="เช่น 1/1 หรือ ม.1/1" />
+        <label for="inp-room">Class / Room</label>
+        <input type="text" id="inp-room" class="form-input" placeholder="e.g. 1/1" />
       </div>
       <div class="form-group">
-        <label for="inp-id">รหัสนักเรียน (ตัวเลข 5 หลัก)</label>
-        <input type="text" id="inp-id" class="form-input" maxlength="5" inputmode="numeric" placeholder="เช่น 12345" />
+        <label for="inp-id">Student ID (5 digits)</label>
+        <input type="text" id="inp-id" class="form-input" maxlength="5" inputmode="numeric" placeholder="e.g. 01234" />
       </div>
       <div id="login-error" class="form-error"></div>
-      <button type="button" id="btn-login-submit" class="btn-3d btn-sky" style="width: 100%; justify-content: center;">
-        🚀 เริ่มเรียนเลย!
+      <button type="button" id="btn-login-submit" class="btn-3d btn-mint" style="width: 100%; justify-content: center; padding: 12px;">
+        Start Lesson →
       </button>
     </div>
   </div>
 
   <!-- Switch Account Confirm Modal -->
   <div id="switch-modal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-title">🔄 ยืนยันการสลับบัญชี</div>
-      <div class="modal-desc">ต้องการออกจากบัญชีปัจจุบันเพื่อให้เพื่อนเข้าสู่ระบบใช่ไหมครับ?</div>
+    <div class="modal-card centered">
+      <div class="modal-title">🔄 Switch Account</div>
+      <div class="modal-desc">Sign out of the current student profile so another student can check in?</div>
       <div style="display:flex; gap:10px; justify-content:center;">
-        <button type="button" id="btn-switch-cancel" class="btn-3d btn-soft">ยกเลิก</button>
-        <button type="button" id="btn-switch-confirm" class="btn-3d btn-sky" style="background:var(--rose-500); box-shadow:0 4px 0 var(--rose-600);">สลับบัญชี</button>
+        <button type="button" id="btn-switch-cancel" class="btn-3d btn-soft">Cancel</button>
+        <button type="button" id="btn-switch-confirm" class="btn-3d btn-sky" style="background:var(--rose-500); box-shadow:0 4px 0 var(--rose-600);">Switch Account</button>
       </div>
     </div>
   </div>
 
   <!-- Score Result Modal -->
   <div id="score-modal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-title" id="score-emoji">🎉 ผลการทำแบบทดสอบ</div>
+    <div class="modal-card centered">
+      <div class="modal-title" id="score-emoji">🎉 Quiz Result</div>
       <div class="score-big" id="score-big">0 / 12</div>
       <div class="score-breakdown" id="score-breakdown"></div>
-      <div class="submit-status" id="submit-status">⏳ กำลังส่งคะแนนไปยัง Google Sheets...</div>
+      <div class="submit-status" id="submit-status">⏳ Saving score to Google Sheets...</div>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button type="button" id="btn-close-score" class="btn-3d btn-soft">ดูเฉลย</button>
-        <button type="button" id="btn-try-again" class="btn-3d btn-sky" disabled>🔁 ทำใหม่อีกครั้ง</button>
+        <button type="button" id="btn-close-score" class="btn-3d btn-soft">Review Answers</button>
+        <button type="button" id="btn-try-again" class="btn-3d btn-sky" disabled>🔁 Try Again</button>
       </div>
     </div>
   </div>
 
   <script>
     /* =====================================================================
-       1. CONFIGURATION & ASSETS (ปรับชื่อไฟล์รูป/เสียงได้ตรงนี้)
+       1. CONFIGURATION & ASSETS
        ===================================================================== */
     const LESSON_NAME = 'ม.1 Unit 9f Curricular Cut Travel Signs';
     const STORAGE_KEY = 'kruyanisa_student_profile';
@@ -1100,22 +1093,30 @@
       brown: 'sign_brown.jpg'
     };
 
-    // Visual cues synced to mainAudio timeline
     const VISUAL_CUES = [
-      { id: 'intro',     start: 0.000,  label: '🚗 Road Signs Intro',     img: MEDIA_FILES.introDrive,  mode: 'cover' },
-      { id: 'red-c',     start: 26.726, label: '🔴 Red Circles',          img: MEDIA_FILES.redCircle,   mode: 'contain' },
-      { id: 'red-t',     start: 32.172, label: '🔺 Red Triangles',        img: MEDIA_FILES.redTriangle, mode: 'contain' },
-      { id: 'blue-c',    start: 35.785, label: '🔵 Blue Circles',         img: MEDIA_FILES.blueCircle,  mode: 'contain' },
-      { id: 'blue-r',    start: 41.628, label: '🟦 Rectangular Blue',     img: MEDIA_FILES.blueRect,    mode: 'contain' },
-      { id: 'green',     start: 50.872, label: '🟢 Green Signs',          img: MEDIA_FILES.green,       mode: 'contain' },
-      { id: 'yellow',    start: 56.268, label: '🟡 Yellow Signs',         img: MEDIA_FILES.yellow,      mode: 'contain' },
-      { id: 'orange',    start: 64.403, label: '🟠 Orange Signs',         img: MEDIA_FILES.orange,      mode: 'contain' },
-      { id: 'brown',     start: 70.273, label: '🟤 Brown Signs',          img: MEDIA_FILES.brown,       mode: 'contain' },
-      { id: 'outro',     start: 76.805, label: '👀 Watch Out!',           img: MEDIA_FILES.introDrive,  mode: 'cover' }
+      { id: 'intro',  start: 0.000,  label: '🚗 Road Signs Intro', img: MEDIA_FILES.introDrive,  mode: 'cover' },
+      { id: 'red-c',  start: 26.726, label: '🔴 Red Circles',      img: MEDIA_FILES.redCircle,   mode: 'contain' },
+      { id: 'red-t',  start: 32.172, label: '🔺 Red Triangles',    img: MEDIA_FILES.redTriangle, mode: 'contain' },
+      { id: 'blue-c', start: 35.785, label: '🔵 Blue Circles',     img: MEDIA_FILES.blueCircle,  mode: 'contain' },
+      { id: 'blue-r', start: 41.628, label: '🟦 Rectangular Blue', img: MEDIA_FILES.blueRect,    mode: 'contain' },
+      { id: 'green',  start: 50.872, label: '🟢 Green Signs',      img: MEDIA_FILES.green,       mode: 'contain' },
+      { id: 'yellow', start: 56.268, label: '🟡 Yellow Signs',     img: MEDIA_FILES.yellow,      mode: 'contain' },
+      { id: 'orange', start: 64.403, label: '🟠 Orange Signs',     img: MEDIA_FILES.orange,      mode: 'contain' },
+      { id: 'brown',  start: 70.273, label: '🟤 Brown Signs',      img: MEDIA_FILES.brown,       mode: 'contain' },
+      { id: 'outro',  start: 76.805, label: '👀 Watch Out!',       img: MEDIA_FILES.introDrive,  mode: 'cover' }
     ];
 
+    // Preload all images to prevent flicker
+    function preloadImages() {
+      const uniqueImgs = [...new Set(VISUAL_CUES.map(c => c.img))];
+      uniqueImgs.forEach(src => {
+        const im = new Image();
+        im.src = src;
+      });
+    }
+
     /* =====================================================================
-       2. EXACT WORD-LEVEL SUBTITLES (preserved from road_signs.json)
+       2. EXACT WORD-LEVEL SUBTITLES (from road_signs.json)
        ===================================================================== */
     const SEGMENTS = [
       {
@@ -1374,40 +1375,40 @@
     ];
 
     /* =====================================================================
-       3. VOCABULARY DICTIONARY (Contextual Thai Meanings)
+       3. VOCABULARY DICTIONARY (Thai meanings for clickable words)
        ===================================================================== */
     const VOCAB_DICT = {
-      "by bike":          { pos: "phr", meaning: "โดยรถจักรยาน (bicycle = รถจักรยาน)" },
-      "by car":           { pos: "phr", meaning: "โดยรถยนต์ (car = รถยนต์)" },
-      "on foot":          { pos: "phr", meaning: "โดยการเดินเท้า (walk = เดิน)" },
-      "drive":            { pos: "v",   meaning: "ขับ (รถ)" },
-      "give":             { pos: "v",   meaning: "ให้ (คำเตือน / ทิศทาง / ข้อมูล)" },
-      "inform":           { pos: "v",   meaning: "แจ้งให้ทราบ / บอกข้อมูล" },
-      "memorise":         { pos: "v",   meaning: "จดจำ / ท่องจำ" },
-      "ride":             { pos: "v",   meaning: "ขี่ (จักรยาน / มอเตอร์ไซค์)" },
-      "show":             { pos: "v",   meaning: "แสดง / บอก" },
-      "circle":           { pos: "n",   meaning: "วงกลม" },
-      "condition":        { pos: "n",   meaning: "สภาพ (ของถนน)" },
-      "directions":       { pos: "n",   meaning: "ทิศทาง / เส้นทาง" },
-      "distance":         { pos: "n",   meaning: "ระยะทาง" },
-      "instructions":     { pos: "n",   meaning: "คำสั่ง / คำแนะนำ (ให้ปฏิบัติตาม)" },
-      "interest":         { pos: "n",   meaning: "ความน่าสนใจ (สถานที่น่าสนใจ)" },
-      "lane":             { pos: "n",   meaning: "ช่องทางจราจร / เลน" },
-      "motorway":         { pos: "n",   meaning: "ทางหลวงพิเศษ / มอเตอร์เวย์" },
-      "road signs":       { pos: "n",   meaning: "ป้ายจราจร" },
-      "road works":       { pos: "n",   meaning: "งานซ่อมถนน / งานก่อสร้างถนน" },
-      "safety":           { pos: "n",   meaning: "ความปลอดภัย" },
-      "speed limit":      { pos: "n",   meaning: "การจำกัดความเร็ว" },
-      "triangle":         { pos: "n",   meaning: "รูปสามเหลี่ยม" },
-      "warning":          { pos: "n",   meaning: "คำเตือน" },
-      "cultural":         { pos: "adj", meaning: "ทางวัฒนธรรม" },
-      "historic":         { pos: "adj", meaning: "ทางประวัติศาสตร์" },
-      "positive":         { pos: "adj", meaning: "เชิงบวก (คำสั่งที่บอกให้ทำตาม)" },
-      "precise":          { pos: "adj", meaning: "แม่นยำ / ชัดเจน" },
-      "recreational":     { pos: "adj", meaning: "เพื่อการพักผ่อนหย่อนใจ / นันทนาการ" },
-      "pay attention":    { pos: "phr", meaning: "ให้ความสนใจ / สังเกต" },
-      "Think again!":     { pos: "phr", meaning: "คิดดูใหม่นะ!" },
-      "be out and about": { pos: "phr", meaning: "ออกไปข้างนอก / ออกไปทำธุระข้างนอก" },
+      "by bike":          { pos: "phr",   meaning: "โดยรถจักรยาน (bicycle = รถจักรยาน)" },
+      "by car":           { pos: "phr",   meaning: "โดยรถยนต์ (car = รถยนต์)" },
+      "on foot":          { pos: "phr",   meaning: "โดยการเดินเท้า (walk = เดิน)" },
+      "drive":            { pos: "v",     meaning: "ขับ (รถ)" },
+      "give":             { pos: "v",     meaning: "ให้ (คำเตือน / ทิศทาง / ข้อมูล)" },
+      "inform":           { pos: "v",     meaning: "แจ้งให้ทราบ / บอกข้อมูล" },
+      "memorise":         { pos: "v",     meaning: "จดจำ / ท่องจำ" },
+      "ride":             { pos: "v",     meaning: "ขี่ (จักรยาน / มอเตอร์ไซค์)" },
+      "show":             { pos: "v",     meaning: "แสดง / บอก" },
+      "circle":           { pos: "n",     meaning: "วงกลม" },
+      "condition":        { pos: "n",     meaning: "สภาพ (ของถนน)" },
+      "directions":       { pos: "n",     meaning: "ทิศทาง / เส้นทาง" },
+      "distance":         { pos: "n",     meaning: "ระยะทาง" },
+      "instructions":     { pos: "n",     meaning: "คำสั่ง / คำแนะนำ (ให้ปฏิบัติตาม)" },
+      "interest":         { pos: "n",     meaning: "ความน่าสนใจ (สถานที่น่าสนใจ)" },
+      "lane":             { pos: "n",     meaning: "ช่องทางจราจร / เลน" },
+      "motorway":         { pos: "n",     meaning: "ทางหลวงพิเศษ / มอเตอร์เวย์" },
+      "road signs":       { pos: "n",     meaning: "ป้ายจราจร" },
+      "road works":       { pos: "n",     meaning: "งานซ่อมถนน / งานก่อสร้างถนน" },
+      "safety":           { pos: "n",     meaning: "ความปลอดภัย" },
+      "speed limit":      { pos: "n",     meaning: "การจำกัดความเร็ว" },
+      "triangle":         { pos: "n",     meaning: "รูปสามเหลี่ยม" },
+      "warning":          { pos: "n",     meaning: "คำเตือน" },
+      "cultural":         { pos: "adj",   meaning: "ทางวัฒนธรรม" },
+      "historic":         { pos: "adj",   meaning: "ทางประวัติศาสตร์" },
+      "positive":         { pos: "adj",   meaning: "เชิงบวก (คำสั่งที่บอกให้ทำตาม)" },
+      "precise":          { pos: "adj",   meaning: "แม่นยำ / ชัดเจน" },
+      "recreational":     { pos: "adj",   meaning: "เพื่อการพักผ่อนหย่อนใจ / นันทนาการ" },
+      "pay attention":    { pos: "phr",   meaning: "ให้ความสนใจ / สังเกต" },
+      "Think again!":     { pos: "phr",   meaning: "คิดดูใหม่นะ!" },
+      "be out and about": { pos: "phr",   meaning: "ออกไปข้างนอก / ออกไปทำธุระข้างนอก" },
       "watch out for":    { pos: "phr v", meaning: "คอยระวัง / คอยสังเกต" }
     };
 
@@ -1421,12 +1422,12 @@
         prompt: 'Read the summary. Is it True or False?',
         summary: 'Road signs are different in shape and colour. Signs with red circles show speed limits while signs with red triangles give warnings. Signs with blue circles give instructions about which direction to follow while rectangular blue signs give directions on motorways. Green signs give specific information about directions and distances. Orange signs inform people that there are roadworks ahead. Brown signs give directions to places of historic, cultural or recreational interest.',
         options: [
-          { value: 'True',  label: 'True (จริง — ตรงตามบทอ่าน)' },
-          { value: 'False', label: 'False (เท็จ — ไม่ตรงตามบทอ่าน)' }
+          { value: 'True',  label: 'True' },
+          { value: 'False', label: 'False' }
         ],
         answer: 'True',
-        hint: 'ลองเทียบสีและรูปร่างของป้ายแต่ละชนิดในกรอบสรุปกับบทอ่าน (Red circle, Red triangle, Blue circle, Rectangular blue, Green, Orange, Brown) ตรงกันทั้งหมดไหมเอ่ย?',
-        evidence: 'ถูกต้อง! ข้อมูลสรุปทั้งหมดตรงตามบทอ่าน <strong>Road Signs</strong> ทุกข้อเลยครับ'
+        hint: 'Compare the shapes and colours in the summary with the reading text (Red circle, Red triangle, Blue circle, Rectangular blue, Green, Orange, Brown).',
+        evidence: 'All facts in the summary match the <strong>Road Signs</strong> reading text.'
       },
       {
         id: 2,
@@ -1438,7 +1439,7 @@
           { value: 'orange sign',  label: 'orange sign',  swatch: 'sw-orange' }
         ],
         answer: 'red circle',
-        hint: 'ดูประโยคแรกของป้ายสีแดง: "Signs with ... show speed limits and tell you what you mustn\'t do"',
+        hint: 'Check the red signs sentence: "Signs with ... show speed limits and tell you what you mustn\'t do."',
         evidence: 'Signs with <strong>red circles</strong> show speed limits and tell you <u>what you mustn\'t do</u>.'
       },
       {
@@ -1451,7 +1452,7 @@
           { value: 'rectangular blue sign', label: 'rectangular blue sign', swatch: 'sw-blue-rect' }
         ],
         answer: 'yellow sign with black letters',
-        hint: 'มองหาคำว่า "condition of the road" (สภาพถนน) ในย่อหน้าป้ายสีเหลืองครับ',
+        hint: 'Look for the phrase "condition of the road" in the yellow signs section.',
         evidence: '<strong>Yellow signs with black letters</strong> or symbols give warnings to drive carefully and <u>inform you about the condition of the road</u>.'
       },
       {
@@ -1464,7 +1465,7 @@
           { value: 'yellow sign',  label: 'yellow sign',  swatch: 'sw-yellow' }
         ],
         answer: 'red circle',
-        hint: '"how fast you can drive" มีความหมายเดียวกับคำว่า "speed limits" (จำกัดความเร็ว)',
+        hint: '"How fast you can drive" refers to "speed limits".',
         evidence: 'Signs with <strong>red circles</strong> <u>show speed limits</u> and tell you what you mustn\'t do.'
       },
       {
@@ -1477,7 +1478,7 @@
           { value: 'orange sign',  label: 'orange sign',  swatch: 'sw-orange' }
         ],
         answer: 'blue circle',
-        hint: 'ดูป้ายสีน้ำเงินทรงกลมที่ให้ "positive instructions about which direction to follow"',
+        hint: 'Look for the blue signs that give "positive instructions about which direction to follow".',
         evidence: 'Signs with <strong>blue circles</strong> <u>usually give positive instructions about which direction to follow</u>.'
       },
       {
@@ -1490,13 +1491,13 @@
           { value: 'blue circle', label: 'blue circle', swatch: 'sw-blue-circle' }
         ],
         answer: 'brown sign',
-        hint: 'Museum (พิพิธภัณฑ์) เป็นสถานที่ทางประวัติศาสตร์และวัฒนธรรม (historic, cultural) ใช้ป้ายสีไหนเอ่ย?',
+        hint: 'A museum is a place of historic and cultural interest.',
         evidence: '<strong>Brown signs</strong> <u>give directions to places of historic, cultural or recreational interest</u>.'
       }
     ];
 
     /* =====================================================================
-       5. SOUND EFFECTS (Web Audio API — Zero external SFX files)
+       5. SOUND EFFECTS (Web Audio API)
        ===================================================================== */
     let audioCtx = null;
     function playTone(freq, dur = 0.14, type = 'sine', vol = 0.14, delay = 0) {
@@ -1526,7 +1527,8 @@
     const engineAudio     = document.getElementById('engine-audio');
     const mainAudio       = document.getElementById('main-audio');
     const stageWrapper    = document.getElementById('stage-wrapper');
-    const stageImg        = document.getElementById('stage-img');
+    const stageImgA       = document.getElementById('stage-img-a');
+    const stageImgB       = document.getElementById('stage-img-b');
     const stageLabel      = document.getElementById('stage-label');
     const subtitleOverlay = document.getElementById('subtitle-overlay');
     const progressSlider  = document.getElementById('progress-slider');
@@ -1546,6 +1548,7 @@
     const passageBox      = document.getElementById('passage-box');
     const vocabPopover    = document.getElementById('vocab-popover');
 
+    let activeLayer       = 'a';
     let isEnginePlaying   = false;
     let engineIntroPlayed = false;
     let rafId             = null;
@@ -1555,9 +1558,8 @@
     let ccEnabled         = true;
     let activeVocabWord   = '';
 
-    // Quiz state
     const userAnswers     = {};
-    const hintedIds       = new Set(); // Unique hinted question IDs (retained on clear)
+    const hintedIds       = new Set();
     let isSubmitting      = false;
     let studentProfile    = null;
 
@@ -1586,7 +1588,6 @@
       });
     }
 
-    // Group segments into textbook paragraphs
     const PASSAGE_PARAGRAPHS = [
       { segs: [1, 2, 3], bold: false },
       { segs: [4],       bold: false },
@@ -1634,13 +1635,11 @@
     btnTogglePass.addEventListener('click', () => {
       sfxClick();
       const isOpen = passageBox.classList.toggle('open');
-      btnTogglePass.textContent = isOpen
-        ? '📕 ปิดบทอ่านทั้งหมด (Hide Reading Text)'
-        : '📖 เปิดบทอ่านทั้งหมด (Show Reading Text)';
+      btnTogglePass.textContent = isOpen ? '📕 Hide Reading Text' : '📖 Show Reading Text';
     });
 
     /* =====================================================================
-       8. 60FPS AUDIO + IMAGE + SUBTITLE SYNC ENGINE
+       8. 60FPS AUDIO + ZERO-FLICKER IMAGE + SUBTITLE SYNC ENGINE
        ===================================================================== */
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) sec = 0;
@@ -1652,12 +1651,31 @@
     function setVisualCue(cue) {
       if (!cue || currentCueId === cue.id) return;
       currentCueId = cue.id;
-      stageImg.style.opacity = '0.25';
-      setTimeout(() => {
-        stageImg.src = cue.img;
-        stageImg.className = 'stage-img ' + (cue.mode === 'contain' ? 'mode-contain' : 'mode-cover');
-        stageImg.style.opacity = '1';
-      }, 90);
+
+      const curImg  = activeLayer === 'a' ? stageImgA : stageImgB;
+      const nextImg = activeLayer === 'a' ? stageImgB : stageImgA;
+
+      const applySwap = () => {
+        nextImg.className = 'stage-img ' + (cue.mode === 'contain' ? 'mode-contain' : 'mode-cover') + ' is-visible';
+        curImg.classList.remove('is-visible');
+        activeLayer = activeLayer === 'a' ? 'b' : 'a';
+      };
+
+      // Load into hidden layer first, then crossfade cleanly (zero flicker)
+      if (nextImg.getAttribute('src') === cue.img && nextImg.complete) {
+        applySwap();
+      } else {
+        nextImg.onload = () => {
+          nextImg.onload = null;
+          applySwap();
+        };
+        nextImg.src = cue.img;
+        if (nextImg.complete) {
+          nextImg.onload = null;
+          applySwap();
+        }
+      }
+
       stageLabel.className = 'stage-label';
       stageLabel.textContent = cue.label;
 
@@ -1685,10 +1703,8 @@
     }
 
     function updateStageAndSubtitle(rawTime, forceRender = false) {
-      // +0.04s (40ms) lead offset for zero-lag highlight
       const t = rawTime + 0.04;
 
-      // 1. Update visual cue (scan backwards)
       for (let i = VISUAL_CUES.length - 1; i >= 0; i--) {
         if (t >= VISUAL_CUES[i].start) {
           setVisualCue(VISUAL_CUES[i]);
@@ -1696,7 +1712,6 @@
         }
       }
 
-      // 2. Find active segment (scan backwards)
       let segIdx = -1;
       for (let i = SEGMENTS.length - 1; i >= 0; i--) {
         if (t >= SEGMENTS[i].start) {
@@ -1711,7 +1726,6 @@
         currentWordIdx = -1;
       }
 
-      // 3. Find active word inside segment (scan backwards)
       const words = SEGMENTS[segIdx].words;
       let wIdx = -1;
       for (let j = words.length - 1; j >= 0; j--) {
@@ -1723,11 +1737,9 @@
 
       if (wIdx !== currentWordIdx) {
         currentWordIdx = wIdx;
-        // Highlight overlay subtitle word
         const subSpans = subtitleOverlay.querySelectorAll('.sub-word');
         subSpans.forEach((sp, idx) => sp.classList.toggle('active', idx === wIdx));
 
-        // Highlight collapsible passage word
         passageBox.querySelectorAll('.p-word.active').forEach(el => el.classList.remove('active'));
         const activeP = passageBox.querySelector(`.p-word[data-seg="${segIdx}"][data-word="${wIdx}"]`);
         if (activeP) activeP.classList.add('active');
@@ -1765,7 +1777,7 @@
     }
 
     function updatePlayButtons(playing) {
-      btnPlay.textContent = playing ? '⏸️ หยุดชั่วคราว (Pause)' : '▶️ เล่นต่อ (Play)';
+      btnPlay.textContent = playing ? '⏸️ Pause' : '▶️ Play';
       fsPlay.textContent  = playing ? '⏸️ Pause' : '▶️ Play';
     }
 
@@ -1783,16 +1795,14 @@
         updatePlayButtons(false);
         return;
       }
-      // Play 5s engine intro first when starting from beginning
       if (!engineIntroPlayed && mainAudio.currentTime < 0.2) {
         isEnginePlaying = true;
         stageLabel.className = 'stage-label engine-pill';
         stageLabel.textContent = '🔑 Starting Engine...';
-        subtitleOverlay.innerHTML = '🚗 <em>กำลังสตาร์ทรถ... เตรียมพร้อมเรียนรู้ป้ายจราจร!</em>';
+        subtitleOverlay.innerHTML = '🚗 <em>Starting the engine... Get ready to learn Road Signs!</em>';
         updatePlayButtons(true);
         engineAudio.currentTime = 0;
         engineAudio.play().catch(() => {
-          // Fallback if engine.mp3 fails to load
           isEnginePlaying = false;
           engineIntroPlayed = true;
           startMainAudio();
@@ -1827,7 +1837,7 @@
     mainAudio.addEventListener('ended', () => {
       stopSyncLoop();
       updatePlayButtons(false);
-      btnPlay.textContent = '🔁 ฟังอีกรอบ (Replay)';
+      btnPlay.textContent = '🔁 Replay';
     });
 
     btnPlay.addEventListener('click', togglePlayback);
@@ -1866,10 +1876,9 @@
       ccEnabled = !ccEnabled;
       subtitleOverlay.classList.toggle('hidden', !ccEnabled);
       btnCC.classList.toggle('is-on', ccEnabled);
-      btnCC.textContent = ccEnabled ? '💬 CC: เปิด' : '💬 CC: ปิด';
+      btnCC.textContent = ccEnabled ? '💬 CC: ON' : '💬 CC: OFF';
     });
 
-    // Prev / Next Cue inside Fullscreen
     function jumpRelativeCue(delta) {
       sfxClick();
       stopEngine();
@@ -1879,9 +1888,7 @@
       const target = VISUAL_CUES[nextIdx];
       mainAudio.currentTime = target.start;
       updateStageAndSubtitle(target.start, true);
-      if (mainAudio.paused) {
-        startMainAudio();
-      }
+      if (mainAudio.paused) startMainAudio();
     }
     fsPrev.addEventListener('click', () => jumpRelativeCue(-1));
     fsNext.addEventListener('click', () => jumpRelativeCue(1));
@@ -1924,7 +1931,6 @@
       const entry = VOCAB_DICT[vKey];
       if (!entry) return;
 
-      // Pause audio so student can read meaning calmly
       stopEngine();
       if (!mainAudio.paused) {
         mainAudio.pause();
@@ -1937,13 +1943,11 @@
       document.getElementById('vp-pos').textContent = entry.pos;
       document.getElementById('vp-meaning').textContent = entry.meaning;
 
-      // Append inside active fullscreen container so it never hides behind fullscreen layer
       const host = document.fullscreenElement || document.webkitFullscreenElement || document.body;
       if (vocabPopover.parentElement !== host) host.appendChild(vocabPopover);
 
       vocabPopover.classList.add('open');
 
-      // Fixed positioning with viewport boundary checks
       const popW = vocabPopover.offsetWidth || 280;
       const popH = vocabPopover.offsetHeight || 130;
       const pad = 12;
@@ -1982,11 +1986,11 @@
     /* =====================================================================
        11. QUIZ RENDERING, HINT PENALTY & SCORING
        ===================================================================== */
-    const quizContainer   = document.getElementById('quiz-container');
-    const penaltyDisplay  = document.getElementById('penalty-display');
+    const quizContainer  = document.getElementById('quiz-container');
+    const penaltyDisplay = document.getElementById('penalty-display');
 
     function updatePenaltyDisplay() {
-      penaltyDisplay.textContent = `หักคะแนนคำใบ้: -${hintedIds.size} คะแนน`;
+      penaltyDisplay.textContent = `Hint Penalty: -${hintedIds.size} pts`;
     }
 
     function renderQuiz() {
@@ -1996,7 +2000,7 @@
         card.className = 'q-card';
         card.id = `q-card-${q.id}`;
 
-        let summaryHtml = q.summary ? `<div class="summary-box">${q.summary}</div>` : '';
+        const summaryHtml = q.summary ? `<div class="summary-box">${q.summary}</div>` : '';
         const optionsHtml = q.options.map(opt => {
           const sw = opt.swatch ? `<span class="swatch ${opt.swatch}"></span>` : '';
           return `<button type="button" class="opt-btn" data-qid="${q.id}" data-val="${opt.value}">${sw}<span>${opt.label}</span></button>`;
@@ -2008,18 +2012,17 @@
           <div class="q-top">
             <div class="q-title"><span class="q-num">${idx + 1}</span>${q.prompt}</div>
             <button type="button" class="btn-hint ${isHinted ? 'used' : ''}" data-hint="${q.id}">
-              💡 คำใบ้ (-1)
+              💡 Hint (-1)
             </button>
           </div>
           ${summaryHtml}
           <div class="options-grid">${optionsHtml}</div>
-          <div class="hint-box ${isHinted ? 'show' : ''}" id="hint-${q.id}">💡 <strong>คำใบ้:</strong> ${q.hint}</div>
+          <div class="hint-box ${isHinted ? 'show' : ''}" id="hint-${q.id}">💡 <strong>Hint:</strong> ${q.hint}</div>
           <div class="feedback-box" id="fb-${q.id}"></div>
         `;
         quizContainer.appendChild(card);
       });
 
-      // Option click handlers
       quizContainer.querySelectorAll('.opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           sfxClick();
@@ -2035,7 +2038,6 @@
         });
       });
 
-      // Hint click handlers (deduct 1 point per UNIQUE question only)
       quizContainer.querySelectorAll('.btn-hint').forEach(btn => {
         btn.addEventListener('click', () => {
           sfxClick();
@@ -2048,7 +2050,6 @@
       });
     }
 
-    // Clear answers while RETAINING accumulated hint penalty
     document.getElementById('btn-clear-quiz').addEventListener('click', () => {
       sfxClick();
       Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
@@ -2056,7 +2057,6 @@
       updatePenaltyDisplay();
     });
 
-    // Check answers & Submit Score
     document.getElementById('btn-check-quiz').addEventListener('click', async () => {
       if (!studentProfile) {
         openLoginModal();
@@ -2065,7 +2065,7 @@
       const unanswered = QUESTIONS.filter(q => !userAnswers[q.id]);
       if (unanswered.length > 0) {
         sfxWrong();
-        alert(`กรุณาตอบคำถามให้ครบทั้ง ${QUESTIONS.length} ข้อก่อนส่งคะแนนครับ (เหลืออีก ${unanswered.length} ข้อ)`);
+        alert(`Please answer all ${QUESTIONS.length} questions before submitting (${unanswered.length} left).`);
         document.getElementById(`q-card-${unanswered[0].id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
@@ -2088,13 +2088,12 @@
 
         const fb = document.getElementById(`fb-${q.id}`);
         fb.className = 'feedback-box show ' + (isOk ? 'ok' : 'no');
-        fb.innerHTML = (isOk ? '✅ ถูกต้อง! ' : `❌ ยังไม่ถูก (เฉลย: <strong>${q.answer}</strong>) — `) + q.evidence;
+        fb.innerHTML = (isOk ? '✅ Correct! ' : `❌ Incorrect (Answer: <strong>${q.answer}</strong>) — `) + q.evidence;
       });
 
-      // Double-point scoring (2 pts/item) minus unique hint penalty, floored at 0
-      const rawPoints = correctCount * 2;
-      const maxScore  = QUESTIONS.length * 2;
-      const penalty   = hintedIds.size;
+      const rawPoints  = correctCount * 2;
+      const maxScore   = QUESTIONS.length * 2;
+      const penalty    = hintedIds.size;
       const finalScore = Math.max(0, rawPoints - penalty);
 
       if (finalScore >= maxScore * 0.7) sfxFanfare();
@@ -2113,16 +2112,15 @@
     const submitStatusEl = document.getElementById('submit-status');
 
     function openScoreModal(correctCount, rawPoints, penalty, finalScore, maxScore) {
-      document.getElementById('score-emoji').textContent = finalScore >= 10 ? '🏆 ยอดเยี่ยมมาก!' : finalScore >= 6 ? '👍 ทำได้ดีมาก!' : '💪 สู้ๆ ลองทบทวนดูนะ!';
+      document.getElementById('score-emoji').textContent = finalScore >= 10 ? '🏆 Awesome Job!' : finalScore >= 6 ? '👍 Good Work!' : '💪 Keep Practicing!';
       document.getElementById('score-big').textContent = `${finalScore} / ${maxScore}`;
       document.getElementById('score-breakdown').innerHTML = `
-        ตอบถูก: <strong>${correctCount} / ${QUESTIONS.length} ข้อ</strong> (+${rawPoints} คะแนน)<br/>
-        หักคะแนนคำใบ้: <strong>-${penalty} คะแนน</strong><br/>
-        คะแนนสุทธิที่บันทึก: <strong>${finalScore} / ${maxScore} คะแนน</strong>
+        Correct: <strong>${correctCount} / ${QUESTIONS.length}</strong> (+${rawPoints} pts)<br/>
+        Hint Penalty: <strong>-${penalty} pts</strong><br/>
+        Final Score: <strong>${finalScore} / ${maxScore} pts</strong>
       `;
       submitStatusEl.className = 'submit-status';
-      submitStatusEl.textContent = '⏳ กำลังส่งคะแนนไปยัง Google Sheets...';
-      // Lock Try Again button while submitting
+      submitStatusEl.textContent = '⏳ Saving score to Google Sheets...';
       btnTryAgain.disabled = true;
       scoreModal.classList.add('open');
     }
@@ -2152,10 +2150,10 @@
           body: JSON.stringify(payload)
         });
         submitStatusEl.className = 'submit-status done';
-        submitStatusEl.textContent = '✅ บันทึกคะแนนลงระบบเรียบร้อยแล้ว!';
+        submitStatusEl.textContent = '✅ Score saved successfully!';
       } catch (err) {
         submitStatusEl.className = 'submit-status err';
-        submitStatusEl.textContent = '⚠️ ไม่สามารถเชื่อมต่อระบบส่งคะแนนได้ (บันทึกผลบนหน้าจอแล้ว)';
+        submitStatusEl.textContent = '⚠️ Could not connect to score server.';
       } finally {
         isSubmitting = false;
         btnTryAgain.disabled = false;
@@ -2177,15 +2175,15 @@
     });
 
     /* =====================================================================
-       13. STUDENT LOGIN, AUTO-FORMAT ROOM & SWITCH ACCOUNT
+       13. STUDENT LOGIN (ENGLISH-ONLY), AUTO-FORMAT ROOM & SWITCH ACCOUNT
        ===================================================================== */
-    const loginModal   = document.getElementById('login-modal');
-    const switchModal  = document.getElementById('switch-modal');
-    const profileBar   = document.getElementById('profile-bar');
-    const inpName      = document.getElementById('inp-name');
-    const inpRoom      = document.getElementById('inp-room');
-    const inpId        = document.getElementById('inp-id');
-    const loginError   = document.getElementById('login-error');
+    const loginModal  = document.getElementById('login-modal');
+    const switchModal = document.getElementById('switch-modal');
+    const profileBar  = document.getElementById('profile-bar');
+    const inpName     = document.getElementById('inp-name');
+    const inpRoom     = document.getElementById('inp-room');
+    const inpId       = document.getElementById('inp-id');
+    const loginError  = document.getElementById('login-error');
 
     function formatRoom(val) {
       const cleaned = val.trim().replace(/\s+/g, '');
@@ -2202,7 +2200,7 @@
     function showProfileBar(profile) {
       document.getElementById('disp-name').textContent = profile.name;
       document.getElementById('disp-room').textContent = profile.room;
-      document.getElementById('disp-id').textContent   = 'รหัส ' + profile.studentId;
+      document.getElementById('disp-id').textContent   = 'ID: ' + profile.studentId;
       profileBar.classList.add('active');
     }
 
@@ -2217,9 +2215,9 @@
       const sid  = inpId.value.trim();
       inpRoom.value = room;
 
-      if (!name) { loginError.textContent = 'กรุณากรอกชื่อ-นามสกุลครับ'; return; }
-      if (!room) { loginError.textContent = 'กรุณากรอกห้องเรียนครับ (เช่น 1/1)'; return; }
-      if (!/^\d{5}$/.test(sid)) { loginError.textContent = 'กรุณากรอกรหัสนักเรียนเป็นตัวเลข 5 หลักครับ'; return; }
+      if (!name) { loginError.textContent = 'Please enter your full name.'; return; }
+      if (!room) { loginError.textContent = 'Please enter your class / room (e.g. 1/1).'; return; }
+      if (!/^\d{5}$/.test(sid)) { loginError.textContent = 'Please enter a 5-digit Student ID.'; return; }
 
       studentProfile = { name, room, studentId: sid };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(studentProfile));
@@ -2228,7 +2226,6 @@
       sfxCorrect();
     });
 
-    // Switch Account flow
     document.getElementById('btn-switch-account').addEventListener('click', () => {
       sfxClick();
       switchModal.classList.add('open');
@@ -2253,6 +2250,7 @@
        14. INIT
        ===================================================================== */
     function init() {
+      preloadImages();
       renderSignStrip();
       renderPassage();
       renderQuiz();
