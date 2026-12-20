@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 9f: Travel Signs — Road Signs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+  <style>
+    :root {
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --mint-50: #ecfdf5;
+      --mint-500: #10b981;
+      --mint-600: #059669;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --white: #ffffff;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 10px 28px rgba(2, 132, 199, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background: linear-gradient(160deg, #e0f2fe 0%, #f0fdf4 52%, #fefce8 100%);
+      color: var(--slate-800);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Top Profile Bar */
+    .profile-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sky-100);
+      padding: 10px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .profile-bar.active { display: flex; }
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--slate-800);
+    }
+    .profile-pill {
+      background: var(--sky-100);
+      color: var(--sky-700);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .btn-switch {
+      font-family: 'Prompt', sans-serif;
+      background: #fff1f2;
+      color: var(--rose-600);
+      border: 1.5px solid #fecdd3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn-switch:hover { background: #ffe4e6; transform: translateY(-1px); }
+
+    /* Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 24px;
+    }
+
+    /* Header Banner */
+    .hero-header {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #10b981 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px 26px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.25);
+      margin-bottom: 20px;
+    }
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #fde047 0 26px, transparent 26px 44px);
+      opacity: 0.95;
+    }
+    .unit-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.7rem, 4.8vw, 2.45rem);
+      letter-spacing: 0.6px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      margin-bottom: 4px;
+    }
+    .hero-sub {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    /* Card Wrapper */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 2px solid rgba(14, 165, 233, 0.12);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .section-heading {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sky-700);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* 16:9 Stage */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at center, #f8fafc 0%, #dbeafe 65%, #bae6fd 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #bae6fd;
+      box-shadow: inset 0 0 24px rgba(2, 132, 199, 0.12);
+      user-select: none;
+    }
+    .stage-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: opacity 0.22s ease, transform 0.28s ease;
+    }
+    .stage-img.mode-cover { object-fit: cover; padding: 0; }
+    .stage-img.mode-contain {
+      object-fit: contain;
+      padding: 14px 14px 68px;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.18));
+    }
+
+    /* Sign Badge on top-left of stage */
+    .stage-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 12;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .engine-pill {
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      animation: pulseBadge 1s infinite alternate;
+    }
+    @keyframes pulseBadge {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    /* Fullscreen Floating Controls (STRICTLY hidden outside fullscreen) */
+    .fs-controls {
+      display: none;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 30;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .stage-wrapper:fullscreen .fs-controls,
+    .stage-wrapper:-webkit-full-screen .fs-controls,
+    .stage-wrapper.pseudo-fs .fs-controls {
+      display: flex;
+      align-items: center;
+    }
+    .fs-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .fs-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .fs-btn.fs-exit { background: rgba(244, 63, 94, 0.85); }
+    .fs-btn.fs-exit:hover { background: #e11d48; }
+
+    /* Pseudo-fullscreen fallback for mobile */
+    .stage-wrapper.pseudo-fs {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: auto;
+      z-index: 9990;
+      border-radius: 0;
+      border: none;
+      background: #0f172a;
+    }
+    .stage-wrapper:fullscreen,
+    .stage-wrapper:-webkit-full-screen {
+      background: #0f172a;
+      border-radius: 0;
+      border: none;
+    }
+
+    /* Overlay Subtitle Box */
+    .subtitle-overlay {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: clamp(0.95rem, 2.3vw, 1.22rem);
+      line-height: 1.55;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      transition: opacity 0.2s ease;
+    }
+    .subtitle-overlay.hidden { opacity: 0; pointer-events: none; }
+
+    .sub-word {
+      display: inline-block;
+      padding: 1px 3px;
+      margin: 0 1px;
+      border-radius: 6px;
+      transition: background-color 0.04s ease, color 0.04s ease, transform 0.04s ease;
+    }
+    .sub-word.vocab-hit {
+      text-decoration: underline dotted #38bdf8;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .sub-word.vocab-hit:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+    .sub-word.active {
+      background: #fde047;
+      color: #0f172a;
+      font-weight: 700;
+      transform: scale(1.06);
+      text-decoration: none;
+    }
+
+    /* Audio Controls */
+    .controls-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      color: var(--slate-600);
+    }
+    .progress-slider {
+      flex: 1;
+      accent-color: var(--sky-500);
+      height: 7px;
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Tactile 3D Buttons */
+    .btn-3d {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      border-radius: 13px;
+      padding: 9px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s;
+    }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); }
+    .btn-3d:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+    .btn-sky {
+      background: var(--sky-500);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--sky-700);
+    }
+    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 var(--sky-700); }
+    .btn-mint {
+      background: var(--mint-500);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--mint-600);
+    }
+    .btn-mint:active:not(:disabled) { box-shadow: 0 1px 0 var(--mint-600); }
+    .btn-amber {
+      background: var(--amber-400);
+      color: #1e293b;
+      box-shadow: 0 4px 0 var(--amber-600);
+    }
+    .btn-amber:active:not(:disabled) { box-shadow: 0 1px 0 var(--amber-600); }
+    .btn-soft {
+      background: var(--sky-50);
+      color: var(--sky-700);
+      border: 1.5px solid #bae6fd;
+      box-shadow: 0 3px 0 #bae6fd;
+    }
+    .btn-soft:active:not(:disabled) { box-shadow: 0 1px 0 #bae6fd; }
+    .btn-soft.is-on {
+      background: var(--sky-600);
+      color: #fff;
+      border-color: var(--sky-700);
+      box-shadow: 0 3px 0 #075985;
+    }
+
+    /* Speed select */
+    .speed-select {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #bae6fd;
+      background: var(--sky-50);
+      color: var(--sky-700);
+      cursor: pointer;
+    }
+
+    /* Quick Sign Jump Strip */
+    .sign-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 2px 4px;
+      margin-top: 6px;
+      scrollbar-width: thin;
+    }
+    .sign-chip {
+      flex: 0 0 auto;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-200);
+      background: #f8fafc;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sign-chip:hover { border-color: var(--sky-500); background: var(--sky-50); }
+    .sign-chip.active {
+      background: var(--sky-600);
+      color: #fff;
+      border-color: var(--sky-700);
+    }
+
+    /* Collapsible Reading Passage (Textbook Colors & Shapes!) */
+    .passage-toggle-wrap {
+      margin-top: 14px;
+      border-top: 2px dashed var(--sky-100);
+      padding-top: 14px;
+    }
+    .passage-box {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: clamp(1rem, 2.3vw, 1.1rem);
+      line-height: 2.05;
+      color: #111827;
+      box-shadow: inset 0 2px 10px rgba(2, 132, 199, 0.05);
+    }
+    .passage-box.open { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .passage-para { margin-bottom: 12px; }
+    .passage-para:last-child { margin-bottom: 0; }
+    .passage-bold { font-weight: 700; }
+
+    .p-word {
+      display: inline;
+      padding: 1px 2px;
+      border-radius: 5px;
+      transition: background-color 0.04s ease, color 0.04s ease;
+    }
+    .p-word.vocab-hit {
+      text-decoration: underline dotted #0284c7;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .p-word.vocab-hit:hover { background: #e0f2fe; }
+    .p-word.active {
+      background: #fde047 !important;
+      color: #0f172a !important;
+      box-shadow: 0 0 0 2px #facc15;
+    }
+
+    /* Exact Textbook Sign Shape Badges */
+    .badge-red-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25em;
+      height: 2.25em;
+      border-radius: 50%;
+      background: #ef1a1a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92em;
+      line-height: 1;
+      vertical-align: middle;
+      margin: 0 2px;
+      box-shadow: 0 2px 5px rgba(239, 26, 26, 0.35);
+    }
+    .badge-red-triangle {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 3.1em;
+      height: 2.15em;
+      padding-bottom: 0.12em;
+      background: #ef1a1a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85em;
+      line-height: 1;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .badge-blue-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35em;
+      height: 2.35em;
+      border-radius: 50%;
+      background: #0b46f5;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9em;
+      line-height: 1;
+      vertical-align: middle;
+      margin: 0 2px;
+      box-shadow: 0 2px 5px rgba(11, 70, 245, 0.35);
+    }
+    .badge-blue-rect {
+      display: inline-block;
+      background: #0b46f5;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 3px;
+      line-height: 1.35;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .badge-green-pill {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 11px;
+      border-radius: 999px;
+      line-height: 1.35;
+      margin-right: 3px;
+    }
+    .badge-yellow-pill {
+      display: inline-block;
+      background: #fde047;
+      color: #111827;
+      font-weight: 700;
+      padding: 1px 11px;
+      border-radius: 999px;
+      line-height: 1.35;
+      margin-right: 3px;
+    }
+    .badge-orange-pill {
+      display: inline-block;
+      background: #f97316;
+      color: #111827;
+      font-weight: 700;
+      padding: 1px 11px;
+      border-radius: 999px;
+      line-height: 1.35;
+      margin-right: 3px;
+    }
+    .badge-brown-pill {
+      display: inline-block;
+      background: #92400e;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 11px;
+      border-radius: 999px;
+      line-height: 1.35;
+      margin-right: 3px;
+    }
+    .text-red-outro {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    /* Vocabulary Popover (Fullscreen-Safe Fixed Positioning) */
+    #vocab-popover {
+      position: fixed;
+      z-index: 2147483647;
+      display: none;
+      width: min(290px, calc(100vw - 24px));
+      background: #ffffff;
+      color: var(--slate-800);
+      border: 2.5px solid var(--sky-500);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.3);
+      font-family: 'Prompt', sans-serif;
+    }
+    #vocab-popover.open { display: block; animation: popIn 0.14s ease; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+    .vp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .vp-word { font-size: 1.05rem; font-weight: 700; color: var(--sky-700); }
+    .vp-pos {
+      font-size: 0.74rem;
+      background: var(--sky-100);
+      color: var(--sky-700);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .vp-meaning { font-family: 'Sarabun', sans-serif; font-size: 1rem; color: #1e293b; margin-bottom: 10px; }
+    .vp-actions { display: flex; justify-content: space-between; align-items: center; }
+    .vp-speak {
+      background: var(--mint-500);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vp-close {
+      background: #f1f5f9;
+      color: #475569;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Quiz Section */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--sky-50);
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+    }
+    .penalty-tag {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-card {
+      background: #f8fafc;
+      border: 2px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .q-card.is-correct { border-color: var(--mint-500); background: #f0fdf4; }
+    .q-card.is-wrong { border-color: var(--rose-500); background: #fff1f2; }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--slate-800);
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--sky-500);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .btn-hint {
+      flex: 0 0 auto;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1.5px solid #fcd34d;
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-hint:hover { background: #fde68a; }
+    .btn-hint.used { background: #fde68a; border-color: #f59e0b; }
+
+    .summary-box {
+      background: #ffffff;
+      border-left: 5px solid var(--amber-500);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #334155;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: left;
+      background: #ffffff;
+      color: var(--slate-800);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--sky-500); background: var(--sky-50); }
+    .opt-btn.selected {
+      border-color: var(--sky-600);
+      background: #e0f2fe;
+      color: var(--sky-700);
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+    }
+    .opt-btn.reveal-correct {
+      border-color: var(--mint-600);
+      background: #dcfce7;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .opt-btn.reveal-wrong {
+      border-color: var(--rose-600);
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    /* Mini Sign Swatches inside Options */
+    .swatch {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      display: inline-block;
+    }
+    .sw-red-circle { border-radius: 50%; background: #fff; border: 4px solid #ef1a1a; }
+    .sw-red-tri { background: #ef1a1a; clip-path: polygon(50% 5%, 0% 95%, 100% 95%); }
+    .sw-blue-circle { border-radius: 50%; background: #0b46f5; }
+    .sw-blue-rect { border-radius: 3px; background: #0b46f5; }
+    .sw-green { border-radius: 4px; background: #16a34a; }
+    .sw-yellow { border-radius: 3px; background: #fde047; border: 2px solid #111; transform: rotate(45deg) scale(0.8); }
+    .sw-orange { border-radius: 3px; background: #f97316; border: 2px solid #111; transform: rotate(45deg) scale(0.8); }
+    .sw-brown { border-radius: 4px; background: #92400e; }
+
+    .hint-box, .feedback-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .hint-box.show {
+      display: block;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: #dcfce7; color: #065f46; border: 1.5px solid #86efac; }
+    .feedback-box.no { background: #ffe4e6; color: #9f1239; border: 1.5px solid #fda4af; }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(430px, 100%);
+      background: #fff;
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      text-align: center;
+      animation: popIn 0.18s ease;
+    }
+    .modal-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--sky-700);
+      margin-bottom: 6px;
+    }
+    .modal-desc {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      margin-bottom: 16px;
+    }
+    .form-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-800);
+      margin-bottom: 4px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-input:focus { border-color: var(--sky-500); }
+    .form-error {
+      color: var(--rose-600);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .score-big {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.7rem;
+      color: var(--sky-600);
+      margin: 6px 0;
+    }
+    .score-breakdown {
+      background: var(--sky-50);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      color: var(--slate-800);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .submit-status {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--amber-600);
+    }
+    .submit-status.done { color: var(--mint-600); }
+    .submit-status.err { color: var(--rose-600); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Student Profile Bar -->
+  <div id="profile-bar" class="profile-bar">
+    <div class="profile-info">
+      <span>👤 <strong id="disp-name">-</strong></span>
+      <span class="profile-pill" id="disp-room">-</span>
+      <span class="profile-pill" id="disp-id">-</span>
+    </div>
+    <button type="button" id="btn-switch-account" class="btn-switch">🔄 สลับบัญชี</button>
+  </div>
+
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="unit-badge">Unit 9f • Curricular Cut (M.1)</div>
+      <h1 class="hero-title">🚦 Road Signs &amp; Travel Signs</h1>
+      <p class="hero-sub">ฟังเสียง เรียนรู้ความหมายป้ายจราจร แล้วทำแบบทดสอบ 6 ข้อ (12 คะแนน)</p>
+    </header>
+
+    <!-- Interactive Audio & Visual Stage -->
+    <section class="card">
+      <div class="section-heading">🎧 1. Listen &amp; Read: Road Signs</div>
+
+      <div id="stage-wrapper" class="stage-wrapper">
+        <div id="stage-label" class="stage-label">🚗 Ready to Drive</div>
+
+        <!-- Fullscreen-only Floating Control Bar -->
+        <div class="fs-controls">
+          <button type="button" class="fs-btn" id="fs-prev" title="ก่อนหน้า">⏮️</button>
+          <button type="button" class="fs-btn" id="fs-play" title="เล่น / หยุด">▶️ Play</button>
+          <button type="button" class="fs-btn" id="fs-next" title="ถัดไป">⏭️</button>
+          <button type="button" class="fs-btn fs-exit" id="fs-exit" title="ออกเต็มจอ">✕ Exit (Esc)</button>
+        </div>
+
+        <img id="stage-img" class="stage-img mode-cover" src="intro_drive.jpg" alt="Road Signs Stage" />
+
+        <div id="subtitle-overlay" class="subtitle-overlay">
+          กด <strong>▶️ เริ่มฟัง (Start)</strong> เพื่อสตาร์ทรถและฟังบทอ่าน Road Signs
+        </div>
+      </div>
+
+      <!-- Hidden Audio Elements -->
+      <audio id="engine-audio" src="engine.mp3" preload="auto"></audio>
+      <audio id="main-audio" src="road_signs.mp3" preload="auto"></audio>
+
+      <!-- Player Controls -->
+      <div class="controls-bar">
+        <div class="progress-row">
+          <span id="time-current">0:00</span>
+          <input type="range" id="progress-slider" class="progress-slider" min="0" max="80.57" step="0.05" value="0" />
+          <span id="time-total">1:20</span>
+        </div>
+
+        <div class="btn-row">
+          <div class="btn-group">
+            <button type="button" id="btn-play" class="btn-3d btn-sky">▶️ เริ่มฟัง (Start)</button>
+            <button type="button" id="btn-replay" class="btn-3d btn-soft" title="เริ่มใหม่ตั้งแต่เสียงเครื่องยนต์">🔁 เริ่มใหม่</button>
+            <select id="speed-select" class="speed-select" title="ความเร็วเสียงอ่าน">
+              <option value="0.75">0.75x ช้า</option>
+              <option value="0.9">0.9x</option>
+              <option value="1" selected>1.0x ปกติ</option>
+              <option value="1.15">1.15x</option>
+            </select>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" id="btn-cc" class="btn-3d btn-soft is-on">💬 CC: เปิด</button>
+            <button type="button" id="btn-fs" class="btn-3d btn-amber">⛶ เต็มจอ</button>
+          </div>
+        </div>
+
+        <!-- Quick Jump Sign Chips -->
+        <div class="sign-strip" id="sign-strip"></div>
+      </div>
+
+      <!-- Collapsible Full Reading Text (Styled like Textbook) -->
+      <div class="passage-toggle-wrap">
+        <button type="button" id="btn-toggle-passage" class="btn-3d btn-soft" style="width: 100%; justify-content: center;">
+          📖 เปิดบทอ่านทั้งหมด (Show Reading Text)
+        </button>
+        <div id="passage-box" class="passage-box"></div>
+      </div>
+    </section>
+
+    <!-- Quiz Section (6 Questions = 12 Points) -->
+    <section class="card">
+      <div class="section-heading">📝 2. Comprehension Quiz (6 ข้อ • ข้อละ 2 คะแนน)</div>
+
+      <div class="quiz-meta">
+        <span>💡 กด <strong>คำใบ้ (Hint)</strong> ได้ข้อละ 1 ครั้ง (หัก 1 คะแนน/ข้อที่ใช้)</span>
+        <span class="penalty-tag" id="penalty-display">หักคะแนนคำใบ้: 0 คะแนน</span>
+      </div>
+
+      <div id="quiz-container"></div>
+
+      <div class="quiz-actions">
+        <button type="button" id="btn-check-quiz" class="btn-3d btn-mint" style="font-size: 1rem; padding: 12px 26px;">
+          ✅ ตรวจคำตอบ &amp; ส่งคะแนน
+        </button>
+        <button type="button" id="btn-clear-quiz" class="btn-3d btn-soft">
+          🧹 ล้างคำตอบ
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Clickable Vocabulary Popover -->
+  <div id="vocab-popover" role="dialog" aria-live="polite">
+    <div class="vp-head">
+      <span class="vp-word" id="vp-word">word</span>
+      <span class="vp-pos" id="vp-pos">n</span>
+    </div>
+    <div class="vp-meaning" id="vp-meaning">ความหมาย</div>
+    <div class="vp-actions">
+      <button type="button" id="vp-speak" class="vp-speak">🔊 ฟังเสียง</button>
+      <button type="button" id="vp-close" class="vp-close">ปิด</button>
+    </div>
+  </div>
+
+  <!-- Student Login Modal -->
+  <div id="login-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">🚦 เข้าสู่บทเรียน Road Signs</div>
+      <div class="modal-desc">กรอกข้อมูลนักเรียนเพื่อบันทึกคะแนนลงระบบ</div>
+      <div class="form-group">
+        <label for="inp-name">ชื่อ-นามสกุล</label>
+        <input type="text" id="inp-name" class="form-input" placeholder="เช่น ด.ช. รักเรียน ใจดี" />
+      </div>
+      <div class="form-group">
+        <label for="inp-room">ห้องเรียน (พิมพ์ 1/1 ระบบจะเติม ม. ให้อัตโนมัติ)</label>
+        <input type="text" id="inp-room" class="form-input" placeholder="เช่น 1/1 หรือ ม.1/1" />
+      </div>
+      <div class="form-group">
+        <label for="inp-id">รหัสนักเรียน (ตัวเลข 5 หลัก)</label>
+        <input type="text" id="inp-id" class="form-input" maxlength="5" inputmode="numeric" placeholder="เช่น 12345" />
+      </div>
+      <div id="login-error" class="form-error"></div>
+      <button type="button" id="btn-login-submit" class="btn-3d btn-sky" style="width: 100%; justify-content: center;">
+        🚀 เริ่มเรียนเลย!
+      </button>
+    </div>
+  </div>
+
+  <!-- Switch Account Confirm Modal -->
+  <div id="switch-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">🔄 ยืนยันการสลับบัญชี</div>
+      <div class="modal-desc">ต้องการออกจากบัญชีปัจจุบันเพื่อให้เพื่อนเข้าสู่ระบบใช่ไหมครับ?</div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button type="button" id="btn-switch-cancel" class="btn-3d btn-soft">ยกเลิก</button>
+        <button type="button" id="btn-switch-confirm" class="btn-3d btn-sky" style="background:var(--rose-500); box-shadow:0 4px 0 var(--rose-600);">สลับบัญชี</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Result Modal -->
+  <div id="score-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title" id="score-emoji">🎉 ผลการทำแบบทดสอบ</div>
+      <div class="score-big" id="score-big">0 / 12</div>
+      <div class="score-breakdown" id="score-breakdown"></div>
+      <div class="submit-status" id="submit-status">⏳ กำลังส่งคะแนนไปยัง Google Sheets...</div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" id="btn-close-score" class="btn-3d btn-soft">ดูเฉลย</button>
+        <button type="button" id="btn-try-again" class="btn-3d btn-sky" disabled>🔁 ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURATION & ASSETS (ปรับชื่อไฟล์รูป/เสียงได้ตรงนี้)
+       ===================================================================== */
+    const LESSON_NAME = 'ม.1 Unit 9f Curricular Cut Travel Signs';
+    const STORAGE_KEY = 'kruyanisa_student_profile';
+
+    const MEDIA_FILES = {
+      engineAudio: 'engine.mp3',
+      mainAudio: 'road_signs.mp3',
+      introDrive: 'intro_drive.jpg',
+      redCircle: 'sign_red_circle.jpg',
+      redTriangle: 'sign_red_triangle.jpg',
+      blueCircle: 'sign_blue_circle.jpg',
+      blueRect: 'sign_blue_rect.jpg',
+      green: 'sign_green.jpg',
+      yellow: 'sign_yellow.jpg',
+      orange: 'sign_orange.jpg',
+      brown: 'sign_brown.jpg'
+    };
+
+    // Visual cues synced to mainAudio timeline
+    const VISUAL_CUES = [
+      { id: 'intro',     start: 0.000,  label: '🚗 Road Signs Intro',     img: MEDIA_FILES.introDrive,  mode: 'cover' },
+      { id: 'red-c',     start: 26.726, label: '🔴 Red Circles',          img: MEDIA_FILES.redCircle,   mode: 'contain' },
+      { id: 'red-t',     start: 32.172, label: '🔺 Red Triangles',        img: MEDIA_FILES.redTriangle, mode: 'contain' },
+      { id: 'blue-c',    start: 35.785, label: '🔵 Blue Circles',         img: MEDIA_FILES.blueCircle,  mode: 'contain' },
+      { id: 'blue-r',    start: 41.628, label: '🟦 Rectangular Blue',     img: MEDIA_FILES.blueRect,    mode: 'contain' },
+      { id: 'green',     start: 50.872, label: '🟢 Green Signs',          img: MEDIA_FILES.green,       mode: 'contain' },
+      { id: 'yellow',    start: 56.268, label: '🟡 Yellow Signs',         img: MEDIA_FILES.yellow,      mode: 'contain' },
+      { id: 'orange',    start: 64.403, label: '🟠 Orange Signs',         img: MEDIA_FILES.orange,      mode: 'contain' },
+      { id: 'brown',     start: 70.273, label: '🟤 Brown Signs',          img: MEDIA_FILES.brown,       mode: 'contain' },
+      { id: 'outro',     start: 76.805, label: '👀 Watch Out!',           img: MEDIA_FILES.introDrive,  mode: 'cover' }
+    ];
+
+    /* =====================================================================
+       2. EXACT WORD-LEVEL SUBTITLES (preserved from road_signs.json)
+       ===================================================================== */
+    const SEGMENTS = [
+      {
+        start: 0.091, end: 0.751,
+        words: [
+          { word: "Road", start: 0.091, end: 0.351 },
+          { word: "Signs", start: 0.411, end: 0.751 }
+        ]
+      },
+      {
+        start: 1.952, end: 8.195,
+        words: [
+          { word: "If", start: 1.952, end: 2.032 },
+          { word: "you", start: 2.092, end: 2.232 },
+          { word: "think", start: 2.272, end: 2.512 },
+          { word: "that", start: 2.552, end: 2.692 },
+          { word: "you", start: 2.732, end: 2.892 },
+          { word: "don't", start: 3.033, end: 3.273 },
+          { word: "need", start: 3.313, end: 3.513 },
+          { word: "to", start: 3.553, end: 3.613 },
+          { word: "pay", start: 3.653, end: 3.853, vKey: "pay attention" },
+          { word: "attention", start: 3.893, end: 4.453, vKey: "pay attention" },
+          { word: "to", start: 4.513, end: 4.633 },
+          { word: "road", start: 4.693, end: 4.953, vKey: "road signs" },
+          { word: "signs", start: 4.994, end: 5.354, vKey: "road signs" },
+          { word: "because", start: 5.714, end: 5.994 },
+          { word: "you", start: 6.094, end: 6.214 },
+          { word: "don't", start: 6.254, end: 6.434 },
+          { word: "drive", start: 6.494, end: 6.714, vKey: "drive" },
+          { word: "a", start: 6.754, end: 6.794 },
+          { word: "car,", start: 6.834, end: 7.135, vKey: "by car" },
+          { word: "think", start: 7.775, end: 7.955, vKey: "Think again!" },
+          { word: "again.", start: 7.995, end: 8.195, vKey: "Think again!" }
+        ]
+      },
+      {
+        start: 8.956, end: 10.876,
+        words: [
+          { word: "They", start: 8.956, end: 9.116 },
+          { word: "are", start: 9.156, end: 9.236 },
+          { word: "there", start: 9.276, end: 9.496 },
+          { word: "for", start: 9.596, end: 9.756 },
+          { word: "everyone's", start: 9.976, end: 10.456 },
+          { word: "safety.", start: 10.516, end: 10.876, vKey: "safety" }
+        ]
+      },
+      {
+        start: 11.617, end: 17.12,
+        words: [
+          { word: "So,", start: 11.617, end: 11.837 },
+          { word: "if", start: 12.157, end: 12.237 },
+          { word: "you", start: 12.277, end: 12.397 },
+          { word: "ride", start: 12.477, end: 12.637, vKey: "ride" },
+          { word: "a", start: 12.677, end: 12.717 },
+          { word: "bicycle", start: 12.757, end: 13.258, vKey: "by bike" },
+          { word: "or", start: 13.618, end: 13.678 },
+          { word: "even", start: 13.938, end: 14.138 },
+          { word: "just", start: 14.198, end: 14.378 },
+          { word: "walk,", start: 14.458, end: 14.778, vKey: "on foot" },
+          { word: "you", start: 15.239, end: 15.439 },
+          { word: "need", start: 15.459, end: 15.639 },
+          { word: "to", start: 15.679, end: 15.739 },
+          { word: "know", start: 15.799, end: 15.999 },
+          { word: "what", start: 16.119, end: 16.299 },
+          { word: "the", start: 16.319, end: 16.419 },
+          { word: "signs", start: 16.479, end: 16.82, vKey: "road signs" },
+          { word: "mean.", start: 16.9, end: 17.12 }
+        ]
+      },
+      {
+        start: 18.097, end: 25.305,
+        words: [
+          { word: "There", start: 18.097, end: 18.237 },
+          { word: "are", start: 18.297, end: 18.417 },
+          { word: "many", start: 18.518, end: 18.778 },
+          { word: "different", start: 18.838, end: 19.178 },
+          { word: "signs,", start: 19.238, end: 19.599, vKey: "road signs" },
+          { word: "and", start: 20.079, end: 20.199 },
+          { word: "it's", start: 20.46, end: 20.6 },
+          { word: "hard", start: 20.64, end: 20.84 },
+          { word: "to", start: 20.86, end: 20.94 },
+          { word: "memorise", start: 21.0, end: 21.481, vKey: "memorise" },
+          { word: "all", start: 21.561, end: 21.681 },
+          { word: "of", start: 21.701, end: 21.741 },
+          { word: "them,", start: 21.781, end: 21.921 },
+          { word: "but", start: 22.562, end: 22.702 },
+          { word: "you", start: 22.782, end: 22.882 },
+          { word: "should", start: 22.902, end: 23.082 },
+          { word: "try", start: 23.122, end: 23.323 },
+          { word: "to", start: 23.363, end: 23.443 },
+          { word: "remember", start: 23.503, end: 23.883 },
+          { word: "the", start: 23.983, end: 24.103 },
+          { word: "most", start: 24.184, end: 24.424 },
+          { word: "important", start: 24.544, end: 25.024 },
+          { word: "ones.", start: 25.125, end: 25.305 }
+        ]
+      },
+      {
+        start: 26.726, end: 34.595,
+        words: [
+          { word: "Signs", start: 26.726, end: 27.047 },
+          { word: "with", start: 27.107, end: 27.267 },
+          { word: "red", start: 27.367, end: 27.547, badge: "badge-red-circle" },
+          { word: "circles", start: 27.627, end: 28.048, vKey: "circle" },
+          { word: "show", start: 28.268, end: 28.528, vKey: "show" },
+          { word: "speed", start: 28.628, end: 28.989, vKey: "speed limit" },
+          { word: "limits", start: 29.029, end: 29.329, vKey: "speed limit" },
+          { word: "and", start: 29.649, end: 29.77 },
+          { word: "tell", start: 30.07, end: 30.25 },
+          { word: "you", start: 30.29, end: 30.39 },
+          { word: "what", start: 30.43, end: 30.57 },
+          { word: "you", start: 30.61, end: 30.751 },
+          { word: "mustn't", start: 30.871, end: 31.231 },
+          { word: "do,", start: 31.311, end: 31.491 },
+          { word: "while", start: 32.172, end: 32.372 },
+          { word: "signs", start: 32.432, end: 32.713 },
+          { word: "with", start: 32.773, end: 32.913 },
+          { word: "red", start: 32.973, end: 33.133, badge: "badge-red-triangle" },
+          { word: "triangles", start: 33.213, end: 33.714, vKey: "triangle" },
+          { word: "give", start: 33.914, end: 34.094, vKey: "give" },
+          { word: "warnings.", start: 34.154, end: 34.595, vKey: "warning" }
+        ]
+      },
+      {
+        start: 35.785, end: 49.631,
+        words: [
+          { word: "Signs", start: 35.785, end: 36.045 },
+          { word: "with", start: 36.085, end: 36.205 },
+          { word: "blue", start: 36.305, end: 36.545, badge: "badge-blue-circle" },
+          { word: "circles", start: 36.605, end: 37.026, vKey: "circle" },
+          { word: "usually", start: 37.426, end: 37.686 },
+          { word: "give", start: 37.726, end: 37.906, vKey: "give" },
+          { word: "positive", start: 38.046, end: 38.526, vKey: "positive" },
+          { word: "instructions", start: 38.566, end: 39.127, vKey: "instructions" },
+          { word: "about", start: 39.447, end: 39.687 },
+          { word: "which", start: 39.847, end: 40.047 },
+          { word: "direction", start: 40.087, end: 40.587, vKey: "directions" },
+          { word: "to", start: 40.627, end: 40.707 },
+          { word: "follow,", start: 40.747, end: 41.047 },
+          { word: "while", start: 41.628, end: 41.868 },
+          { word: "rectangular", start: 41.968, end: 42.708, badge: "badge-blue-rect" },
+          { word: "blue", start: 42.728, end: 42.908 },
+          { word: "signs", start: 42.968, end: 43.308 },
+          { word: "give", start: 43.489, end: 43.669, vKey: "give" },
+          { word: "information", start: 43.809, end: 44.409 },
+          { word: "and", start: 44.549, end: 44.629 },
+          { word: "directions", start: 44.669, end: 45.189, vKey: "directions" },
+          { word: "on", start: 45.349, end: 45.429 },
+          { word: "motorways", start: 45.509, end: 46.11, vKey: "motorway" },
+          { word: "and", start: 46.67, end: 46.83 },
+          { word: "tell", start: 46.97, end: 47.13 },
+          { word: "us", start: 47.17, end: 47.27 },
+          { word: "which", start: 47.37, end: 47.57 },
+          { word: "lanes", start: 47.65, end: 47.931, vKey: "lane" },
+          { word: "bicycles", start: 48.071, end: 48.631, vKey: "by bike" },
+          { word: "can", start: 48.711, end: 48.871 },
+          { word: "use", start: 49.011, end: 49.131 },
+          { word: "in", start: 49.171, end: 49.251 },
+          { word: "towns.", start: 49.291, end: 49.631 }
+        ]
+      },
+      {
+        start: 50.872, end: 55.134,
+        words: [
+          { word: "Green", start: 50.872, end: 51.152, badge: "badge-green-pill" },
+          { word: "signs", start: 51.212, end: 51.532 },
+          { word: "give", start: 51.612, end: 51.772, vKey: "give" },
+          { word: "precise", start: 51.872, end: 52.353, vKey: "precise" },
+          { word: "information", start: 52.393, end: 52.913 },
+          { word: "about", start: 53.113, end: 53.353 },
+          { word: "directions", start: 53.433, end: 53.993, vKey: "directions" },
+          { word: "and", start: 54.413, end: 54.513 },
+          { word: "distances.", start: 54.594, end: 55.134, vKey: "distance" }
+        ]
+      },
+      {
+        start: 56.268, end: 63.301,
+        words: [
+          { word: "Yellow", start: 56.268, end: 56.549, badge: "badge-yellow-pill" },
+          { word: "signs", start: 56.629, end: 56.909 },
+          { word: "with", start: 56.989, end: 57.13 },
+          { word: "black", start: 57.21, end: 57.49 },
+          { word: "letters", start: 57.55, end: 57.891 },
+          { word: "or", start: 57.971, end: 58.051 },
+          { word: "symbols", start: 58.111, end: 58.492 },
+          { word: "give", start: 58.873, end: 59.033, vKey: "give" },
+          { word: "warnings", start: 59.113, end: 59.554, vKey: "warning" },
+          { word: "to", start: 59.614, end: 59.714 },
+          { word: "drive", start: 59.754, end: 60.075, vKey: "drive" },
+          { word: "carefully", start: 60.175, end: 60.716 },
+          { word: "and", start: 61.157, end: 61.297 },
+          { word: "inform", start: 61.417, end: 61.798, vKey: "inform" },
+          { word: "you", start: 61.838, end: 61.978 },
+          { word: "about", start: 62.099, end: 62.299 },
+          { word: "the", start: 62.339, end: 62.419 },
+          { word: "condition", start: 62.439, end: 62.82, vKey: "condition" },
+          { word: "of", start: 62.84, end: 62.9 },
+          { word: "the", start: 62.94, end: 63.02 },
+          { word: "road.", start: 63.06, end: 63.301 }
+        ]
+      },
+      {
+        start: 64.403, end: 69.312,
+        words: [
+          { word: "Orange", start: 64.403, end: 64.663, badge: "badge-orange-pill" },
+          { word: "signs", start: 64.723, end: 65.044 },
+          { word: "with", start: 65.164, end: 65.304 },
+          { word: "black", start: 65.385, end: 65.605 },
+          { word: "letters", start: 65.645, end: 65.966 },
+          { word: "or", start: 66.086, end: 66.166 },
+          { word: "symbols", start: 66.226, end: 66.567 },
+          { word: "inform", start: 67.028, end: 67.408, vKey: "inform" },
+          { word: "you", start: 67.428, end: 67.589 },
+          { word: "that", start: 67.649, end: 67.769 },
+          { word: "there", start: 67.809, end: 67.969 },
+          { word: "are", start: 68.029, end: 68.13 },
+          { word: "road", start: 68.23, end: 68.49, vKey: "road works" },
+          { word: "works", start: 68.55, end: 68.871, vKey: "road works" },
+          { word: "ahead.", start: 69.031, end: 69.312 }
+        ]
+      },
+      {
+        start: 70.273, end: 75.924,
+        words: [
+          { word: "Brown", start: 70.273, end: 70.594, badge: "badge-brown-pill" },
+          { word: "signs", start: 70.654, end: 70.935 },
+          { word: "give", start: 71.275, end: 71.435, vKey: "give" },
+          { word: "directions", start: 71.456, end: 71.916, vKey: "directions" },
+          { word: "to", start: 71.996, end: 72.097 },
+          { word: "places", start: 72.137, end: 72.497 },
+          { word: "of", start: 72.678, end: 72.758 },
+          { word: "historic,", start: 72.778, end: 73.439, vKey: "historic" },
+          { word: "cultural", start: 73.88, end: 74.341, vKey: "cultural" },
+          { word: "or", start: 74.601, end: 74.681 },
+          { word: "recreational", start: 74.761, end: 75.483, vKey: "recreational" },
+          { word: "interest.", start: 75.543, end: 75.924, vKey: "interest" }
+        ]
+      },
+      {
+        start: 76.805, end: 80.452,
+        words: [
+          { word: "So,", start: 76.805, end: 77.006 },
+          { word: "next", start: 77.526, end: 77.687 },
+          { word: "time", start: 77.727, end: 77.907 },
+          { word: "you're", start: 77.927, end: 78.168 },
+          { word: "out", start: 78.268, end: 78.388, vKey: "be out and about" },
+          { word: "and", start: 78.428, end: 78.508, vKey: "be out and about" },
+          { word: "about,", start: 78.548, end: 78.849, vKey: "be out and about" },
+          { word: "watch", start: 79.29, end: 79.53, vKey: "watch out for", redOutro: true },
+          { word: "out", start: 79.63, end: 79.75, vKey: "watch out for", redOutro: true },
+          { word: "for", start: 79.851, end: 79.951, vKey: "watch out for", redOutro: true },
+          { word: "the", start: 79.991, end: 80.071, redOutro: true },
+          { word: "signs.", start: 80.131, end: 80.452, redOutro: true }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       3. VOCABULARY DICTIONARY (Contextual Thai Meanings)
+       ===================================================================== */
+    const VOCAB_DICT = {
+      "by bike":          { pos: "phr", meaning: "โดยรถจักรยาน (bicycle = รถจักรยาน)" },
+      "by car":           { pos: "phr", meaning: "โดยรถยนต์ (car = รถยนต์)" },
+      "on foot":          { pos: "phr", meaning: "โดยการเดินเท้า (walk = เดิน)" },
+      "drive":            { pos: "v",   meaning: "ขับ (รถ)" },
+      "give":             { pos: "v",   meaning: "ให้ (คำเตือน / ทิศทาง / ข้อมูล)" },
+      "inform":           { pos: "v",   meaning: "แจ้งให้ทราบ / บอกข้อมูล" },
+      "memorise":         { pos: "v",   meaning: "จดจำ / ท่องจำ" },
+      "ride":             { pos: "v",   meaning: "ขี่ (จักรยาน / มอเตอร์ไซค์)" },
+      "show":             { pos: "v",   meaning: "แสดง / บอก" },
+      "circle":           { pos: "n",   meaning: "วงกลม" },
+      "condition":        { pos: "n",   meaning: "สภาพ (ของถนน)" },
+      "directions":       { pos: "n",   meaning: "ทิศทาง / เส้นทาง" },
+      "distance":         { pos: "n",   meaning: "ระยะทาง" },
+      "instructions":     { pos: "n",   meaning: "คำสั่ง / คำแนะนำ (ให้ปฏิบัติตาม)" },
+      "interest":         { pos: "n",   meaning: "ความน่าสนใจ (สถานที่น่าสนใจ)" },
+      "lane":             { pos: "n",   meaning: "ช่องทางจราจร / เลน" },
+      "motorway":         { pos: "n",   meaning: "ทางหลวงพิเศษ / มอเตอร์เวย์" },
+      "road signs":       { pos: "n",   meaning: "ป้ายจราจร" },
+      "road works":       { pos: "n",   meaning: "งานซ่อมถนน / งานก่อสร้างถนน" },
+      "safety":           { pos: "n",   meaning: "ความปลอดภัย" },
+      "speed limit":      { pos: "n",   meaning: "การจำกัดความเร็ว" },
+      "triangle":         { pos: "n",   meaning: "รูปสามเหลี่ยม" },
+      "warning":          { pos: "n",   meaning: "คำเตือน" },
+      "cultural":         { pos: "adj", meaning: "ทางวัฒนธรรม" },
+      "historic":         { pos: "adj", meaning: "ทางประวัติศาสตร์" },
+      "positive":         { pos: "adj", meaning: "เชิงบวก (คำสั่งที่บอกให้ทำตาม)" },
+      "precise":          { pos: "adj", meaning: "แม่นยำ / ชัดเจน" },
+      "recreational":     { pos: "adj", meaning: "เพื่อการพักผ่อนหย่อนใจ / นันทนาการ" },
+      "pay attention":    { pos: "phr", meaning: "ให้ความสนใจ / สังเกต" },
+      "Think again!":     { pos: "phr", meaning: "คิดดูใหม่นะ!" },
+      "be out and about": { pos: "phr", meaning: "ออกไปข้างนอก / ออกไปทำธุระข้างนอก" },
+      "watch out for":    { pos: "phr v", meaning: "คอยระวัง / คอยสังเกต" }
+    };
+
+    /* =====================================================================
+       4. QUIZ QUESTIONS (6 Questions x 2 Points = 12 Points Max)
+       ===================================================================== */
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: 'tf',
+        prompt: 'Read the summary. Is it True or False?',
+        summary: 'Road signs are different in shape and colour. Signs with red circles show speed limits while signs with red triangles give warnings. Signs with blue circles give instructions about which direction to follow while rectangular blue signs give directions on motorways. Green signs give specific information about directions and distances. Orange signs inform people that there are roadworks ahead. Brown signs give directions to places of historic, cultural or recreational interest.',
+        options: [
+          { value: 'True',  label: 'True (จริง — ตรงตามบทอ่าน)' },
+          { value: 'False', label: 'False (เท็จ — ไม่ตรงตามบทอ่าน)' }
+        ],
+        answer: 'True',
+        hint: 'ลองเทียบสีและรูปร่างของป้ายแต่ละชนิดในกรอบสรุปกับบทอ่าน (Red circle, Red triangle, Blue circle, Rectangular blue, Green, Orange, Brown) ตรงกันทั้งหมดไหมเอ่ย?',
+        evidence: 'ถูกต้อง! ข้อมูลสรุปทั้งหมดตรงตามบทอ่าน <strong>Road Signs</strong> ทุกข้อเลยครับ'
+      },
+      {
+        id: 2,
+        prompt: 'Which sign tells you what you mustn\'t do?',
+        options: [
+          { value: 'red circle',   label: 'red circle',   swatch: 'sw-red-circle' },
+          { value: 'red triangle', label: 'red triangle', swatch: 'sw-red-tri' },
+          { value: 'blue circle',  label: 'blue circle',  swatch: 'sw-blue-circle' },
+          { value: 'orange sign',  label: 'orange sign',  swatch: 'sw-orange' }
+        ],
+        answer: 'red circle',
+        hint: 'ดูประโยคแรกของป้ายสีแดง: "Signs with ... show speed limits and tell you what you mustn\'t do"',
+        evidence: 'Signs with <strong>red circles</strong> show speed limits and tell you <u>what you mustn\'t do</u>.'
+      },
+      {
+        id: 3,
+        prompt: 'Which sign gives you information about the condition of a road?',
+        options: [
+          { value: 'green sign', label: 'green sign', swatch: 'sw-green' },
+          { value: 'yellow sign with black letters', label: 'yellow sign with black letters', swatch: 'sw-yellow' },
+          { value: 'orange sign with black letters', label: 'orange sign with black letters', swatch: 'sw-orange' },
+          { value: 'rectangular blue sign', label: 'rectangular blue sign', swatch: 'sw-blue-rect' }
+        ],
+        answer: 'yellow sign with black letters',
+        hint: 'มองหาคำว่า "condition of the road" (สภาพถนน) ในย่อหน้าป้ายสีเหลืองครับ',
+        evidence: '<strong>Yellow signs with black letters</strong> or symbols give warnings to drive carefully and <u>inform you about the condition of the road</u>.'
+      },
+      {
+        id: 4,
+        prompt: 'Which sign tells you how fast you can drive?',
+        options: [
+          { value: 'blue circle',  label: 'blue circle',  swatch: 'sw-blue-circle' },
+          { value: 'green sign',   label: 'green sign',   swatch: 'sw-green' },
+          { value: 'red circle',   label: 'red circle',   swatch: 'sw-red-circle' },
+          { value: 'yellow sign',  label: 'yellow sign',  swatch: 'sw-yellow' }
+        ],
+        answer: 'red circle',
+        hint: '"how fast you can drive" มีความหมายเดียวกับคำว่า "speed limits" (จำกัดความเร็ว)',
+        evidence: 'Signs with <strong>red circles</strong> <u>show speed limits</u> and tell you what you mustn\'t do.'
+      },
+      {
+        id: 5,
+        prompt: 'Which sign shows you which direction to follow?',
+        options: [
+          { value: 'red triangle', label: 'red triangle', swatch: 'sw-red-tri' },
+          { value: 'brown sign',   label: 'brown sign',   swatch: 'sw-brown' },
+          { value: 'blue circle',  label: 'blue circle',  swatch: 'sw-blue-circle' },
+          { value: 'orange sign',  label: 'orange sign',  swatch: 'sw-orange' }
+        ],
+        answer: 'blue circle',
+        hint: 'ดูป้ายสีน้ำเงินทรงกลมที่ให้ "positive instructions about which direction to follow"',
+        evidence: 'Signs with <strong>blue circles</strong> <u>usually give positive instructions about which direction to follow</u>.'
+      },
+      {
+        id: 6,
+        prompt: 'Which sign tells you where there is a museum?',
+        options: [
+          { value: 'brown sign',  label: 'brown sign',  swatch: 'sw-brown' },
+          { value: 'green sign',  label: 'green sign',  swatch: 'sw-green' },
+          { value: 'yellow sign', label: 'yellow sign', swatch: 'sw-yellow' },
+          { value: 'blue circle', label: 'blue circle', swatch: 'sw-blue-circle' }
+        ],
+        answer: 'brown sign',
+        hint: 'Museum (พิพิธภัณฑ์) เป็นสถานที่ทางประวัติศาสตร์และวัฒนธรรม (historic, cultural) ใช้ป้ายสีไหนเอ่ย?',
+        evidence: '<strong>Brown signs</strong> <u>give directions to places of historic, cultural or recreational interest</u>.'
+      }
+    ];
+
+    /* =====================================================================
+       5. SOUND EFFECTS (Web Audio API — Zero external SFX files)
+       ===================================================================== */
+    let audioCtx = null;
+    function playTone(freq, dur = 0.14, type = 'sine', vol = 0.14, delay = 0) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+    function sfxClick()   { playTone(620, 0.06, 'sine', 0.08); }
+    function sfxCorrect() { playTone(587, 0.12, 'triangle', 0.14, 0); playTone(880, 0.22, 'triangle', 0.15, 0.1); }
+    function sfxWrong()   { playTone(240, 0.16, 'sawtooth', 0.1, 0); playTone(190, 0.2, 'sawtooth', 0.1, 0.13); }
+    function sfxFanfare() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.14, i * 0.09)); }
+
+    /* =====================================================================
+       6. STATE & DOM REFERENCES
+       ===================================================================== */
+    const engineAudio     = document.getElementById('engine-audio');
+    const mainAudio       = document.getElementById('main-audio');
+    const stageWrapper    = document.getElementById('stage-wrapper');
+    const stageImg        = document.getElementById('stage-img');
+    const stageLabel      = document.getElementById('stage-label');
+    const subtitleOverlay = document.getElementById('subtitle-overlay');
+    const progressSlider  = document.getElementById('progress-slider');
+    const timeCurrentEl   = document.getElementById('time-current');
+    const timeTotalEl     = document.getElementById('time-total');
+    const btnPlay         = document.getElementById('btn-play');
+    const btnReplay       = document.getElementById('btn-replay');
+    const btnCC           = document.getElementById('btn-cc');
+    const btnFS           = document.getElementById('btn-fs');
+    const speedSelect     = document.getElementById('speed-select');
+    const fsPlay          = document.getElementById('fs-play');
+    const fsPrev          = document.getElementById('fs-prev');
+    const fsNext          = document.getElementById('fs-next');
+    const fsExit          = document.getElementById('fs-exit');
+    const signStrip       = document.getElementById('sign-strip');
+    const btnTogglePass   = document.getElementById('btn-toggle-passage');
+    const passageBox      = document.getElementById('passage-box');
+    const vocabPopover    = document.getElementById('vocab-popover');
+
+    let isEnginePlaying   = false;
+    let engineIntroPlayed = false;
+    let rafId             = null;
+    let currentSegIdx     = -1;
+    let currentWordIdx    = -1;
+    let currentCueId      = 'intro';
+    let ccEnabled         = true;
+    let activeVocabWord   = '';
+
+    // Quiz state
+    const userAnswers     = {};
+    const hintedIds       = new Set(); // Unique hinted question IDs (retained on clear)
+    let isSubmitting      = false;
+    let studentProfile    = null;
+
+    /* =====================================================================
+       7. RENDER SIGN CHIPS & FULL TEXTBOOK-STYLED READING PASSAGE
+       ===================================================================== */
+    function renderSignStrip() {
+      signStrip.innerHTML = '';
+      VISUAL_CUES.forEach((cue, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sign-chip' + (idx === 0 ? ' active' : '');
+        btn.dataset.cueId = cue.id;
+        btn.textContent = cue.label;
+        btn.addEventListener('click', () => {
+          sfxClick();
+          stopEngine();
+          engineIntroPlayed = true;
+          mainAudio.currentTime = cue.start;
+          updateStageAndSubtitle(cue.start, true);
+          mainAudio.play().catch(() => {});
+          startSyncLoop();
+          updatePlayButtons(true);
+        });
+        signStrip.appendChild(btn);
+      });
+    }
+
+    // Group segments into textbook paragraphs
+    const PASSAGE_PARAGRAPHS = [
+      { segs: [1, 2, 3], bold: false },
+      { segs: [4],       bold: false },
+      { segs: [5],       bold: true },
+      { segs: [6],       bold: true },
+      { segs: [7],       bold: true },
+      { segs: [8],       bold: true },
+      { segs: [9],       bold: true },
+      { segs: [10],      bold: true },
+      { segs: [11],      bold: true }
+    ];
+
+    function renderPassage() {
+      passageBox.innerHTML = '';
+      PASSAGE_PARAGRAPHS.forEach(group => {
+        const p = document.createElement('p');
+        p.className = 'passage-para' + (group.bold ? ' passage-bold' : '');
+
+        group.segs.forEach((segIdx, sPos) => {
+          const seg = SEGMENTS[segIdx];
+          seg.words.forEach((wObj, wIdx) => {
+            const span = document.createElement('span');
+            let cls = 'p-word';
+            if (wObj.badge) cls += ' ' + wObj.badge;
+            if (wObj.redOutro) cls += ' text-red-outro';
+            if (wObj.vKey) cls += ' vocab-hit';
+            span.className = cls;
+            span.dataset.seg = segIdx;
+            span.dataset.word = wIdx;
+            span.textContent = wObj.word;
+
+            if (wObj.vKey) {
+              span.addEventListener('click', (ev) => showVocabPopover(wObj.vKey, ev));
+            }
+            p.appendChild(span);
+            p.appendChild(document.createTextNode(' '));
+          });
+          if (sPos < group.segs.length - 1) p.appendChild(document.createTextNode(' '));
+        });
+
+        passageBox.appendChild(p);
+      });
+    }
+
+    btnTogglePass.addEventListener('click', () => {
+      sfxClick();
+      const isOpen = passageBox.classList.toggle('open');
+      btnTogglePass.textContent = isOpen
+        ? '📕 ปิดบทอ่านทั้งหมด (Hide Reading Text)'
+        : '📖 เปิดบทอ่านทั้งหมด (Show Reading Text)';
+    });
+
+    /* =====================================================================
+       8. 60FPS AUDIO + IMAGE + SUBTITLE SYNC ENGINE
+       ===================================================================== */
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function setVisualCue(cue) {
+      if (!cue || currentCueId === cue.id) return;
+      currentCueId = cue.id;
+      stageImg.style.opacity = '0.25';
+      setTimeout(() => {
+        stageImg.src = cue.img;
+        stageImg.className = 'stage-img ' + (cue.mode === 'contain' ? 'mode-contain' : 'mode-cover');
+        stageImg.style.opacity = '1';
+      }, 90);
+      stageLabel.className = 'stage-label';
+      stageLabel.textContent = cue.label;
+
+      document.querySelectorAll('.sign-chip').forEach(ch => {
+        ch.classList.toggle('active', ch.dataset.cueId === cue.id);
+      });
+    }
+
+    function renderOverlaySegment(segIdx) {
+      currentSegIdx = segIdx;
+      const seg = SEGMENTS[segIdx];
+      if (!seg) return;
+      subtitleOverlay.innerHTML = '';
+      seg.words.forEach((wObj, wIdx) => {
+        const span = document.createElement('span');
+        span.className = 'sub-word' + (wObj.vKey ? ' vocab-hit' : '');
+        span.dataset.widx = wIdx;
+        span.textContent = wObj.word;
+        if (wObj.vKey) {
+          span.addEventListener('click', (ev) => showVocabPopover(wObj.vKey, ev));
+        }
+        subtitleOverlay.appendChild(span);
+        subtitleOverlay.appendChild(document.createTextNode(' '));
+      });
+    }
+
+    function updateStageAndSubtitle(rawTime, forceRender = false) {
+      // +0.04s (40ms) lead offset for zero-lag highlight
+      const t = rawTime + 0.04;
+
+      // 1. Update visual cue (scan backwards)
+      for (let i = VISUAL_CUES.length - 1; i >= 0; i--) {
+        if (t >= VISUAL_CUES[i].start) {
+          setVisualCue(VISUAL_CUES[i]);
+          break;
+        }
+      }
+
+      // 2. Find active segment (scan backwards)
+      let segIdx = -1;
+      for (let i = SEGMENTS.length - 1; i >= 0; i--) {
+        if (t >= SEGMENTS[i].start) {
+          segIdx = i;
+          break;
+        }
+      }
+
+      if (segIdx === -1) return;
+      if (segIdx !== currentSegIdx || forceRender) {
+        renderOverlaySegment(segIdx);
+        currentWordIdx = -1;
+      }
+
+      // 3. Find active word inside segment (scan backwards)
+      const words = SEGMENTS[segIdx].words;
+      let wIdx = -1;
+      for (let j = words.length - 1; j >= 0; j--) {
+        if (t >= words[j].start) {
+          wIdx = j;
+          break;
+        }
+      }
+
+      if (wIdx !== currentWordIdx) {
+        currentWordIdx = wIdx;
+        // Highlight overlay subtitle word
+        const subSpans = subtitleOverlay.querySelectorAll('.sub-word');
+        subSpans.forEach((sp, idx) => sp.classList.toggle('active', idx === wIdx));
+
+        // Highlight collapsible passage word
+        passageBox.querySelectorAll('.p-word.active').forEach(el => el.classList.remove('active'));
+        const activeP = passageBox.querySelector(`.p-word[data-seg="${segIdx}"][data-word="${wIdx}"]`);
+        if (activeP) activeP.classList.add('active');
+      }
+    }
+
+    function syncLoop() {
+      if (!mainAudio.paused && !mainAudio.ended) {
+        const cur = mainAudio.currentTime;
+        progressSlider.value = cur;
+        timeCurrentEl.textContent = formatTime(cur);
+        updateStageAndSubtitle(cur);
+        rafId = requestAnimationFrame(syncLoop);
+      }
+    }
+
+    function startSyncLoop() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(syncLoop);
+    }
+
+    function stopSyncLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function stopEngine() {
+      if (isEnginePlaying) {
+        engineAudio.pause();
+        engineAudio.currentTime = 0;
+        isEnginePlaying = false;
+      }
+    }
+
+    function updatePlayButtons(playing) {
+      btnPlay.textContent = playing ? '⏸️ หยุดชั่วคราว (Pause)' : '▶️ เล่นต่อ (Play)';
+      fsPlay.textContent  = playing ? '⏸️ Pause' : '▶️ Play';
+    }
+
+    function togglePlayback() {
+      closeVocabPopover();
+      if (isEnginePlaying) {
+        engineAudio.pause();
+        isEnginePlaying = false;
+        updatePlayButtons(false);
+        return;
+      }
+      if (!mainAudio.paused) {
+        mainAudio.pause();
+        stopSyncLoop();
+        updatePlayButtons(false);
+        return;
+      }
+      // Play 5s engine intro first when starting from beginning
+      if (!engineIntroPlayed && mainAudio.currentTime < 0.2) {
+        isEnginePlaying = true;
+        stageLabel.className = 'stage-label engine-pill';
+        stageLabel.textContent = '🔑 Starting Engine...';
+        subtitleOverlay.innerHTML = '🚗 <em>กำลังสตาร์ทรถ... เตรียมพร้อมเรียนรู้ป้ายจราจร!</em>';
+        updatePlayButtons(true);
+        engineAudio.currentTime = 0;
+        engineAudio.play().catch(() => {
+          // Fallback if engine.mp3 fails to load
+          isEnginePlaying = false;
+          engineIntroPlayed = true;
+          startMainAudio();
+        });
+      } else {
+        startMainAudio();
+      }
+    }
+
+    function startMainAudio() {
+      mainAudio.playbackRate = parseFloat(speedSelect.value) || 1;
+      mainAudio.play().catch(() => {});
+      startSyncLoop();
+      updatePlayButtons(true);
+    }
+
+    engineAudio.addEventListener('ended', () => {
+      isEnginePlaying = false;
+      engineIntroPlayed = true;
+      stageLabel.className = 'stage-label';
+      stageLabel.textContent = VISUAL_CUES[0].label;
+      startMainAudio();
+    });
+
+    mainAudio.addEventListener('loadedmetadata', () => {
+      if (isFinite(mainAudio.duration)) {
+        progressSlider.max = mainAudio.duration;
+        timeTotalEl.textContent = formatTime(mainAudio.duration);
+      }
+    });
+
+    mainAudio.addEventListener('ended', () => {
+      stopSyncLoop();
+      updatePlayButtons(false);
+      btnPlay.textContent = '🔁 ฟังอีกรอบ (Replay)';
+    });
+
+    btnPlay.addEventListener('click', togglePlayback);
+    fsPlay.addEventListener('click', togglePlayback);
+
+    btnReplay.addEventListener('click', () => {
+      sfxClick();
+      stopSyncLoop();
+      mainAudio.pause();
+      mainAudio.currentTime = 0;
+      progressSlider.value = 0;
+      timeCurrentEl.textContent = '0:00';
+      currentSegIdx = -1;
+      currentWordIdx = -1;
+      currentCueId = '';
+      setVisualCue(VISUAL_CUES[0]);
+      engineIntroPlayed = false;
+      togglePlayback();
+    });
+
+    progressSlider.addEventListener('input', () => {
+      stopEngine();
+      engineIntroPlayed = true;
+      const val = parseFloat(progressSlider.value);
+      mainAudio.currentTime = val;
+      timeCurrentEl.textContent = formatTime(val);
+      updateStageAndSubtitle(val, true);
+    });
+
+    speedSelect.addEventListener('change', () => {
+      mainAudio.playbackRate = parseFloat(speedSelect.value) || 1;
+    });
+
+    btnCC.addEventListener('click', () => {
+      sfxClick();
+      ccEnabled = !ccEnabled;
+      subtitleOverlay.classList.toggle('hidden', !ccEnabled);
+      btnCC.classList.toggle('is-on', ccEnabled);
+      btnCC.textContent = ccEnabled ? '💬 CC: เปิด' : '💬 CC: ปิด';
+    });
+
+    // Prev / Next Cue inside Fullscreen
+    function jumpRelativeCue(delta) {
+      sfxClick();
+      stopEngine();
+      engineIntroPlayed = true;
+      const idx = VISUAL_CUES.findIndex(c => c.id === currentCueId);
+      const nextIdx = Math.max(0, Math.min(VISUAL_CUES.length - 1, (idx === -1 ? 0 : idx) + delta));
+      const target = VISUAL_CUES[nextIdx];
+      mainAudio.currentTime = target.start;
+      updateStageAndSubtitle(target.start, true);
+      if (mainAudio.paused) {
+        startMainAudio();
+      }
+    }
+    fsPrev.addEventListener('click', () => jumpRelativeCue(-1));
+    fsNext.addEventListener('click', () => jumpRelativeCue(1));
+
+    /* =====================================================================
+       9. FULLSCREEN MODE + MOBILE PSEUDO-FULLSCREEN FALLBACK
+       ===================================================================== */
+    function isInFullscreen() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || stageWrapper.classList.contains('pseudo-fs'));
+    }
+    function enterFullscreen() {
+      if (stageWrapper.requestFullscreen) {
+        stageWrapper.requestFullscreen().catch(() => stageWrapper.classList.add('pseudo-fs'));
+      } else if (stageWrapper.webkitRequestFullscreen) {
+        stageWrapper.webkitRequestFullscreen();
+      } else {
+        stageWrapper.classList.add('pseudo-fs');
+      }
+    }
+    function exitFullscreen() {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+      stageWrapper.classList.remove('pseudo-fs');
+      closeVocabPopover();
+    }
+    btnFS.addEventListener('click', () => { sfxClick(); isInFullscreen() ? exitFullscreen() : enterFullscreen(); });
+    fsExit.addEventListener('click', exitFullscreen);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && stageWrapper.classList.contains('pseudo-fs')) exitFullscreen();
+    });
+
+    /* =====================================================================
+       10. FULLSCREEN-SAFE VOCABULARY POPOVER
+       ===================================================================== */
+    function showVocabPopover(vKey, event) {
+      event.stopPropagation();
+      const entry = VOCAB_DICT[vKey];
+      if (!entry) return;
+
+      // Pause audio so student can read meaning calmly
+      stopEngine();
+      if (!mainAudio.paused) {
+        mainAudio.pause();
+        stopSyncLoop();
+        updatePlayButtons(false);
+      }
+
+      activeVocabWord = vKey;
+      document.getElementById('vp-word').textContent = vKey;
+      document.getElementById('vp-pos').textContent = entry.pos;
+      document.getElementById('vp-meaning').textContent = entry.meaning;
+
+      // Append inside active fullscreen container so it never hides behind fullscreen layer
+      const host = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+      if (vocabPopover.parentElement !== host) host.appendChild(vocabPopover);
+
+      vocabPopover.classList.add('open');
+
+      // Fixed positioning with viewport boundary checks
+      const popW = vocabPopover.offsetWidth || 280;
+      const popH = vocabPopover.offsetHeight || 130;
+      const pad = 12;
+      let left = event.clientX - popW / 2;
+      let top  = event.clientY - popH - 14;
+
+      if (left < pad) left = pad;
+      if (left + popW > window.innerWidth - pad) left = window.innerWidth - popW - pad;
+      if (top < pad) top = event.clientY + 18;
+      if (top + popH > window.innerHeight - pad) top = window.innerHeight - popH - pad;
+
+      vocabPopover.style.left = `${left}px`;
+      vocabPopover.style.top  = `${top}px`;
+      sfxClick();
+    }
+
+    function closeVocabPopover() {
+      vocabPopover.classList.remove('open');
+    }
+
+    document.getElementById('vp-close').addEventListener('click', closeVocabPopover);
+    document.getElementById('vp-speak').addEventListener('click', () => {
+      if (!activeVocabWord || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(activeVocabWord);
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    });
+    document.addEventListener('click', (e) => {
+      if (vocabPopover.classList.contains('open') && !vocabPopover.contains(e.target)) {
+        closeVocabPopover();
+      }
+    });
+
+    /* =====================================================================
+       11. QUIZ RENDERING, HINT PENALTY & SCORING
+       ===================================================================== */
+    const quizContainer   = document.getElementById('quiz-container');
+    const penaltyDisplay  = document.getElementById('penalty-display');
+
+    function updatePenaltyDisplay() {
+      penaltyDisplay.textContent = `หักคะแนนคำใบ้: -${hintedIds.size} คะแนน`;
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `q-card-${q.id}`;
+
+        let summaryHtml = q.summary ? `<div class="summary-box">${q.summary}</div>` : '';
+        const optionsHtml = q.options.map(opt => {
+          const sw = opt.swatch ? `<span class="swatch ${opt.swatch}"></span>` : '';
+          return `<button type="button" class="opt-btn" data-qid="${q.id}" data-val="${opt.value}">${sw}<span>${opt.label}</span></button>`;
+        }).join('');
+
+        const isHinted = hintedIds.has(q.id);
+
+        card.innerHTML = `
+          <div class="q-top">
+            <div class="q-title"><span class="q-num">${idx + 1}</span>${q.prompt}</div>
+            <button type="button" class="btn-hint ${isHinted ? 'used' : ''}" data-hint="${q.id}">
+              💡 คำใบ้ (-1)
+            </button>
+          </div>
+          ${summaryHtml}
+          <div class="options-grid">${optionsHtml}</div>
+          <div class="hint-box ${isHinted ? 'show' : ''}" id="hint-${q.id}">💡 <strong>คำใบ้:</strong> ${q.hint}</div>
+          <div class="feedback-box" id="fb-${q.id}"></div>
+        `;
+        quizContainer.appendChild(card);
+      });
+
+      // Option click handlers
+      quizContainer.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const qid = Number(btn.dataset.qid);
+          userAnswers[qid] = btn.dataset.val;
+          const card = document.getElementById(`q-card-${qid}`);
+          card.classList.remove('is-correct', 'is-wrong');
+          card.querySelectorAll('.opt-btn').forEach(b => {
+            b.classList.remove('selected', 'reveal-correct', 'reveal-wrong');
+          });
+          btn.classList.add('selected');
+          document.getElementById(`fb-${qid}`).className = 'feedback-box';
+        });
+      });
+
+      // Hint click handlers (deduct 1 point per UNIQUE question only)
+      quizContainer.querySelectorAll('.btn-hint').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const qid = Number(btn.dataset.hint);
+          hintedIds.add(qid);
+          btn.classList.add('used');
+          document.getElementById(`hint-${qid}`).classList.add('show');
+          updatePenaltyDisplay();
+        });
+      });
+    }
+
+    // Clear answers while RETAINING accumulated hint penalty
+    document.getElementById('btn-clear-quiz').addEventListener('click', () => {
+      sfxClick();
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      renderQuiz();
+      updatePenaltyDisplay();
+    });
+
+    // Check answers & Submit Score
+    document.getElementById('btn-check-quiz').addEventListener('click', async () => {
+      if (!studentProfile) {
+        openLoginModal();
+        return;
+      }
+      const unanswered = QUESTIONS.filter(q => !userAnswers[q.id]);
+      if (unanswered.length > 0) {
+        sfxWrong();
+        alert(`กรุณาตอบคำถามให้ครบทั้ง ${QUESTIONS.length} ข้อก่อนส่งคะแนนครับ (เหลืออีก ${unanswered.length} ข้อ)`);
+        document.getElementById(`q-card-${unanswered[0].id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      let correctCount = 0;
+      QUESTIONS.forEach(q => {
+        const chosen = userAnswers[q.id];
+        const isOk = chosen === q.answer;
+        if (isOk) correctCount++;
+
+        const card = document.getElementById(`q-card-${q.id}`);
+        card.classList.toggle('is-correct', isOk);
+        card.classList.toggle('is-wrong', !isOk);
+
+        card.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.classList.remove('reveal-correct', 'reveal-wrong');
+          if (btn.dataset.val === q.answer) btn.classList.add('reveal-correct');
+          else if (btn.dataset.val === chosen && !isOk) btn.classList.add('reveal-wrong');
+        });
+
+        const fb = document.getElementById(`fb-${q.id}`);
+        fb.className = 'feedback-box show ' + (isOk ? 'ok' : 'no');
+        fb.innerHTML = (isOk ? '✅ ถูกต้อง! ' : `❌ ยังไม่ถูก (เฉลย: <strong>${q.answer}</strong>) — `) + q.evidence;
+      });
+
+      // Double-point scoring (2 pts/item) minus unique hint penalty, floored at 0
+      const rawPoints = correctCount * 2;
+      const maxScore  = QUESTIONS.length * 2;
+      const penalty   = hintedIds.size;
+      const finalScore = Math.max(0, rawPoints - penalty);
+
+      if (finalScore >= maxScore * 0.7) sfxFanfare();
+      else if (finalScore > 0) sfxCorrect();
+      else sfxWrong();
+
+      openScoreModal(correctCount, rawPoints, penalty, finalScore, maxScore);
+      await submitScoreToSheets(finalScore, maxScore);
+    });
+
+    /* =====================================================================
+       12. SCORE MODAL & GOOGLE SHEETS SUBMISSION
+       ===================================================================== */
+    const scoreModal     = document.getElementById('score-modal');
+    const btnTryAgain    = document.getElementById('btn-try-again');
+    const submitStatusEl = document.getElementById('submit-status');
+
+    function openScoreModal(correctCount, rawPoints, penalty, finalScore, maxScore) {
+      document.getElementById('score-emoji').textContent = finalScore >= 10 ? '🏆 ยอดเยี่ยมมาก!' : finalScore >= 6 ? '👍 ทำได้ดีมาก!' : '💪 สู้ๆ ลองทบทวนดูนะ!';
+      document.getElementById('score-big').textContent = `${finalScore} / ${maxScore}`;
+      document.getElementById('score-breakdown').innerHTML = `
+        ตอบถูก: <strong>${correctCount} / ${QUESTIONS.length} ข้อ</strong> (+${rawPoints} คะแนน)<br/>
+        หักคะแนนคำใบ้: <strong>-${penalty} คะแนน</strong><br/>
+        คะแนนสุทธิที่บันทึก: <strong>${finalScore} / ${maxScore} คะแนน</strong>
+      `;
+      submitStatusEl.className = 'submit-status';
+      submitStatusEl.textContent = '⏳ กำลังส่งคะแนนไปยัง Google Sheets...';
+      // Lock Try Again button while submitting
+      btnTryAgain.disabled = true;
+      scoreModal.classList.add('open');
+    }
+
+    async function submitScoreToSheets(score, maxScore) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      btnTryAgain.disabled = true;
+
+      const payload = {
+        studentId: studentProfile.studentId,
+        name: studentProfile.name,
+        room: studentProfile.room,
+        lesson: LESSON_NAME,
+        score: score,
+        maxScore: maxScore
+      };
+
+      const scriptUrl = (typeof QUIZ_CONFIG !== 'undefined' && QUIZ_CONFIG.SCRIPT_URL) ? QUIZ_CONFIG.SCRIPT_URL : null;
+
+      try {
+        if (!scriptUrl) throw new Error('Missing QUIZ_CONFIG.SCRIPT_URL');
+        await fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        submitStatusEl.className = 'submit-status done';
+        submitStatusEl.textContent = '✅ บันทึกคะแนนลงระบบเรียบร้อยแล้ว!';
+      } catch (err) {
+        submitStatusEl.className = 'submit-status err';
+        submitStatusEl.textContent = '⚠️ ไม่สามารถเชื่อมต่อระบบส่งคะแนนได้ (บันทึกผลบนหน้าจอแล้ว)';
+      } finally {
+        isSubmitting = false;
+        btnTryAgain.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-close-score').addEventListener('click', () => {
+      scoreModal.classList.remove('open');
+    });
+
+    btnTryAgain.addEventListener('click', () => {
+      sfxClick();
+      scoreModal.classList.remove('open');
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      hintedIds.clear();
+      renderQuiz();
+      updatePenaltyDisplay();
+      document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* =====================================================================
+       13. STUDENT LOGIN, AUTO-FORMAT ROOM & SWITCH ACCOUNT
+       ===================================================================== */
+    const loginModal   = document.getElementById('login-modal');
+    const switchModal  = document.getElementById('switch-modal');
+    const profileBar   = document.getElementById('profile-bar');
+    const inpName      = document.getElementById('inp-name');
+    const inpRoom      = document.getElementById('inp-room');
+    const inpId        = document.getElementById('inp-id');
+    const loginError   = document.getElementById('login-error');
+
+    function formatRoom(val) {
+      const cleaned = val.trim().replace(/\s+/g, '');
+      if (!cleaned) return '';
+      if (/^\d+\/\d+$/.test(cleaned)) return 'ม.' + cleaned;
+      if (/^ม\.\d+\/\d+$/.test(cleaned)) return cleaned;
+      return cleaned;
+    }
+
+    inpRoom.addEventListener('blur', () => {
+      inpRoom.value = formatRoom(inpRoom.value);
+    });
+
+    function showProfileBar(profile) {
+      document.getElementById('disp-name').textContent = profile.name;
+      document.getElementById('disp-room').textContent = profile.room;
+      document.getElementById('disp-id').textContent   = 'รหัส ' + profile.studentId;
+      profileBar.classList.add('active');
+    }
+
+    function openLoginModal() {
+      loginError.textContent = '';
+      loginModal.classList.add('open');
+    }
+
+    document.getElementById('btn-login-submit').addEventListener('click', () => {
+      const name = inpName.value.trim();
+      const room = formatRoom(inpRoom.value);
+      const sid  = inpId.value.trim();
+      inpRoom.value = room;
+
+      if (!name) { loginError.textContent = 'กรุณากรอกชื่อ-นามสกุลครับ'; return; }
+      if (!room) { loginError.textContent = 'กรุณากรอกห้องเรียนครับ (เช่น 1/1)'; return; }
+      if (!/^\d{5}$/.test(sid)) { loginError.textContent = 'กรุณากรอกรหัสนักเรียนเป็นตัวเลข 5 หลักครับ'; return; }
+
+      studentProfile = { name, room, studentId: sid };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(studentProfile));
+      showProfileBar(studentProfile);
+      loginModal.classList.remove('open');
+      sfxCorrect();
+    });
+
+    // Switch Account flow
+    document.getElementById('btn-switch-account').addEventListener('click', () => {
+      sfxClick();
+      switchModal.classList.add('open');
+    });
+    document.getElementById('btn-switch-cancel').addEventListener('click', () => {
+      switchModal.classList.remove('open');
+    });
+    document.getElementById('btn-switch-confirm').addEventListener('click', () => {
+      switchModal.classList.remove('open');
+      localStorage.removeItem(STORAGE_KEY);
+      studentProfile = null;
+      isSubmitting = false;
+      profileBar.classList.remove('active');
+      inpName.value = '';
+      inpRoom.value = '';
+      inpId.value   = '';
+      loginError.textContent = '';
+      openLoginModal();
+    });
+
+    /* =====================================================================
+       14. INIT
+       ===================================================================== */
+    function init() {
+      renderSignStrip();
+      renderPassage();
+      renderQuiz();
+      updatePenaltyDisplay();
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.name && saved.room && saved.studentId) {
+          studentProfile = saved;
+          showProfileBar(studentProfile);
+        } else {
+          openLoginModal();
+        }
+      } catch (e) {
+        openLoginModal();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
